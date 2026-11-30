@@ -43,6 +43,17 @@ h2{font-size:clamp(24px,5vw,34px);margin-bottom:16px;text-align:center}
 .seal{flex:0 0 90px;height:90px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--choco);text-align:center;font-size:14px}
 details{background:#fff;border-radius:12px;padding:14px 16px;margin:10px 0}summary{font-weight:600;cursor:pointer}
 footer{text-align:center;font-size:12px;opacity:.7;padding:30px 18px}
+
+.shot{display:block;width:100%;max-width:420px;margin:22px auto;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.float{animation:fl 4s ease-in-out infinite}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stick{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(255,255,255,.96);box-shadow:0 -6px 20px rgba(0,0,0,.12);z-index:50;transform:translateY(110%);transition:transform .35s}
+.stick.show{transform:none}.stick a{margin:0 auto!important;animation:none!important}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trio img{width:100%;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+@media(max-width:600px){.trio{grid-template-columns:1fr 1fr 1fr;gap:6px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.float,.cta{animation:none}}
+footer{padding-bottom:90px}
 </style>
 </head>
 <body>
@@ -54,6 +65,7 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:30px 18px}
 <ul>
 <li>Ter uma renda extra</li><li>Trabalhar em casa</li><li>Começar um pequeno negócio na confeitaria</li><li>Aproveitar o fim de semana e as horas vagas</li><li>Vender por encomenda, delivery ou aplicativos</li>
 </ul>
+<img class="shot float" src="../criativos/web/T1-campeao-congelar.jpg" alt="Tortas prontas e congeladas para vender" width="720" height="1280" fetchpriority="high">
 <a class="cta" href="#oferta">GARANTIR MEU ACESSO POR R$ 27,90</a>
 <p class="small">Acesso imediato no seu e-mail • Em até 4x no cartão ou Pix</p>
 </div></header>
@@ -65,6 +77,7 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:30px 18px}
 
 <section style="background:#fff"><div class="wrap">
 <h2>30 receitas testadas e prontas para vender</h2>
+<img class="shot" src="../criativos/web/T2-campeao-doces.jpg" alt="Tortas doces com preço de venda" loading="lazy" width="720" height="1280">
 <div class="grid">
 <div class="card"><p class="emoji">🍰</p><h3>15 Tortas Doces</h3><ul class="list" style="columns:1">
 <li>Torta de Limão</li><li>Torta de Maracujá</li><li>Torta Holandesa</li><li>Banoffee</li><li>Morango com Chantilly</li><li>Torta Prestígio</li><li>Cheesecake de Frutas Vermelhas</li><li>Maçã com Canela</li><li>Torta de Paçoca</li><li>Torta de Oreo</li><li>Ninho com Nutella</li><li>Abacaxi com Coco</li><li>Café com Chocolate</li><li>Torta de Brigadeiro</li><li>Torta Sensação</li></ul></div>
@@ -77,6 +90,7 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:30px 18px}
 
 <section><div class="wrap">
 <h2>Imagine a sua vida com tortas vendidas todos os dias</h2>
+<img class="shot" src="../criativos/web/T3-campeao-entrega.jpg" alt="Tortas embaladas para entrega" loading="lazy" width="720" height="1280">
 <div class="grid">
 <div class="card"><p class="emoji">💰</p><h3>Renda no seu tempo</h3><p>Produza quando puder e venda a semana toda.</p></div>
 <div class="card"><p class="emoji">🗓️</p><h3>Rotina organizada</h3><p>Congele e tenha estoque pronto, sem viver no fogão.</p></div>
@@ -108,6 +122,7 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:30px 18px}
 <section><div class="wrap">
 <div class="calc">
 <h2 style="color:#fff">Faça as contas: quanto você pode faturar?</h2>
+<img class="shot" src="../criativos/web/T4-novo-faca-as-contas.jpg" alt="1 torta rende 10 fatias" loading="lazy" width="720" height="1280">
 <p class="center">Exemplo vendendo fatias a R$ 10 (os valores variam na sua região):</p>
 <table>
 <tr><td>2 tortas por dia (10 fatias cada)</td><td>R$ 200/dia</td></tr>
@@ -120,6 +135,7 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:30px 18px}
 
 <section id="oferta" style="background:#fff"><div class="wrap">
 <h2>Tortas que Vendem: do forno ao lucro</h2>
+<img class="shot" style="max-width:640px" src="../criativos/web/fb-tortas-capa.jpg" alt="E-book Tortas que Vendem" loading="lazy" width="1200" height="514">
 <div class="card">📘 <b>E-book com 30 receitas</b> doces e salgadas, com preço sugerido e congelamento</div>
 <h2 style="margin-top:28px">Você ainda leva 4 bônus de presente</h2>
 <div class="grid">
@@ -153,5 +169,10 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:30px 18px}
 </div></section>
 
 <footer>Tortas que Vendem © 2026 • Os valores de venda são estimativas e podem variar na sua região. Este site não faz parte do Facebook ou da Meta.</footer>
-</body>
+<div class="stick"><a class="cta" href="https://pay.kiwify.com.br/XZQyDym">QUERO MINHAS 30 RECEITAS · R$ 27,90</a></div><script>
+(function(){var els=document.querySelectorAll('section h2, .card, .shot, .price, .calc, details, .trio');els.forEach(function(e){e.classList.add('rv')});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});
+var s=document.querySelector('.stick'),o=document.getElementById('oferta');window.addEventListener('scroll',function(){var r=o.getBoundingClientRect();s.classList.toggle('show',window.scrollY>600&&!(r.top<window.innerHeight&&r.bottom>0))},{passive:true});})();
+</script></body>
 </html>

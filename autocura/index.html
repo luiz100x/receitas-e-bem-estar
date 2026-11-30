@@ -39,6 +39,17 @@ h2{font-size:clamp(22px,4.8vw,30px);text-align:center;margin-bottom:16px}
 .guarantee{display:flex;gap:16px;align-items:center}
 details{background:#fff;border-radius:12px;padding:14px 16px;margin:10px 0}summary{font-weight:700;cursor:pointer}
 footer{text-align:center;font-size:12px;opacity:.75;padding:30px 18px}
+
+.shot{display:block;width:100%;max-width:420px;margin:22px auto;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.float{animation:fl 4s ease-in-out infinite}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stick{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(255,255,255,.96);box-shadow:0 -6px 20px rgba(0,0,0,.12);z-index:50;transform:translateY(110%);transition:transform .35s}
+.stick.show{transform:none}.stick a{margin:0 auto!important;animation:none!important}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trio img{width:100%;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+@media(max-width:600px){.trio{grid-template-columns:1fr 1fr 1fr;gap:6px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.float,.cta{animation:none}}
+footer{padding-bottom:90px}
 </style>
 </head>
 <body>
@@ -48,6 +59,7 @@ footer{text-align:center;font-size:12px;opacity:.75;padding:30px 18px}
 <p class="stars">★★★★★</p>
 <h1>Tenha em mãos o seu <span>Guia Prático de Autocura Energética</span> para aliviar em minutos as tensões que as suas emoções deixam no corpo</h1>
 <p>Dor de cabeça de nervoso, ombro travado, nó no estômago, noites mal dormidas... O seu corpo está tentando te dizer alguma coisa. Este guia te mostra o que ele está dizendo e o ritual de autocuidado para cada caso.</p>
+<img class="shot float" src="../criativos/web/A4-novo-guia-ervas.jpg" alt="Guia de Autocura Energética com chás, ervas e cristais" width="720" height="1280" fetchpriority="high">
 <a class="cta" href="#oferta">QUERO MEU GUIA AGORA</a>
 <p class="small">Acesso imediato no seu e-mail • Leia no celular</p>
 </div></header>
@@ -57,6 +69,11 @@ footer{text-align:center;font-size:12px;opacity:.75;padding:30px 18px}
 <p class="center">Quando uma emoção não é resolvida, ela não some: ela pesa no corpo. Na visão holística, cada tensão física tem uma mensagem emocional por trás. O <b>Guia de Autocura Energética</b> reúne, em um só lugar, o que cada desconforto pode estar dizendo e o que fazer com chás, ervas, cristais, banhos e respiração.</p>
 </div></section>
 
+<section><div class="wrap">
+<h2>Você se reconhece em alguma dessas?</h2>
+<div class="trio"><img src="../criativos/web/A1-campeao-pescoco.jpg" alt="Tensão no pescoço" loading="lazy" width="720" height="1280"><img src="../criativos/web/A2-campeao-cabeca.jpg" alt="Dor de cabeça de nervoso" loading="lazy" width="720" height="1280"><img src="../criativos/web/A3-campeao-estomago.jpg" alt="Nó no estômago" loading="lazy" width="720" height="1280"></div>
+<p class="center" style="margin-top:14px">Se a resposta é sim, o seu corpo pode estar carregando o que as emoções não conseguiram resolver.</p>
+</div></section>
 <section style="background:#fff"><div class="wrap">
 <h2>Mais de 50 desconfortos mapeados</h2>
 <div class="chips">
@@ -88,6 +105,7 @@ footer{text-align:center;font-size:12px;opacity:.75;padding:30px 18px}
 
 <section id="oferta" class="dark"><div class="wrap">
 <h2>Garanta o seu Guia de Autocura Energética</h2>
+<img class="shot" style="max-width:640px" src="../criativos/web/fb-autocura-capa.jpg" alt="E-book Guia de Autocura Energética" loading="lazy" width="1200" height="514">
 <div class="price">
 <p>📘 Guia completo + 🌿 100 receitas + 📅 Rotina de 7 dias</p>
 <p style="margin-top:10px">Tudo isso valeria <span class="old">R$ 497,00</span></p>
@@ -114,5 +132,10 @@ footer{text-align:center;font-size:12px;opacity:.75;padding:30px 18px}
 
 <footer>Guia de Autocura Energética © 2026 • Conteúdo de autocuidado e bem-estar. Não substitui avaliação, diagnóstico ou tratamento de profissional de saúde. Este site não faz parte do Facebook ou da Meta.</footer>
 <script>var s=600,e=document.getElementById('t');setInterval(function(){if(s>0)s--;e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)</script>
-</body>
+<div class="stick"><a class="cta" href="https://pay.kiwify.com.br/2e0N5dQ">QUERO MEU GUIA · R$ 37</a></div><script>
+(function(){var els=document.querySelectorAll('section h2, .card, .shot, .price, .calc, details, .trio');els.forEach(function(e){e.classList.add('rv')});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});
+var s=document.querySelector('.stick'),o=document.getElementById('oferta');window.addEventListener('scroll',function(){var r=o.getBoundingClientRect();s.classList.toggle('show',window.scrollY>600&&!(r.top<window.innerHeight&&r.bottom>0))},{passive:true});})();
+</script></body>
 </html>
