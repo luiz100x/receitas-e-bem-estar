@@ -1,5 +1,5 @@
 import os
-CHK={"us":"https://pay.hotmart.com/V108757515N?off=xzdterde","de":"https://pay.hotmart.com/V108757515N?off=2rdy0t8r"}
+CHK={"us":"https://pay.hotmart.com/V108757515N?off=xzdterde","de":"https://pay.hotmart.com/L108759636Y?off=kjsv80fz"}
 PIXEL=os.environ.get("TAROT_PIXEL_ID","1784268616003580")
 L={
 "us":dict(lang="en",price="$19.90",title="Tarot Made Simple: Learn to Read Any Card Without Memorizing 78 Meanings",
