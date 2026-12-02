@@ -58,7 +58,7 @@ def page(k):
 <section class="alt"><div class="w"><h2>{d['forh']}</h2>{li(d['forl'])}<p class="note">{d['notl']}</p></div></section>
 <section><div class="w"><h2>{d['gh']}</h2><p style="text-align:center">{d['gt']}</p></div></section>
 <section class="alt"><div class="w"><h2>{d['faqh']}</h2>{faq}<a class="btn" href="{u}">{d['cta']}</a></div></section>
-<footer>{d['foot']}{d['legal']}</footer></body></html>"""
+<footer>{d['foot']}{d['legal']}</footer><script>(function(){{var q=location.search.replace(/^\?/,'');if(!q)return;var p=new URLSearchParams(q);var sck=[p.get('utm_source'),p.get('utm_campaign'),p.get('utm_content')].filter(Boolean).join('|');document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){{a.href+=(a.href.indexOf('?')>-1?'&':'?')+q+(sck?'&sck='+encodeURIComponent(sck):'')}})}})();</script></body></html>"""
 here=os.path.dirname(os.path.abspath(__file__))
 for k in L:
     os.makedirs(f"{here}/{k}",exist_ok=True); open(f"{here}/{k}/index.html","w").write(page(k))
