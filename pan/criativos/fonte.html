@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif}
+.c{position:relative;width:1080px;height:1350px;overflow:hidden;display:none}
+#A,#B,#C,#D{} body.A #A,body.B #B,body.C #C,body.D #D{display:block}
+h1,h2,.big{font-family:Fraunces,serif}
+.pill{display:inline-block;background:#c4672a;color:#fff;font-weight:800;border-radius:60px;padding:16px 34px;font-size:34px}
+.cta{position:absolute;left:60px;right:60px;bottom:56px;background:#fff;color:#7a3e12;border-radius:26px;padding:26px;text-align:center;font-weight:800;font-size:40px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+/* A: saudade */
+#A{background:url(../img/r30.jpg) center/cover}
+#A .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,10,.88) 0%,rgba(30,18,10,.35) 45%,rgba(30,18,10,.1) 60%,rgba(30,18,10,.85) 100%)}
+#A .t{position:absolute;top:70px;left:60px;right:60px;color:#fff}
+#A h1{font-size:96px;line-height:1.02;margin:22px 0 22px}
+#A p{font-size:40px;font-weight:500;line-height:1.3;opacity:.95}
+#A .mock{position:absolute;right:50px;bottom:200px;width:300px;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:rotate(4deg)}
+/* B: um pao por dia */
+#B{background:#fbf5ec}
+#B .hd{padding:44px 60px 10px;text-align:center}
+#B h1{font-size:82px;line-height:1.05;color:#7a3e12}
+#B h1 span{color:#c4672a}
+#B .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 120px}
+#B .grid div{aspect-ratio:1/1;background-size:cover;background-position:center;border-radius:18px;position:relative}
+#B .grid b{position:absolute;left:10px;top:10px;background:#fff;color:#7a3e12;border-radius:30px;padding:4px 14px;font-size:24px}
+#B .sub{text-align:center;font-size:34px;color:#2e1f14;font-weight:700;margin:0 0 22px}
+#B .cta{background:#c4672a;color:#fff}
+/* C: sem forno */
+#C{background:#2e1f14;color:#fff}
+#C .ph{height:690px;background:url(../img/r01.jpg) center/cover;position:relative}
+#C .ph .pill{position:absolute;left:60px;top:56px}
+#C .tm{position:absolute;right:60px;top:56px;background:#fff;color:#7a3e12;border-radius:50%;width:210px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-family:Fraunces,serif;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#C .tm big{font-size:86px;line-height:.9}#C .tm small{font-size:26px;font-family:Inter}
+#C .t{padding:40px 60px 0}
+#C h1{font-size:74px;line-height:1.05}
+#C ol{list-style:none;margin-top:26px}
+#C li{font-size:34px;padding:9px 0 9px 66px;position:relative;font-weight:500}
+#C li i{position:absolute;left:0;top:6px;width:48px;height:48px;border-radius:50%;background:#c4672a;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* D: receita no anuncio */
+#D{background:linear-gradient(160deg,#f2e4cf,#e8c99f)}
+#D .t{padding:60px 60px 0;text-align:center}
+#D .k{font-size:30px;letter-spacing:5px;font-weight:800;color:#c4672a}
+#D h1{font-size:80px;line-height:1.05;color:#7a3e12;margin-top:14px}
+#D .page{position:absolute;left:50%;top:360px;width:620px;transform:translateX(-50%) rotate(-2deg);border-radius:10px;box-shadow:0 30px 70px rgba(74,35,11,.4)}
+#D .badge{position:absolute;right:70px;top:420px;background:#5d7a3e;color:#fff;border-radius:24px;padding:22px 26px;text-align:center;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:rotate(4deg)}
+#D .badge big{display:block;font-family:Fraunces,serif;font-size:66px;line-height:1}
+#D .badge small{font-size:24px}
+#D .cta{background:#7a3e12;color:#fff}
+</style></head><body class="A">
+
+<div class="c" id="A"><div class="sh"></div>
+<div class="t"><span class="pill">Sin gluten · Sin azúcar añadida</span>
+<h1>¿Extrañas el pan de cada mañana?</h1>
+<p>30 recetas caseras para volver a disfrutarlo, hechas con almendra, coco y semillas.</p></div>
+<img class="mock" src="../img/capa-ebook.jpg">
+<div class="cta">Recetario PDF · US$ 6,90</div></div>
+
+<div class="c" id="B"><div class="hd"><h1>Un pan diferente para <span>cada día del mes</span></h1></div><p class="sub">30 recetas sin gluten y sin azúcar añadida</p>
+<div class="grid">
+<div style="background-image:url(../img/r01.jpg)"><b>Día 1</b></div>
+<div style="background-image:url(../img/r07.jpg)"><b>Día 7</b></div>
+<div style="background-image:url(../img/r13.jpg)"><b>Día 13</b></div>
+<div style="background-image:url(../img/r16.jpg)"><b>Día 16</b></div>
+<div style="background-image:url(../img/r19.jpg)"><b>Día 19</b></div>
+<div style="background-image:url(../img/r20.jpg)"><b>Día 20</b></div>
+<div style="background-image:url(../img/r23.jpg)"><b>Día 23</b></div>
+<div style="background-image:url(../img/r27.jpg)"><b>Día 27</b></div>
+<div style="background-image:url(../img/r30.jpg)"><b>Día 30</b></div></div>
+<div class="cta">Descarga el recetario · US$ 6,90</div></div>
+
+<div class="c" id="C"><div class="ph"><span class="pill">Sin horno</span><div class="tm"><big>15</big><small>minutos</small></div></div>
+<div class="t"><h1>Pan tierno en la sartén, sin encender el horno</h1>
+<ol><li><i>1</i>Mezcla almendra, huevo y polvo de hornear</li><li><i>2</i>Cocina tapado a fuego bajo</li><li><i>3</i>Da la vuelta y listo</li></ol></div>
+<div class="cta">+29 recetas en el PDF · US$ 6,90</div></div>
+
+<div class="c" id="D"><div class="t"><div class="k">RECETA INCLUIDA</div><h1>Así es cada receta por dentro</h1></div>
+<img class="page" src="../img/pagina-receta.jpg">
+<div class="badge"><big>2,9 g</big><small>carbs netos<br>por pan*</small></div>
+<p style="position:absolute;left:60px;right:60px;bottom:170px;text-align:center;font-size:22px;color:#5a3a20">*Pan tierno de almendra: valor aproximado por porción, calculado por ingrediente.</p><div class="cta">30 recetas como esta · US$ 6,90</div></div>
+<script>document.body.className=(location.hash.slice(1)||"A")</script></body></html>
