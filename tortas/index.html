@@ -118,6 +118,17 @@ footer{background:var(--olive);color:#dfe3cf;text-align:center;font-size:12.5px;
  .gbox{flex-direction:column;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.cd-bar{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#3f4828,#4f5a33);color:#fff;text-align:center;padding:6px 10px 7px;font-family:Nunito,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.cd-bar .t{font-size:13px;font-weight:700;letter-spacing:.2px;opacity:.95}
+.cd-bar .t b{color:#f3d38b}
+.cd-row{display:flex;justify-content:center;gap:6px;margin-top:5px}
+.cd-u{min-width:42px;background:rgba(255,255,255,.12);border:1px solid rgba(243,211,139,.45);border-radius:8px;padding:3px 4px 2px}
+.cd-u .n{display:block;font-size:19px;font-weight:800;line-height:1.1;color:#f3d38b;font-variant-numeric:tabular-nums}
+.cd-u .l{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;opacity:.85}
+.cd-box{margin:0 auto 18px;max-width:420px;background:#fff8ea;border:1.5px dashed #c09a4e;border-radius:14px;padding:12px 10px;text-align:center}
+.cd-box .t{font-size:14px;font-weight:800;color:#4f5a33}
+.cd-box .cd-u{background:#4f5a33;border-color:#4f5a33;color:#fff}.cd-box .cd-u .l{color:#f3d38b;opacity:1}
+.cd-box .s{font-size:12.5px;color:#7a776f;margin-top:6px}
 </style>
 <!--prova-css--><style>
 .prova{padding:44px 0}.prova .center{text-align:center}.prova .pill{display:table;margin:0 auto 14px;font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.06)}.prova .lead{max-width:600px;margin:0 auto;opacity:.8}.prova .grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:760px;margin:26px auto 0}
@@ -133,6 +144,7 @@ footer{background:var(--olive);color:#dfe3cf;text-align:center;font-size:12.5px;
 @media(min-width:760px){.prova .grid{grid-template-columns:1fr 1fr;align-items:start}}
 </style><!--/prova-css--><!--clarity--><script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zn5377g66u");</script><!--/clarity--></head>
 <body>
+<div class="cd-bar" data-cdwrap><div class="t">🎄 Encomendas de Natal: <b>faltam só</b></div><div class="cd-row"><span class="cd-u"><span class="n" data-cd="d">--</span><span class="l">dias</span></span><span class="cd-u"><span class="n" data-cd="h">--</span><span class="l">horas</span></span><span class="cd-u"><span class="n" data-cd="m">--</span><span class="l">min</span></span><span class="cd-u"><span class="n" data-cd="s">--</span><span class="l">seg</span></span></div></div>
 
 <section class="hero"><div class="wrap">
 <span class="pill dark">✦ Oportunidade única</span>
@@ -246,6 +258,7 @@ footer{background:var(--olive);color:#dfe3cf;text-align:center;font-size:12.5px;
 <li>Bônus 2: Como congelar e produzir em escala</li>
 <li>Bônus 3: Como conseguir as primeiras 10 clientes</li>
 <li>Bônus 4: Como fazer a cliente voltar</li></ul></div>
+<div class="cd-box" data-cdwrap><div class="t">⏳ Faltam para a véspera de Natal (24/12)</div><div class="cd-row"><span class="cd-u"><span class="n" data-cd="d">--</span><span class="l">dias</span></span><span class="cd-u"><span class="n" data-cd="h">--</span><span class="l">horas</span></span><span class="cd-u"><span class="n" data-cd="m">--</span><span class="l">min</span></span><span class="cd-u"><span class="n" data-cd="s">--</span><span class="l">seg</span></span></div><div class="s">Quem começa hoje ainda pega as encomendas de fim de ano.</div></div>
 <div class="price">
 <div class="de">VALOR TOTAL DO PACOTE</div><s>R$ 197,00</s>
 <div class="por">POR APENAS</div>
@@ -300,5 +313,6 @@ footer{background:var(--olive);color:#dfe3cf;text-align:center;font-size:12.5px;
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});}else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)});}
 var s=document.querySelector('.stick'),o=document.getElementById('oferta');window.addEventListener('scroll',function(){var r=o.getBoundingClientRect();s.classList.toggle('show',window.scrollY>700&&!(r.top<window.innerHeight&&r.bottom>0))},{passive:true});})();
 </script>
-<!--funil-back-redirect--><script>(function(){try{var ss=sessionStorage;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.kiwify.com.br"]');if(a)ss.setItem("cko","1")},true);function go(){if(ss.getItem("br_ok"))return;ss.setItem("br_ok","1");location.replace("espere/"+location.search)}if(ss.getItem("cko")&&!ss.getItem("br_ok")){go();return}window.addEventListener("pageshow",function(e){if(e.persisted&&ss.getItem("cko"))go()});history.pushState({br:1},"",location.href);window.addEventListener("popstate",go)}catch(e){}})();</script><!--/funil-back-redirect--><!--funil-utm--><script>(function(){var q=location.search;if(!q)return;document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+q.slice(1)})})();</script><!--/funil-utm--></body>
+<!--funil-back-redirect--><script>(function(){try{var ss=sessionStorage;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.kiwify.com.br"]');if(a)ss.setItem("cko","1")},true);function go(){if(ss.getItem("br_ok"))return;ss.setItem("br_ok","1");location.replace("espere/"+location.search)}if(ss.getItem("cko")&&!ss.getItem("br_ok")){go();return}window.addEventListener("pageshow",function(e){if(e.persisted&&ss.getItem("cko"))go()});history.pushState({br:1},"",location.href);window.addEventListener("popstate",go)}catch(e){}})();</script><!--/funil-back-redirect--><!--funil-utm--><script>(function(){var q=location.search;if(!q)return;document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+q.slice(1)})})();</script><!--/funil-utm--><script>(function(){var end=new Date('2026-12-24T23:59:59-03:00').getTime();function p(n){return n<10?'0'+n:''+n}function tick(){var d=end-Date.now();if(d<=0){document.querySelectorAll('[data-cdwrap]').forEach(function(e){e.style.display='none'});return}var v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};document.querySelectorAll('[data-cd]').forEach(function(e){var k=e.getAttribute('data-cd');e.textContent=k==='d'?v.d:p(v[k])})}tick();setInterval(tick,1000)})();</script>
+</body>
 </html>
