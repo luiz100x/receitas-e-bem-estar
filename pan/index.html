@@ -49,6 +49,8 @@ summary{cursor:pointer;font-weight:700}
 .warn{font-size:14px;text-align:center;margin-top:22px;opacity:.85}
 footer{padding:30px 20px;text-align:center;font-size:13px;opacity:.7}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}body{font-size:16px}}
+.hero .mock{max-width:230px}.center{text-align:center}.sub2{max-width:560px;margin:-6px auto 18px;color:#6b5a4a}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px;background:rgba(255,255,255,.96);box-shadow:0 -8px 24px rgba(0,0,0,.1);transform:translateY(110%);transition:transform .3s}.stick.show{transform:none}.stick .btn{margin:0 auto;padding:14px;font-size:16px}
 </style></head><body>
 
 <div class="top">Recetario digital · Acceso inmediato por correo</div>
@@ -56,12 +58,29 @@ footer{padding:30px 20px;text-align:center;font-size:13px;opacity:.7}
 <header class="hero"><div class="w">
 <div class="kick">Pan a Tu Ritmo</div>
 <h1>Vuelve a disfrutar del pan en casa: 30 recetas sin gluten y sin azúcar añadida</h1>
-<p>Panes de sartén, de molde, con semillas y de microondas, hechos con almendra, coco y semillas. Cada receta con foto, cantidades en gramos y valores nutricionales por porción.</p>
+<p>Panes de sartén, molde, semillas y microondas. Cada receta con foto, gramos y valores nutricionales por porción.</p>
 <img class="mock" src="img/capa-ebook.jpg" alt="Portada del recetario Pan a Tu Ritmo">
-<div class="chips"><span>Sartén</span><span>Molde</span><span>Semillas</span><span>Microondas</span></div>
 <a class="btn" href="https://pay.hotmart.com/P108786741L?off=4p6bvwju&checkoutMode=10">QUIERO MI RECETARIO POR US$ 6,90</a>
-<p class="under">PDF digital · Pago único · Garantía de 7 días</p>
+<p class="under">⚡ Acceso inmediato · 🛡️ Garantía de 7 días · Pago único</p>
 </div></header>
+
+<section><div class="w">
+<h2>Mira una receta completa del recetario</h2>
+<p class="center sub2">Así llega cada una de las 30 recetas: lista para seguir en el celular mientras cocinas.</p>
+<div class="two">
+<img src="img/pagina-receta.jpg" alt="Ejemplo de página de receta" width="800" height="1000">
+<ul class="ck">
+<li>Foto del pan terminado</li>
+<li>Tiempo, rendimiento y método de un vistazo</li>
+<li>Ingredientes en gramos y en medidas caseras, con casillas para marcar</li>
+<li>Paso a paso numerado, corto y directo</li>
+<li>Carbohidratos netos, calorías, proteína y grasa por porción (valores aproximados)</li>
+<li>Un consejo práctico en cada receta</li>
+</ul>
+</div>
+<a class="btn" href="https://pay.hotmart.com/P108786741L?off=4p6bvwju&checkoutMode=10">QUIERO PREPARAR ESTOS PANES</a>
+</div></section>
+
 
 <section><div class="w">
 <h2>Un pan diferente para cada día del mes</h2>
@@ -87,21 +106,7 @@ footer{padding:30px 20px;text-align:center;font-size:13px;opacity:.7}
 </ul>
 </div></section>
 
-<section><div class="w">
-<h2>Así se ve cada receta por dentro</h2>
-<div class="two">
-<img src="img/pagina-receta.jpg" alt="Ejemplo de página de receta" loading="lazy">
-<ul class="ck">
-<li>Foto del pan terminado</li>
-<li>Tiempo, rendimiento y método de un vistazo</li>
-<li>Ingredientes en gramos y en medidas caseras, con casillas para marcar</li>
-<li>Paso a paso numerado, corto y directo</li>
-<li>Carbohidratos netos, calorías, proteína y grasa por porción (valores aproximados)</li>
-<li>Un consejo práctico en cada receta</li>
-</ul>
-</div>
-<a class="btn" href="https://pay.hotmart.com/P108786741L?off=4p6bvwju&checkoutMode=10">QUIERO PREPARAR ESTOS PANES</a>
-</div></section>
+
 
 <section class="alt"><div class="w">
 <h2>Además, recibes 2 bonos</h2>
@@ -133,6 +138,8 @@ footer{padding:30px 20px;text-align:center;font-size:13px;opacity:.7}
 </div></section>
 
 <footer>Pan a Tu Ritmo · Los pagos se procesan por Hotmart. Este sitio no forma parte de Facebook ni de Meta.</footer>
+<div class="stick"><a class="btn" href="https://pay.hotmart.com/P108786741L?off=4p6bvwju&checkoutMode=10">QUIERO MIS 30 RECETAS · US$ 6,90</a></div>
+<script>(function(){var s=document.querySelector(".stick"),h=document.querySelector(".hero");window.addEventListener("scroll",function(){var r=h.getBoundingClientRect();s.classList.toggle("show",r.bottom<0&&(window.innerHeight+window.scrollY)<document.body.scrollHeight-200)},{passive:true})})();</script>
 <script>(function(){var q=location.search.replace(/^\?/,'');if(!q)return;var p=new URLSearchParams(q);var sck=[p.get('utm_source'),p.get('utm_campaign'),p.get('utm_content')].filter(Boolean).join('|');document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+q+(sck?'&sck='+encodeURIComponent(sck):'')})})();</script>
 <!--funil-back-redirect--><script>(function(){try{var ss=sessionStorage;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');if(a)ss.setItem("cko","1")},true);function go(){if(ss.getItem("br_ok"))return;ss.setItem("br_ok","1");location.replace("espere/"+location.search)}if(ss.getItem("cko")&&!ss.getItem("br_ok")){go();return}window.addEventListener("pageshow",function(e){if(e.persisted&&ss.getItem("cko"))go()});history.pushState({br:1},"",location.href);window.addEventListener("popstate",go)}catch(e){}})();</script><!--/funil-back-redirect-->
 </body></html>
