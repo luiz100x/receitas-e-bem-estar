@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Inter:wght@600;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;overflow:hidden}
+.c{position:relative;overflow:hidden;display:none;width:1080px;height:1920px;background:#3a2414}
+.f{height:1350px}
+.ph{position:absolute;inset:0;background:url(../T2-campeao-doces.png) 50% 100%/1080px auto no-repeat}
+h1{font-family:Fraunces,serif;font-weight:900}
+.bar{position:absolute;left:60px;right:60px;border-radius:28px;padding:30px;text-align:center;font-weight:900;color:#fff;background:#7a3e12;box-shadow:0 14px 40px rgba(0,0,0,.3);font-size:46px}
+/* V03 faixa clara */
+#V03 .bd{position:absolute;left:0;right:0;top:0;height:600px;padding:140px 60px 0;background:linear-gradient(#fbf1df 86%,rgba(251,241,223,0));text-align:center}
+#V03 h1{font-size:118px;line-height:.95;color:#3a2414}#V03 h1 em{color:#b0702a}
+/* V04 titulo embaixo */
+#V04 .ph{background-position:50% 0%;background-size:1080px auto;top:-560px}
+#V04 .bd{position:absolute;left:0;right:0;bottom:0;height:820px;padding:330px 60px 0;background:linear-gradient(rgba(43,26,16,0),#2b1a10 32%);text-align:center}
+#V04 h1{font-size:116px;line-height:.95;color:#fff4e2}#V04 h1 em{color:#f0b35a}
+#V04 .sb{margin-top:40px;font-size:44px;font-weight:800;color:#fff4e2;opacity:.9}
+/* V05 manchete invertida */
+#V05 .bd{position:absolute;left:0;right:0;top:0;height:640px;padding:120px 60px 0;background:linear-gradient(#2b1a10 88%,rgba(43,26,16,0));text-align:center}
+#V05 .tg{display:inline-block;font-size:38px;font-weight:800;color:#2b1a10;background:#f0b35a;border-radius:40px;padding:14px 34px}
+#V05 h1{margin-top:36px;font-size:112px;line-height:.98;color:#fff4e2}
+/* V06 zoom nas tortas */
+#V06 .ph{background-size:1500px auto;background-position:50% -820px}
+#V06 .bd{position:absolute;left:0;right:0;bottom:0;height:640px;padding:250px 60px 0;background:linear-gradient(rgba(43,26,16,0),#2b1a10 40%);text-align:center}
+#V06 h1{font-size:110px;line-height:.95;color:#fff4e2}#V06 h1 em{color:#f0b35a}
+/* V07 4:5 faixa escura */
+#V07 .ph{background-size:1080px auto;background-position:50% -180px}
+#V07 .bd{position:absolute;left:0;right:0;top:0;height:470px;padding:80px 50px 0;background:linear-gradient(#2b1a10 84%,rgba(43,26,16,0));text-align:center}
+#V07 h1{font-size:100px;line-height:.95;color:#fff4e2}#V07 h1 em{color:#f0b35a}
+#V07 .bar{bottom:50px;font-size:42px;padding:24px}
+/* V08 4:5 faixa clara, titulo embaixo */
+#V08 .ph{background-size:1080px auto;background-position:50% -560px}
+#V08 .bd{position:absolute;left:0;right:0;bottom:0;height:470px;padding:70px 50px 0;background:#fbf1df;text-align:center;border-top:10px solid #b0702a}
+#V08 h1{font-size:96px;line-height:.95;color:#3a2414}#V08 h1 em{color:#b0702a}
+#V08 .sb{margin-top:26px;font-size:40px;font-weight:800;color:#7a3e12}
+/* V09 etiqueta kraft */
+#V09 .tag{position:absolute;left:110px;right:110px;top:110px;height:470px;background:#efd9b4;border-radius:22px;transform:rotate(-2.5deg);box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center;padding-top:60px;border:3px dashed #a77b46}
+#V09 .tag b{font-family:Caveat,cursive;font-size:122px;line-height:.95;color:#2b1a10;display:block}
+#V09 .tag span{display:block;margin-top:26px;font-family:Caveat,cursive;font-size:62px;color:#7a3e12}
+#V09 .ph{top:0}
+#V09 .cv{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(#5a3a22 80%,rgba(90,58,34,0))}
+/* V10 estilo stories */
+#V10 .cv{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(#4a2f1c 85%,rgba(74,47,28,0))}
+#V10 .st{position:absolute;left:0;right:0;top:170px;text-align:center}
+#V10 .st p{display:inline-block;background:#fff;color:#111;font-weight:900;font-size:70px;line-height:1.15;padding:10px 26px;border-radius:18px;margin:6px 0}
+#V10 .st .y{background:#f0b35a}
+#V10 .bar{background:#fff;color:#111;bottom:120px}
+</style></head><body>
+<div class="c" id="V03"><div class="ph"></div><div class="bd"><h1>Produza, congele,<br><em>venda e lucre</em></h1></div><div class="bar" style="bottom:90px">30 receitas de tortas para vender</div></div>
+<div class="c" id="V04"><div class="ph"></div><div class="bd"><h1>Produza, congele,<br><em>venda e lucre</em></h1><div class="sb">30 receitas de tortas para vender</div></div></div>
+<div class="c" id="V05"><div class="ph"></div><div class="bd"><span class="tg">Produza, congele, venda e lucre</span><h1>30 receitas de tortas para vender</h1></div></div>
+<div class="c" id="V06"><div class="ph"></div><div class="bd"><h1>Produza, congele,<br><em>venda e lucre</em></h1><div class="bar" style="position:relative;left:0;right:0;margin-top:50px">30 receitas de tortas para vender</div></div></div>
+<div class="c f" id="V07"><div class="ph"></div><div class="bd"><h1>Produza, congele,<br><em>venda e lucre</em></h1></div><div class="bar">30 receitas de tortas para vender</div></div>
+<div class="c f" id="V08"><div class="ph"></div><div class="bd"><h1>Produza, congele,<br><em>venda e lucre</em></h1><div class="sb">30 receitas de tortas para vender</div></div></div>
+<div class="c" id="V09"><div class="ph"></div><div class="cv"></div><div class="tag"><b>Produza, congele,<br>venda e lucre</b><span>30 receitas de tortas para vender</span></div></div>
+<div class="c" id="V10"><div class="ph"></div><div class="cv"></div><div class="st"><p>Produza 🍰</p><br><p>congele ❄️</p><br><p class="y">venda e lucre 💰</p></div><div class="bar">30 receitas de tortas para vender</div></div>
+<script>document.getElementById(location.hash.slice(1)).style.display='block';</script>
+</body></html>
