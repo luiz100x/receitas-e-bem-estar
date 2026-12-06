@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;overflow:hidden}
+.c{position:relative;overflow:hidden;display:none}
+.s{width:1080px;height:1920px}.p{width:1080px;height:1350px}
+h1{font-family:Fraunces,serif;font-weight:900}
+.k{font-size:32px;letter-spacing:6px;font-weight:800;color:#c4672a;text-align:center}
+.bar{position:absolute;left:60px;right:60px;border-radius:28px;padding:30px;text-align:center;font-weight:900;color:#fff;background:#7a3e12;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.ck{list-style:none}.ck li{position:relative;padding:14px 0 14px 70px;font-weight:700;color:#2e1f14;line-height:1.2}
+.ck li:before{content:"✓";position:absolute;left:0;top:10px;width:50px;height:50px;border-radius:50%;background:#5d7a3e;color:#fff;font-weight:900;text-align:center;line-height:50px;font-size:30px}
+.cream{background:linear-gradient(170deg,#fbf1df,#efd6b0)}
+/* T5 */
+#M5 h1{font-size:96px;line-height:1;color:#7a3e12;text-align:center;padding:0 60px;margin-top:20px}
+#M5 .pg{position:absolute;left:150px;top:520px;width:780px;transform:rotate(-2deg);box-shadow:0 30px 70px rgba(60,30,10,.35);border-radius:10px}
+#M5 .st{position:absolute;right:50px;top:470px;background:#5d7a3e;color:#fff;border-radius:30px;padding:28px 34px;transform:rotate(3deg);box-shadow:0 14px 30px rgba(0,0,0,.3);text-align:center}
+#M5 .st b{display:block;font-family:Fraunces,serif;font-size:60px}#M5 .st span{font-size:30px;font-weight:800}
+/* T6 */
+#M6{background:#2b1a10}
+#M6 h1{font-size:104px;line-height:1;color:#fff4e2;text-align:center;padding:120px 60px 0}
+#M6 .ab{position:absolute;top:470px;width:470px;height:930px;border-radius:30px;background-image:url(../T2-campeao-doces.png);background-size:1350px auto;border:8px solid #fff4e2}
+#M6 .a{left:50px;background-position:-40px -640px}#M6 .b{right:50px;background-position:-370px -980px}
+#M6 .lb{position:absolute;top:1440px;width:470px;text-align:center;color:#fff4e2;font-size:44px;font-weight:900}
+#M6 .lb i{display:inline-block;width:76px;height:76px;border-radius:50%;background:#c4672a;font-style:normal;line-height:76px;margin-right:14px}
+/* T7 */
+#M7 .kit{width:1080px;height:520px;background:url(../v2/tortas-kit.jpg) center/cover}
+#M7 h1{font-size:88px;color:#7a3e12;text-align:center;margin-top:50px;line-height:1}
+#M7 .ck{margin:60px 90px 0}#M7 .ck li{font-size:50px;padding-top:22px;padding-bottom:22px}
+#M7 .pr{text-align:center;margin-top:40px;font-family:Fraunces,serif;font-size:120px;color:#5d7a3e}
+/* T8 */
+#M8 .ph{position:absolute;inset:0;background:url(../T2-campeao-doces.png) 50% 100%/1080px auto no-repeat;background-color:#3a2414}
+#M8 .bd{position:absolute;left:0;right:0;top:0;height:640px;padding:150px 60px 0;background:linear-gradient(#2b1a10 88%,rgba(43,26,16,0));text-align:center}
+#M8 h1{font-size:120px;line-height:.95;color:#fff4e2}#M8 h1 em{color:#f0b35a}
+/* PAN */
+#P5 .cv{position:absolute;right:60px;top:280px;width:420px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(60,30,10,.35);border-radius:8px}
+#P5 h1{font-size:84px;line-height:1;color:#7a3e12;padding:70px 60px 0}
+#P5 .ck{position:absolute;left:60px;top:330px;width:540px}#P5 .ck li{font-size:40px;padding-top:20px;padding-bottom:20px}
+#P5 .pr{position:absolute;left:60px;top:900px;font-family:Fraunces,serif;font-size:96px;color:#5d7a3e}
+#P5 .pr small{display:block;font-family:Inter;font-size:30px;color:#2e1f14;font-weight:700}
+#P6 .ph{position:absolute;left:0;right:0;top:0;height:820px;background:url(../../pan/img/r05.jpg) center/cover}
+#P6 .tx{position:absolute;top:780px;left:0;right:0;text-align:center}
+#P6 h1{font-size:92px;line-height:1.02;color:#7a3e12;padding:60px 50px 0}#P6 h1 em{color:#5d7a3e;font-style:normal}
+#P7 h1{font-size:84px;color:#7a3e12;text-align:center;padding:60px 60px 0;line-height:1}
+#P7 .ix{position:absolute;left:190px;top:300px;width:700px;box-shadow:0 30px 60px rgba(60,30,10,.3);border-radius:8px}
+
+#M7 .cv{display:block;margin:110px auto 0;width:520px;transform:rotate(-2deg);box-shadow:0 30px 70px rgba(60,30,10,.35);border-radius:8px}
+#M7 h1{margin-top:60px}
+
+#M6 .a{background:url(../v2/g5-limao.jpg) -250px -470px/auto 1400px no-repeat!important}
+#M6 .b{background:url(../v2/doce-morango.jpg) -698px -300px/auto 1400px no-repeat!important}
+#M8 .ph{background:url(../v2/hero.jpg) -612px 0/auto 1920px no-repeat!important}
+</style></head><body>
+<div class="c s cream" id="M5"><div class="k" style="padding-top:110px">RECETA INCLUIDA</div><h1>Mira una receta por dentro antes de comprar</h1>
+<img class="pg" src="../v2/tartas-mx-p12.png"><div class="st"><b>US$ 8</b><span>de costo</span><b style="margin-top:10px">US$ 19 a 23</b><span>vendiéndola entera*</span></div>
+<div style="position:absolute;left:60px;right:60px;bottom:220px;text-align:center;font-size:24px;color:#5a3a20">*Estimación del e-book para 2026. El precio cambia según tu ciudad.</div>
+<div class="bar" style="bottom:80px;font-size:50px">30 recetas como esta en el e-book</div></div>
+<div class="c s" id="M6"><h1>¿Cuál harías primero?</h1><div class="ab a"></div><div class="ab b"></div>
+<div class="lb" style="left:50px"><i>A</i>Limón</div><div class="lb" style="right:50px"><i>B</i>Fresa</div>
+<div class="bar" style="bottom:110px;font-size:46px;background:#c4672a">Las dos están entre las 30 recetas</div></div>
+<div class="c s cream" id="M7"><img class="cv" src="../v2/tartas-mx-capa.png"><h1>30 recetas de tartas y pays para hacer y vender</h1>
+<ul class="ck"><li>Receta paso a paso</li><li>Costo y precio sugerido de cada una</li><li>Cómo congelar y tener listas para vender</li><li>Cómo conseguir tus primeras clientas</li></ul>
+<div class="bar" style="bottom:80px;font-size:46px;background:#5d7a3e">Toca en Más información</div></div>
+<div class="c s" id="M8"><div class="ph"></div><div class="bd"><h1>Hornea, congela,<br><em>vende y gana</em></h1></div>
+<div class="bar" style="bottom:90px;font-size:46px">30 recetas de tartas para vender desde casa</div></div>
+<script>const id=location.hash.slice(1);document.getElementById(id).style.display='block';</script>
+</body></html>
