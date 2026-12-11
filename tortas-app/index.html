@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>App Tortas que Vendem | Sua confeitaria de tortas no celular</title>
+<meta name="description" content="O aplicativo com as tortas que mais vendem, o preço certo de cada uma, as encomendas da semana e uma receita nova toda semana. Para vender tortas da cozinha de casa.">
+<meta name="theme-color" content="#4f5a33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<!--pixel Tortas que Vendem-->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2612963329207531');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2612963329207531&ev=PageView&noscript=1"/></noscript>
+<!--clarity--><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zn5377g66u");
+(function(){try{var p=new URLSearchParams(location.search);["utm_source","utm_campaign","utm_medium","utm_content","utm_term"].forEach(function(k){var v=p.get(k);if(v)clarity("set",k,v)})}catch(e){}clarity("set","page_variant","tortas-app");clarity("set","experiment","tortas-app-assinatura");})();</script>
+<style>
+:root{--olive:#4f5a33;--olive-d:#3a4325;--olive-2:#5f6b40;--gold:#c09a4e;--gold-2:#a8823a;--gold-l:#f3d38b;--cream:#f8f6f0;--cream-2:#f1ecdf;--line:#e9e4d6;--text:#45443f;--ink:#2b2a26;--muted:#7a776f;--ok:#25a35a;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Nunito,system-ui,-apple-system,sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;position:relative}
+.alt{background:var(--cream)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--olive);line-height:1.15}
+h1{font-size:clamp(31px,8.4vw,58px);font-weight:800;letter-spacing:-.6px}
+h2{font-size:clamp(27px,6.4vw,42px);font-weight:800;text-align:center;letter-spacing:-.3px}
+h3{font-size:19px;font-weight:700}
+h1 em,h2 em{font-style:italic;color:var(--gold-2)}
+.pill{display:table;margin:0 auto 14px;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:#f3eee2;color:var(--olive)}
+.lead{text-align:center;color:var(--muted);max-width:620px;margin:12px auto 34px;font-size:16.5px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;margin:0 auto;padding:18px 22px;border-radius:16px;background:linear-gradient(180deg,#cfab5f,#ad873b);color:#fff;font-weight:900;font-size:17.5px;text-decoration:none;box-shadow:0 12px 26px rgba(176,138,62,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:active{transform:scale(.98)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.ol{background:linear-gradient(180deg,#5f6b40,#46502c);box-shadow:0 12px 26px rgba(79,90,51,.35)}
+.under{text-align:center;font-size:13.5px;color:var(--muted);margin-top:10px}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:12px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn:after,.float,.ring{animation:none!important}}
+
+/* barra do topo */
+.top{background:var(--olive-d);color:#eef0e4;text-align:center;font-size:12.5px;font-weight:800;padding:8px 12px;letter-spacing:.2px}
+.top b{color:var(--gold-l)}
+
+/* hero */
+.hero{padding:18px 0 46px;background:radial-gradient(120% 70% at 50% 0%,#fbf8f0 0%,#fff 60%);overflow:hidden}
+.hero .pill{margin-bottom:10px;font-size:10.5px}
+.hero h1{text-align:center}
+.hero .sub{text-align:center;max-width:560px;margin:22px auto 0;font-size:16.5px;color:var(--text)}
+.hgrid{display:grid;gap:0;align-items:center}
+.stage{position:relative;width:100%;max-width:360px;margin:14px auto 0;height:268px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.stage .phone{width:290px;max-width:290px;transform:scale(.74);transform-origin:top center;margin-top:4px}
+.stage .float{max-width:156px;padding:6px 9px;gap:6px;border-radius:12px}.stage .float b{font-size:10.5px}.stage .float small{font-size:9.5px}.stage .float .fi{width:24px;height:24px;border-radius:7px}.stage .float .fi svg{width:13px;height:13px}
+.ring{position:absolute;left:50%;top:40px;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:radial-gradient(circle,rgba(192,154,78,.22),rgba(192,154,78,0) 65%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);opacity:.7}}
+.hcta{max-width:440px;margin:0 auto;width:100%}
+.hcta .btn{margin-top:6px}
+.price-line{text-align:center;margin-top:9px;font-size:14px;color:var(--ink);font-weight:700}
+.price-line b{color:var(--gold-2);font-size:17px}
+.ilus{text-align:center;font-size:11.5px;color:#9a968b;margin-top:4px}
+.hl{list-style:none;margin:16px auto 0;max-width:420px}
+.hl li{position:relative;padding:5px 0 5px 30px;font-size:15.5px;font-weight:600}
+.hl li:before{content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:var(--olive) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+@media(min-width:900px){
+ .hero{padding:46px 0 70px}
+ .hgrid{grid-template-columns:1.1fr .9fr;grid-template-areas:"tx st" "cta st";column-gap:40px}
+ .htx{grid-area:tx;align-self:end}.stage{grid-area:st;height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none;max-width:380px;padding:10px 0}
+ .hcta{grid-area:cta;align-self:start;margin:0}
+ .hero h1,.hero .sub,.price-line{text-align:left;margin-left:0}.hero .pill{margin-left:0}.hl{margin-left:0}.trust{justify-content:flex-start}.hero .btn{margin-left:0;margin-top:22px}.hero .ilus{text-align:left}
+ .stage .float{max-width:190px;padding:8px 11px}.stage .float b{font-size:11.5px}.stage .float small{font-size:10.5px}.stage .float .fi{width:30px;height:30px}
+ .stage .phone{transform:none;margin-top:0}
+ .ring{top:50%;margin-top:-210px;width:420px;height:420px;margin-left:-210px}
+}
+/* celular */
+.phone{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:300/610;background:#151512;border-radius:46px;padding:11px;box-shadow:0 40px 80px -20px rgba(40,44,22,.45),0 0 0 2px #2d2d28 inset,0 0 0 1px #000}
+.phone:before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:88px;height:25px;background:#000;border-radius:20px;z-index:5}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fbf9f4}
+.scr{position:absolute;inset:0;opacity:0;transform:translateX(18px);transition:opacity .5s ease,transform .5s ease;display:flex;flex-direction:column;font-size:12px;color:var(--ink)}
+.scr.on{opacity:1;transform:none}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font-size:11px;font-weight:800;color:var(--ink);height:44px}
+.sb i{font-style:normal;letter-spacing:1px}
+.ah{padding:6px 16px 10px}
+.ah small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.ah b{font-family:"Playfair Display",serif;font-size:19px;color:var(--olive);line-height:1.15;display:block}
+.body{flex:1;overflow:hidden;padding:0 14px}
+.nav{display:flex;justify-content:space-around;align-items:center;padding:8px 6px 18px;background:#fff;border-top:1px solid #eee8da}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;font-weight:800;color:#a29e92}
+.nav span svg{width:18px;height:18px}
+.nav span.on{color:var(--olive)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi div{background:#fff;border:1px solid #efe9db;border-radius:14px;padding:9px 10px}
+.kpi small{display:block;font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.kpi b{font-size:17px;color:var(--olive);font-weight:900}
+.kpi .g b{color:var(--ok)}
+.hcard{position:relative;border-radius:16px;overflow:hidden;height:112px;margin-bottom:10px}
+.hcard img{width:100%;height:100%;object-fit:cover}
+.hcard div{position:absolute;inset:auto 0 0 0;padding:22px 11px 9px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.hcard small{font-size:8.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--gold-l)}
+.hcard b{display:block;font-size:13.5px;font-weight:900}
+.row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #efe9db;border-radius:13px;padding:7px 9px;margin-bottom:7px}
+.row img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{font-size:9.5px;color:var(--muted);font-weight:700}
+.tag{font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;background:#eef3e6;color:var(--olive);white-space:nowrap}
+.tag.gd{background:#fbf1dc;color:#8a6a24}
+.tag.rd{background:#fde9e6;color:#b3261e}
+.chips{display:flex;gap:6px;margin-bottom:9px}
+.chips span{font-size:9.5px;font-weight:900;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid #e9e2d1;color:var(--muted)}
+.chips span.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rc{background:#fff;border:1px solid #efe9db;border-radius:13px;overflow:hidden}
+.rc img{width:100%;height:66px;object-fit:cover}
+.rc div{padding:6px 8px 8px}
+.rc b{display:block;font-size:10.5px;line-height:1.2}
+.rc small{font-size:9px;color:var(--ok);font-weight:900}
+.new{position:relative}
+.new:after{content:"NOVA";position:absolute;top:6px;left:6px;font-size:8px;font-weight:900;padding:2px 6px;border-radius:6px;background:var(--gold);color:#fff;letter-spacing:.5px}
+.calcbox{background:#fff;border:1px solid #efe9db;border-radius:16px;padding:11px}
+.calcbox .ln{display:flex;justify-content:space-between;font-size:10.5px;padding:4px 0;border-bottom:1px dashed #eee6d4}
+.calcbox .ln:last-child{border:none}
+.bigp{margin-top:9px;border-radius:14px;background:var(--olive);color:#fff;padding:11px;text-align:center}
+.bigp small{display:block;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;opacity:.85}
+.bigp b{font-family:"Playfair Display",serif;font-size:27px;color:var(--gold-l)}
+.split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.split div{background:#fff;border:1px solid #efe9db;border-radius:11px;padding:6px 4px;text-align:center}
+.split small{display:block;font-size:8.5px;color:var(--muted);font-weight:800}
+.split b{font-size:12px;color:var(--olive)}
+.day{font-size:9.5px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin:8px 2px 6px}
+.ord{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #efe9db;border-left:4px solid var(--gold);border-radius:12px;padding:8px 9px;margin-bottom:7px}
+.ord.ok{border-left-color:var(--ok)}
+.ord .h{font-weight:900;font-size:11px;color:var(--olive);width:34px;flex:none}
+.ord .t{flex:1;min-width:0}
+.ord .t b{display:block;font-size:11px}
+.ord .t small{font-size:9.5px;color:var(--muted);font-weight:700}
+.menu{border-radius:16px;overflow:hidden;background:var(--olive);color:#fff;text-align:center}
+.menu .mt{padding:12px 10px 6px}
+.menu .mt small{font-size:8.5px;letter-spacing:1.4px;font-weight:900;color:var(--gold-l)}
+.menu .mt b{display:block;font-family:"Playfair Display",serif;font-size:18px}
+.menu .mi{display:flex;justify-content:space-between;padding:5px 14px;font-size:10.5px;border-top:1px solid rgba(255,255,255,.12)}
+.menu .mi b{color:var(--gold-l)}
+.menu img{height:70px;width:100%;object-fit:cover}
+.wa{margin-top:9px;display:flex;align-items:center;justify-content:center;gap:6px;background:#25d366;color:#fff;border-radius:12px;padding:9px;font-weight:900;font-size:11px}
+.wa svg{width:14px;height:14px}
+.cook{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 6px}
+.cook .stp{font-size:10px;font-weight:900;color:var(--gold-2);letter-spacing:1px;text-transform:uppercase}
+.cook p{font-family:"Playfair Display",serif;font-size:19px;color:var(--ink);line-height:1.25;margin:8px 0 14px}
+.timer{margin:0 auto;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--gold) 0 68%,#efe9db 68% 100%);display:flex;align-items:center;justify-content:center}
+.timer div{width:92px;height:92px;border-radius:50%;background:#fbf9f4;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer b{font-size:22px;color:var(--olive);font-weight:900;font-variant-numeric:tabular-nums}
+.timer small{font-size:8.5px;color:var(--muted);font-weight:800}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#e1dacb}
+.dots i.on{width:18px;border-radius:4px;background:var(--olive)}
+.cbtn{margin-top:14px;background:var(--olive);color:#fff;border-radius:12px;padding:10px;font-weight:900;font-size:11.5px}
+/* avisos flutuantes */
+.float{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.97);border:1px solid #ece5d4;border-radius:14px;padding:8px 11px;box-shadow:0 14px 30px rgba(40,44,22,.18);font-size:11.5px;line-height:1.25;max-width:190px;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .5s,transform .5s}
+.float.on{opacity:1;transform:none}
+.float b{display:block;color:var(--ink);font-size:11.5px}
+.float small{color:var(--muted);font-weight:700;font-size:10.5px}
+.float .fi{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--olive)}
+.float .fi svg{width:16px;height:16px}
+.f1{top:20%;left:0}.f2{top:52%;right:0}.f3{top:36%;left:0}
+@media(min-width:900px){.f1{top:16%;left:-14%}.f2{top:47%;right:-12%}.f3{bottom:14%;top:auto;left:-10%}}
+.f2 .fi{background:var(--gold)}.f3 .fi{background:#25d366}
+
+/* provas */
+.prova{padding:40px 0 44px}
+.pgrid{display:grid;gap:16px;max-width:820px;margin:22px auto 0}
+.pc{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:10px 10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.pc img{width:100%;border-radius:14px}
+.pc span{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:12.5px;font-weight:800;color:#5d6b57}
+.pc span:before{content:"";width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.18)}
+.dis{max-width:620px;margin:18px auto 0;text-align:center;font-size:12.5px;color:var(--muted)}
+@media(min-width:760px){.pgrid{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* dor */
+.pains{display:grid;gap:12px;max-width:760px;margin:0 auto}
+.pain{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.pain .x{flex:none;width:34px;height:34px;border-radius:10px;background:#fbeae7;color:#b3261e;display:flex;align-items:center;justify-content:center;font-weight:900}
+.pain b{display:block;color:var(--ink);font-size:16px}
+.pain p{font-size:14.5px;color:var(--muted);margin-top:2px}
+.turn{max-width:640px;margin:26px auto 0;text-align:center;font-family:"Playfair Display",serif;font-size:clamp(21px,5vw,27px);color:var(--olive);line-height:1.3}
+.turn em{color:var(--gold-2)}
+
+/* tour do app */
+.tour{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;max-width:980px;margin:0 auto}
+.tour>*{min-width:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:800 14px Nunito,sans-serif;color:var(--muted);cursor:pointer;transition:all .25s;-webkit-tap-highlight-color:transparent}
+.tab svg{width:17px;height:17px}
+.tab.on{background:var(--olive);border-color:var(--olive);color:#fff;box-shadow:0 8px 18px rgba(79,90,51,.25)}
+.tinfo{min-height:150px}
+.tinfo h3{font-size:clamp(22px,5.4vw,28px);margin:10px 0 8px}
+.tinfo p{font-size:15.5px}
+.tinfo ul{list-style:none;margin-top:12px}
+.tinfo li{position:relative;padding:4px 0 4px 24px;font-size:14.5px;font-weight:600}
+.tinfo li:before{content:"✓";position:absolute;left:0;top:4px;color:var(--gold-2);font-weight:900}
+.prog{height:3px;background:var(--line);border-radius:3px;margin-top:16px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold)}
+@media(min-width:860px){.tour{grid-template-columns:330px minmax(0,1fr)}.tour .phone{max-width:310px}}
+
+/* calculadora */
+.calc{background:var(--olive);color:#fff;overflow:hidden}
+.calc h2{color:#fff}.calc h2 em{color:var(--gold-l)}
+.calc .lead{color:#dfe3cf}
+.calc .pill{background:rgba(255,255,255,.14);color:#fff}
+.cwrap{max-width:560px;margin:0 auto;background:#fff;color:var(--ink);border-radius:26px;padding:22px 20px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.cwrap label{display:block;font-size:12px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:4px 0 8px}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sel button{font:800 14px Nunito,sans-serif;padding:9px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sel button.on{border-color:var(--olive);background:#f1f4ea;color:var(--olive)}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:4px 6px 4px 14px;font-size:20px;font-weight:900;color:var(--olive)}
+.money input{flex:1;min-width:0;border:none;outline:none;font:900 22px Nunito,sans-serif;color:var(--ink);padding:10px 8px;background:transparent}
+.money:focus-within{border-color:var(--gold)}
+.range{width:100%;margin:14px 0 4px;accent-color:var(--olive)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.res div{background:var(--cream);border-radius:14px;padding:12px 6px;text-align:center}
+.res small{display:block;font-size:10.5px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.res b{display:block;font-size:20px;color:var(--olive);font-weight:900;margin-top:2px}
+.res .hl2{background:var(--olive)}.res .hl2 small{color:#dfe3cf}.res .hl2 b{color:var(--gold-l)}
+.lucro{margin-top:12px;text-align:center;font-size:15px;font-weight:700}
+.lucro b{color:var(--ok);font-size:18px;white-space:nowrap}
+.cnote{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* receitas */
+.rtabs{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.rtabs button{font:900 14px Nunito,sans-serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.rtabs button.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.rlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:0 auto}
+.rlist div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.rlist div:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.rlist[hidden]{display:none}
+.weekly{max-width:760px;margin:20px auto 0;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fffaf0,#fbf1dc);border:1.5px solid #ecd9ad;border-radius:20px;padding:16px 18px}
+.weekly .wi{flex:none;width:48px;height:48px;border-radius:14px;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center}
+.weekly .wi svg{width:24px;height:24px}
+.weekly b{display:block;color:var(--ink);font-size:16px}
+.weekly p{font-size:14px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:20px auto 0}
+.gal img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%}
+
+/* como funciona */
+.steps{display:grid;gap:14px;max-width:860px;margin:0 auto}
+.st{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.st .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--olive);color:#fff;font-family:"Playfair Display",serif;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+.st b{display:block;color:var(--ink);font-size:16px}
+.st p{font-size:14.5px;color:var(--muted);margin-top:2px}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}.st{flex-direction:column}}
+
+/* comparação */
+.cmp{max-width:640px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.cmp .r{display:grid;grid-template-columns:1.5fr .8fr .8fr;align-items:center;border-top:1px solid var(--line);font-size:14px}
+.cmp .r:first-child{border-top:none;background:var(--cream);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.cmp .r>*{padding:11px 12px}
+.cmp .r>*:nth-child(2),.cmp .r>*:nth-child(3){text-align:center}
+.cmp .r>*:nth-child(3){background:#f6f8f0;font-weight:900;color:var(--olive)}
+.cmp .r:first-child>*:nth-child(3){background:var(--olive);color:#fff}
+.y{color:var(--ok);font-weight:900}.n{color:#c0bcb1;font-weight:900}
+
+/* planos */
+.plans{display:grid;gap:16px;max-width:900px;margin:0 auto;align-items:stretch}
+.plan{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:26px 22px 22px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--gold);box-shadow:0 26px 60px rgba(176,138,62,.22);order:-1}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(180deg,#cfab5f,#ad873b);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px;box-shadow:0 8px 18px rgba(176,138,62,.35)}
+.plan h3{font-size:24px;text-align:center}
+.plan .ps{text-align:center;font-size:14px;color:var(--muted);margin-top:2px}
+.pp{text-align:center;margin:16px 0 4px}
+.pp s{display:block;font-size:15px;color:#a19d92;font-weight:700}
+.pp .v{font-family:"Playfair Display",serif;font-size:52px;font-weight:800;color:var(--olive);line-height:1}
+.pp .v sup{font-size:22px;vertical-align:top;position:relative;top:8px;margin-right:2px}
+.pp .v small{font-family:Nunito,sans-serif;font-size:16px;color:var(--muted);font-weight:800}
+.pp .eq{display:inline-block;margin-top:8px;font-size:13px;font-weight:900;color:var(--ok);background:#e9f6ee;padding:5px 10px;border-radius:999px}
+.plan ul{list-style:none;margin:14px 0 18px;flex:1}
+.plan li{position:relative;padding:6px 0 6px 28px;font-size:14.5px;font-weight:600;border-bottom:1px dashed #eee8da}
+.plan li:last-child{border:none}
+.plan li:before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border-radius:50%;background:#eef3e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f5a33' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan li.gift:before{background:#fbf1dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8823a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan .btn{font-size:16.5px}
+.plan .ft{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px}
+.solo{max-width:560px;margin:22px auto 0;text-align:center;font-size:14px;color:var(--muted)}
+.solo a{color:var(--olive);font-weight:800}
+@media(min-width:860px){.plans{grid-template-columns:1fr 1fr}.plan.best{order:0}}
+
+/* pop-up do mensal */
+.mo{position:fixed;inset:0;z-index:90;background:rgba(30,32,20,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
+.mo.show{display:flex}
+.mo .bx{width:100%;max-width:460px;background:#fff;border-radius:26px 26px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));text-align:center;animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.mo h3{font-size:24px;margin:4px 0 6px}.mo h3 em{color:var(--gold-2)}
+.mo p{font-size:15px;color:var(--muted)}
+.mo .mp{margin:14px 0 16px;font-family:"Playfair Display",serif;font-size:40px;font-weight:800;color:var(--olive)}
+.mo .mp small{font-family:Nunito,sans-serif;font-size:15px;color:var(--muted)}
+.mo .no{display:block;margin-top:14px;font-size:14px;color:var(--muted);font-weight:700}
+.mo .x{position:absolute;right:16px;top:12px;background:none;border:none;font-size:26px;color:#aaa;cursor:pointer}
+@media(min-width:620px){.mo{align-items:center}.mo .bx{border-radius:26px;position:relative}}
+/* garantia */
+.gbox{display:flex;gap:20px;align-items:center;max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.seal{flex:none;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,#d6b46c,#a8823a);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:11px;letter-spacing:1px;box-shadow:0 0 0 6px #fbf1dc}
+.seal b{font-family:"Playfair Display",serif;font-size:40px;line-height:1}
+.gbox h3{font-size:22px;margin-bottom:6px}
+.gbox p{font-size:15px}
+@media(max-width:620px){.gbox{flex-direction:column;text-align:center}}
+
+/* faq */
+.faq{max-width:720px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:16px 18px}
+summary{cursor:pointer;font-weight:900;color:var(--olive);list-style:none;display:flex;justify-content:space-between;gap:10px;font-size:15.5px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--gold)}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;font-size:15px}
+
+/* final */
+.final{background:linear-gradient(180deg,var(--olive),var(--olive-d));color:#fff;text-align:center;overflow:hidden}
+.final h2{color:#fff}.final h2 em{color:var(--gold-l)}
+.final p{max-width:560px;margin:12px auto 26px;color:#dfe3cf;font-size:16.5px}
+.final img{max-width:520px;margin:0 auto 26px;border-radius:20px;box-shadow:0 26px 50px rgba(0,0,0,.35)}
+footer{background:var(--olive-d);color:#c9cfb6;text-align:center;font-size:12.5px;padding:26px 20px 110px;line-height:1.7}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -8px 24px rgba(0,0,0,.1);transform:translateY(120%);transition:transform .35s}
+.stick.show{transform:none}
+.stick .in{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto}
+.stick .tx{flex:none;font-size:12px;line-height:1.25;color:var(--muted);font-weight:700}
+.stick .tx b{display:block;color:var(--olive);font-size:15px;font-weight:900}
+.stick .btn{margin:0;padding:14px 12px;font-size:15px;border-radius:14px}
+</style>
+</head>
+<body>
+
+<div class="top">Novo: <b>Tortas que Vendem</b> agora é aplicativo</div>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="wrap hgrid">
+  <div class="htx">
+   <span class="pill">✦ App + 30 receitas + 1 nova/semana</span>
+   <h1>Sua confeitaria de tortas <em>inteira no celular</em></h1>
+  </div>
+  <div class="stage" id="heroStage">
+    <div class="ring"></div>
+    <div class="float f1" data-f="0"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span><span><b>Encomenda anotada</b><small>Holandesa · sábado 10h</small></span></div>
+    <div class="float f2" data-f="1"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span><span><b>Preço calculado</b><small>Torta de Limão: R$ 75</small></span></div>
+    <div class="float f3" data-f="2"><span class="fi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span><span><b>Cardápio pronto</b><small>pronto para o status</small></span></div>
+    <div class="phone" id="heroPhone"><div class="screen"></div></div>
+  </div>
+  <div class="hcta">
+   <a class="btn" href="#planos" data-go="planos">Quero o app agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <p class="price-line">Plano anual: <b>R$ 97 por ano</b> (dá R$ 8,08/mês) · 7 dias de garantia</p>
+   <p class="ilus">Telas ilustrativas, com valores de exemplo.</p>
+   <p class="sub">As tortas que mais vendem, o preço certo de cada uma e as encomendas da semana num app só. Você abre, produz e vende, da cozinha da sua casa.</p>
+   <ul class="hl">
+    <li>30 tortas que vendem (15 doces e 15 salgadas)</li>
+    <li>Calculadora que diz quanto cobrar em cada torta</li>
+    <li>Agenda de encomendas e cardápio pronto para o WhatsApp</li>
+    <li>Uma receita nova toda semana, no ritmo das datas que vendem</li>
+   </ul>
+   <div class="trust"><span>⚡ Acesso na hora</span><span>📱 Android e iPhone</span><span>💳 Pix ou cartão</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROVA REAL -->
+<section class="prova alt">
+ <div class="wrap">
+  <span class="pill">✦ Quem começou com as receitas</span>
+  <h2>Mensagens reais que recebemos</h2>
+  <div class="pgrid">
+   <div class="pc rv"><img src="../depoimentos/tortas-1.webp" alt="Mensagem de cliente no WhatsApp" loading="lazy" width="600" height="600"><span>Mensagem recebida por WhatsApp</span></div>
+   <div class="pc rv"><img src="../depoimentos/tortas-2.webp" alt="Mensagem de cliente no WhatsApp" loading="lazy" width="600" height="600"><span>Mensagem recebida por WhatsApp</span></div>
+  </div>
+  <p class="dis">Mensagens de quem comprou o eBook Tortas que Vendem, com os dados pessoais escondidos. Cada resultado depende da região, da produção e da dedicação.</p>
+ </div>
+</section>
+
+<!-- DOR -->
+<section>
+ <div class="wrap">
+  <span class="pill">✦ Por que tanta gente para no meio</span>
+  <h2>Fazer torta você já sabe.<br><em>O que trava é o resto.</em></h2>
+  <p class="lead">Quem tenta vender da cozinha de casa costuma esbarrar nas mesmas quatro coisas.</p>
+  <div class="pains">
+   <div class="pain rv"><span class="x">?</span><div><b>Não sabe quanto cobrar</b><p>Cobra pouco para não perder a cliente e, no fim do mês, a conta não fecha.</p></div></div>
+   <div class="pain rv"><span class="x">?</span><div><b>Não sabe o que oferecer</b><p>Faz o que gosta, não o que a cliente procura, e a torta encalha.</p></div></div>
+   <div class="pain rv"><span class="x">?</span><div><b>Pedido anotado no caderno</b><p>Esquece encomenda, confunde data, não lembra quem já pagou o sinal.</p></div></div>
+   <div class="pain rv"><span class="x">?</span><div><b>Cardápio sempre igual</b><p>A cliente compra uma vez e some, porque não tem novidade para oferecer.</p></div></div>
+  </div>
+  <p class="turn rv">Por isso as 30 receitas viraram um <em>aplicativo</em>: ele resolve essas quatro partes por você.</p>
+ </div>
+</section>
+
+<!-- TOUR DO APP -->
+<section class="alt" id="app">
+ <div class="wrap">
+  <span class="pill">✦ Por dentro do app</span>
+  <h2>Tudo o que você precisa para vender, <em>num toque</em></h2>
+  <p class="lead">Toque nas abas e veja cada parte do aplicativo.</p>
+  <div class="tour">
+   <div><div class="phone" id="tourPhone"><div class="screen"></div></div><p class="ilus" style="text-align:center">Tela ilustrativa, com valores de exemplo.</p></div>
+   <div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tinfo" id="tinfo" aria-live="polite"></div>
+    <div class="prog"><i id="prog"></i></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calc" id="calc">
+ <div class="wrap">
+  <span class="pill">✦ Teste agora, de graça</span>
+  <h2>Quanto você deveria <em>cobrar</em> nessa torta?</h2>
+  <p class="lead">Esta é a calculadora que vem no app. Escolha a torta, coloque quanto gastou nos ingredientes e veja o preço.</p>
+  <div class="cwrap rv">
+   <label>1. Qual torta?</label>
+   <div class="sel" id="csel">
+    <button type="button" class="on" data-c="38">Limão</button>
+    <button type="button" data-c="52">Holandesa</button>
+    <button type="button" data-c="45">Frango cremosa</button>
+    <button type="button" data-c="58">Morango</button>
+    <button type="button" data-c="41">Quiche Lorraine</button>
+   </div>
+   <label for="cv">2. Quanto gastou nos ingredientes?</label>
+   <div class="money">R$<input id="cv" type="number" inputmode="decimal" min="5" max="300" step="1" value="25" aria-label="Custo dos ingredientes em reais"></div>
+   <input class="range" id="cr" type="range" min="10" max="80" step="1" value="25" aria-label="Ajustar custo">
+   <div class="res">
+    <div class="hl2"><small>Inteira</small><b id="rI">R$ 75</b></div>
+    <div><small>Fatia</small><b id="rF">R$ 10</b></div>
+    <div><small>Individual</small><b id="rM">R$ 12</b></div>
+   </div>
+   <p class="lucro">Sobra para você em cada torta inteira: <b id="rL">R$ 41</b></p>
+   <p class="cnote">Conta ilustrativa: o preço cobre ingredientes, gás, embalagem e o seu tempo. No app, cada receita já vem com a lista de ingredientes para você colocar o preço do seu mercado.</p>
+   <a class="btn" style="margin-top:18px" href="#planos" data-go="planos">Quero a calculadora no meu celular</a>
+  </div>
+ </div>
+</section>
+
+<!-- RECEITAS -->
+<section>
+ <div class="wrap">
+  <span class="pill">✦ As receitas do app</span>
+  <h2>30 tortas que <em>mais saem</em></h2>
+  <p class="lead">As que mais aparecem em confeitarias e encomendas, com passo a passo, rendimento, congelamento e preço.</p>
+  <div class="rtabs"><button type="button" class="on" data-r="d">15 doces</button><button type="button" data-r="s">15 salgadas</button></div>
+  <div class="rlist" id="rl-d"><div>Torta de Limão</div><div>Maracujá</div><div>Holandesa</div><div>Banoffee</div><div>Morango com Chantilly</div><div>Prestígio</div><div>Cheesecake de Frutas Vermelhas</div><div>Maçã com Canela</div><div>Paçoca</div><div>Biscoito Recheado</div><div>Ninho com Creme de Avelã</div><div>Abacaxi com Coco</div><div>Café com Chocolate</div><div>Brigadeiro</div><div>Torta Sensação</div></div>
+  <div class="rlist" id="rl-s" hidden><div>Frango Cremosa</div><div>Frango com Requeijão</div><div>Carne Moída</div><div>Palmito</div><div>Calabresa com Queijo</div><div>Quiche Lorraine</div><div>Quiche de Espinafre</div><div>Ricota com Alho-Poró</div><div>Carne Seca com Abóbora</div><div>Atum</div><div>Legumes</div><div>Bacalhau Simples</div><div>Quiche Caprese</div><div>Presunto e Queijo</div><div>Torta de Liquidificador</div></div>
+  <div class="weekly rv"><span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><div><b>+ 1 receita nova toda semana</b><p>Chega no app sozinha, pensada para a data que vem: Natal, Páscoa, Dia das Mães, festa junina, aniversários.</p></div></div>
+  <div class="gal"><img src="../criativos/v2/holandesa.webp" alt="Torta holandesa" loading="lazy" width="760" height="570"><img src="../criativos/v2/salgada-frango.webp" alt="Torta de frango" loading="lazy" width="760" height="570"><img src="../criativos/v2/g6-tortinhas.webp" alt="Tortinhas individuais" loading="lazy" width="760" height="570"></div>
+ </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="alt">
+ <div class="wrap">
+  <span class="pill">✦ Sem complicação</span>
+  <h2>Em 2 minutos está <em>no seu celular</em></h2>
+  <p class="lead">Não precisa procurar em loja de aplicativos nem ter celular novo.</p>
+  <div class="steps">
+   <div class="st rv"><span class="n">1</span><div><b>Escolha o seu plano</b><p>Pagamento seguro. O acesso chega no seu e-mail logo depois.</p></div></div>
+   <div class="st rv"><span class="n">2</span><div><b>Toque no link e salve na tela</b><p>O app vira um ícone ao lado do WhatsApp, no Android e no iPhone.</p></div></div>
+   <div class="st rv"><span class="n">3</span><div><b>Escolha a torta e comece</b><p>Modo cozinha passo a passo, preço calculado e encomendas na agenda.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- COMPARAÇÃO -->
+<section>
+ <div class="wrap">
+  <span class="pill">✦ eBook ou app?</span>
+  <h2>O que muda com o <em>aplicativo</em></h2>
+  <p class="lead">As receitas são as mesmas. O que o app acrescenta é o que faz você vender.</p>
+  <div class="cmp rv">
+   <div class="r"><span></span><span>eBook PDF</span><span>App</span></div>
+   <div class="r"><span>30 receitas doces e salgadas</span><span class="y">✓</span><span class="y">✓</span></div>
+   <div class="r"><span>Receita nova toda semana</span><span class="n">✕</span><span class="y">✓</span></div>
+   <div class="r"><span>Calculadora de preço e lucro</span><span class="n">✕</span><span class="y">✓</span></div>
+   <div class="r"><span>Agenda de encomendas</span><span class="n">✕</span><span class="y">✓</span></div>
+   <div class="r"><span>Cardápio pronto para o WhatsApp</span><span class="n">✕</span><span class="y">✓</span></div>
+   <div class="r"><span>Modo cozinha com timer</span><span class="n">✕</span><span class="y">✓</span></div>
+   <div class="r"><span>Lista de compras da semana</span><span class="n">✕</span><span class="y">✓</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- PLANOS -->
+<section class="alt" id="planos">
+ <div class="wrap">
+  <span class="pill">✦ Escolha o seu plano</span>
+  <h2>Comece hoje a vender <em>com o app</em></h2>
+  <p class="lead">Os dois planos têm o app completo. No anual, sai menos da metade do mensal.</p>
+  <div class="plans">
+   <div class="plan best rv">
+    <span class="badge">Melhor escolha · economize 59%</span>
+    <h3>Plano Anual</h3>
+    <p class="ps">12 meses de app completo</p>
+    <div class="pp"><s>12 x R$ 19,90 = R$ 238,80</s><div class="v"><sup>R$</sup>97<small>/ano</small></div><span class="eq">dá R$ 8,08 por mês</span></div>
+    <ul>
+     <li>App completo com as 30 tortas</li>
+     <li>52 receitas novas no ano, uma por semana</li>
+     <li>Calculadora de preço e lucro</li>
+     <li>Agenda de encomendas e lista de compras</li>
+     <li>Cardápio pronto para o WhatsApp</li>
+     <li class="gift">Bônus: eBook Tortas que Vendem em PDF + 4 guias (preço, congelamento, primeiras clientes, clientes que voltam)</li>
+    </ul>
+    <a class="btn" href="#CHECKOUT-ANUAL" data-plan="anual" data-v="97" data-origem="plano-anual">Quero o plano anual</a>
+    <p class="ft">Pix ou cartão · 7 dias de garantia</p>
+   </div>
+   <div class="plan rv">
+    <h3>Plano Mensal</h3>
+    <p class="ps">Para experimentar mês a mês</p>
+    <div class="pp"><div class="v"><sup>R$</sup>19<small>,90/mês</small></div><span class="eq" style="background:#f3eee2;color:var(--muted)">cancele quando quiser</span></div>
+    <ul>
+     <li>App completo com as 30 tortas</li>
+     <li>Receita nova toda semana</li>
+     <li>Calculadora de preço e lucro</li>
+     <li>Agenda de encomendas e lista de compras</li>
+     <li>Cardápio pronto para o WhatsApp</li>
+    </ul>
+    <a class="btn ol" href="#CHECKOUT-MENSAL" data-plan="mensal" data-v="19.9" data-origem="plano-mensal">Quero o plano mensal</a>
+    <p class="ft">Cobrança mensal no cartão · 7 dias de garantia</p>
+   </div>
+  </div>
+  <p class="solo">Prefere só as receitas em PDF, sem o app? <a href="https://pay.cakto.com.br/ihnixer_1419024" data-plan="ebook" data-v="27.9" data-origem="so-ebook">Levar só o eBook por R$ 27,90</a></p>
+ </div>
+</section>
+
+<!-- GARANTIA -->
+<section>
+ <div class="wrap">
+  <div class="gbox rv">
+   <div class="seal"><b>7</b>DIAS</div>
+   <div><h3>Use o app por 7 dias sem risco</h3><p>Abra, teste a calculadora, faça a primeira torta. Se achar que não é para você, peça o reembolso dentro de 7 dias e recebe 100% do valor de volta, sem perguntas.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt">
+ <div class="wrap">
+  <span class="pill">✦ Dúvidas</span>
+  <h2>Perguntas frequentes</h2>
+  <div class="faq" style="margin-top:22px">
+   <details><summary>Preciso baixar na loja de aplicativos?</summary><p>Não. Você recebe um link no e-mail, abre no celular e salva na tela inicial. Ele vira um ícone igual a um aplicativo, no Android e no iPhone.</p></details>
+   <details><summary>Nunca vendi torta. Serve para mim?</summary><p>Serve. As receitas têm passo a passo e o app mostra quanto cobrar, como anotar a encomenda e como montar o cardápio para mandar às clientes.</p></details>
+   <details><summary>Como funciona a receita nova toda semana?</summary><p>Toda semana aparece uma receita nova no app, pensada para a época: tortas de Natal em dezembro, de Páscoa em abril, e assim por diante. Você não precisa fazer nada.</p></details>
+   <details><summary>Posso cancelar?</summary><p>Pode. No plano mensal, você cancela quando quiser e não é cobrada no mês seguinte. No anual, você paga uma vez e usa por 12 meses.</p></details>
+   <details><summary>A calculadora serve para os preços da minha cidade?</summary><p>Sim. Você coloca quanto pagou nos ingredientes no seu mercado e o app calcula o preço da torta inteira, da fatia e da individual.</p></details>
+   <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso e recebe o valor de volta.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+ <div class="wrap">
+  <h2>Sua próxima torta pode ser a <em>primeira encomenda</em></h2>
+  <p>As receitas, o preço e a agenda já estão prontos no app. Falta você abrir.</p>
+  <img src="../criativos/v2/g4-mesa.webp" alt="Mesa com tortas doces e salgadas" loading="lazy" width="760" height="570">
+  <a class="btn" href="#planos" data-go="planos">Escolher meu plano</a>
+  <p class="under" style="color:#dfe3cf">Plano anual R$ 97 por ano (dá R$ 8,08/mês) · 7 dias de garantia</p>
+ </div>
+</section>
+
+<footer>
+ Tortas que Vendem · App de receitas e gestão para vender tortas<br>
+ Os valores da calculadora e as mensagens mostradas são exemplos. O resultado de cada pessoa depende da região, da produção e da dedicação.<br>
+ Este site não faz parte do Facebook nem da Meta.
+</footer>
+
+<div class="mo" id="mo" role="dialog" aria-modal="true" aria-labelledby="moT"><div class="bx" style="position:relative">
+ <button class="x" type="button" id="moX" aria-label="Fechar">×</button>
+ <span class="pill">✦ Antes de seguir</span>
+ <h3 id="moT">No anual sai <em>menos da metade</em></h3>
+ <p>O mesmo app completo, com 52 receitas novas no ano, o eBook em PDF e os 4 guias de bônus.</p>
+ <div class="mp">R$ 8,08<small> por mês no anual</small></div>
+ <a class="btn" href="#CHECKOUT-ANUAL" data-plan="anual" data-v="97" data-origem="popup-anual">Quero o anual por R$ 97</a>
+ <a class="no" href="#CHECKOUT-MENSAL" data-plan="mensal" data-v="19.9" data-origem="popup-mensal" id="moNo">Seguir com o mensal · R$ 19,90/mês</a>
+</div></div>
+<div class="stick" id="stick"><div class="in"><span class="tx">Plano anual<b>R$ 97/ano</b></span><a class="btn" href="#planos" data-go="planos">Ver os planos</a></div></div>
+
+<script>
+(function(){
+var IMG="../criativos/v2/";
+var ICON={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>',
+ calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-12.5 7.4L3 21l2.1-5.5A8.4 8.4 0 1121 11.5z"/></svg>',
+ chef:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>'
+};
+function sb(){return '<div class="sb"><span>9:41</span><i>●●● ▮</i></div>'}
+function nav(a){var it=[["home","Início"],["book","Receitas"],["calc","Preço"],["cal","Pedidos"]];return '<div class="nav">'+it.map(function(x){return '<span class="'+(x[0]==a?'on':'')+'">'+ICON[x[0]]+x[1]+'</span>'}).join('')+'</div>'}
+var S={
+ inicio:sb()+'<div class="ah"><small>Bom dia, confeiteira</small><b>Sua semana de vendas</b></div><div class="body"><div class="kpi"><div><small>Encomendas</small><b>7</b></div><div class="g"><small>A receber na semana</small><b>R$ 450</b></div></div><div class="hcard"><img src="'+IMG+'doce-morango.webp" alt=""><div><small>Receita nova da semana</small><b>Torta de Morango de Natal</b></div></div><div class="row"><img src="'+IMG+'holandesa.webp" alt=""><div class="t"><b>Holandesa · Dona Célia</b><small>Sábado, 10h · sinal pago</small></div><span class="tag">R$ 85</span></div><div class="row"><img src="'+IMG+'salgada-frango.webp" alt=""><div class="t"><b>Frango cremosa · Paula</b><small>Domingo, 12h</small></div><span class="tag gd">R$ 70</span></div></div>'+nav("home"),
+ receitas:sb()+'<div class="ah"><small>30 + 1 nova esta semana</small><b>Receitas que vendem</b></div><div class="body"><div class="chips"><span class="on">Todas</span><span>Doces</span><span>Salgadas</span><span>Natal</span></div><div class="rgrid"><div class="rc new"><img src="'+IMG+'doce-morango.webp" alt=""><div><b>Morango de Natal</b><small>lucro R$ 46</small></div></div><div class="rc"><img src="'+IMG+'holandesa.webp" alt=""><div><b>Holandesa</b><small>lucro R$ 52</small></div></div><div class="rc"><img src="'+IMG+'salgada-frango.webp" alt=""><div><b>Frango cremosa</b><small>lucro R$ 44</small></div></div><div class="rc"><img src="'+IMG+'g5-limao.webp" alt=""><div><b>Torta de Limão</b><small>lucro R$ 41</small></div></div><div class="rc"><img src="'+IMG+'g6-tortinhas.webp" alt=""><div><b>Tortinhas de festa</b><small>lucro R$ 58</small></div></div><div class="rc"><img src="'+IMG+'g3-frango.webp" alt=""><div><b>Quiche Lorraine</b><small>lucro R$ 39</small></div></div></div></div>'+nav("book"),
+ preco:sb()+'<div class="ah"><small>Calculadora</small><b>Torta de Limão</b></div><div class="body"><div class="calcbox"><div class="ln"><span>Leite condensado (2)</span><b>R$ 10,00</b></div><div class="ln"><span>Limões (6)</span><b>R$ 4,00</b></div><div class="ln"><span>Biscoito e manteiga</span><b>R$ 6,80</b></div><div class="ln"><span>Creme de leite</span><b>R$ 4,20</b></div><div class="ln"><span>Embalagem</span><b>R$ 3,50</b></div></div><div class="bigp"><small>Preço sugerido · inteira</small><b>R$ 75,00</b></div><div class="split"><div><small>Fatia</small><b>R$ 10</b></div><div><small>Individual</small><b>R$ 12</b></div><div><small>Sobra</small><b style="color:var(--ok)">R$ 41</b></div></div></div>'+nav("calc"),
+ pedidos:sb()+'<div class="ah"><small>Dezembro</small><b>Encomendas</b></div><div class="body"><div class="day">Sábado, 20</div><div class="ord ok"><span class="h">10h</span><div class="t"><b>Holandesa · Dona Célia</b><small>Sinal pago · retirar</small></div><span class="tag">R$ 85</span></div><div class="ord"><span class="h">15h</span><div class="t"><b>2 Limão · Marcos</b><small>Falta o sinal · entrega</small></div><span class="tag rd">R$ 150</span></div><div class="day">Domingo, 21</div><div class="ord ok"><span class="h">12h</span><div class="t"><b>Frango cremosa · Paula</b><small>Pago · retirar</small></div><span class="tag">R$ 70</span></div><div class="ord"><span class="h">17h</span><div class="t"><b>20 tortinhas · Aniversário</b><small>Lembrete enviado</small></div><span class="tag gd">R$ 160</span></div></div>'+nav("cal"),
+ cardapio:sb()+'<div class="ah"><small>Gerado em 1 toque</small><b>Cardápio da semana</b></div><div class="body"><div class="menu"><img src="'+IMG+'g4-mesa.webp" alt=""><div class="mt"><small>ENCOMENDAS ABERTAS</small><b>Tortas da Semana</b></div><div class="mi"><span>Torta de Limão</span><b>R$ 75</b></div><div class="mi"><span>Holandesa</span><b>R$ 85</b></div><div class="mi"><span>Frango cremosa</span><b>R$ 70</b></div><div class="mi" style="padding-bottom:12px"><span>Fatia (todas)</span><b>R$ 10</b></div></div><div class="wa">'+ICON.wa.replace('stroke="currentColor"','stroke="#fff"')+' Enviar no WhatsApp</div></div>'+nav("home"),
+ cozinha:sb()+'<div class="ah"><small>Modo cozinha · Torta de Limão</small><b>Passo 3 de 7</b></div><div class="body cook"><span class="stp">Agora</span><p>Leve a massa ao forno a 180 °C até dourar a borda.</p><div class="timer"><div><b>11:24</b><small>restantes</small></div></div><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="cbtn">Próximo passo →</div></div>'
+};
+function mount(ph){var s=ph.querySelector(".screen");Object.keys(S).forEach(function(k){var d=document.createElement("div");d.className="scr";d.dataset.k=k;d.innerHTML=S[k];s.appendChild(d)});}
+function show(ph,k){ph.querySelectorAll(".scr").forEach(function(x){x.classList.toggle("on",x.dataset.k===k)})}
+var hp=document.getElementById("heroPhone"),tp=document.getElementById("tourPhone");
+mount(hp);mount(tp);
+// hero: gira as telas e os avisos
+var hk=["inicio","preco","cardapio","pedidos"],hi=0,fl=document.querySelectorAll("#heroStage .float");
+show(hp,hk[0]);
+function heroTick(){hi=(hi+1)%hk.length;show(hp,hk[hi]);fl.forEach(function(f,i){f.classList.toggle("on",i===hi%3)})}
+setTimeout(function(){fl[0].classList.add("on")},900);
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduce)setInterval(heroTick,3400);
+// tour
+var T=[
+ {k:"inicio",i:"home",n:"Início",h:"A sua semana de vendas numa tela",p:"Abriu o app, já sabe o que tem para produzir, quanto vai entrar e qual é a receita nova.",l:["Encomendas da semana","Quanto entra na semana","Receita nova em destaque"]},
+ {k:"receitas",i:"book",n:"Receitas",h:"30 tortas que vendem, e mais uma toda semana",p:"Doces e salgadas, cada uma com rendimento, congelamento e quanto sobra de lucro.",l:["Filtro por doce, salgada e data","Passo a passo com foto","Receita nova toda semana"]},
+ {k:"preco",i:"calc",n:"Preço",h:"Pare de vender no prejuízo",p:"Coloque o que pagou nos ingredientes e o app diz o preço da inteira, da fatia e da individual.",l:["Preço do seu mercado","Inteira, fatia e individual","Lucro de cada torta"]},
+ {k:"pedidos",i:"cal",n:"Encomendas",h:"Adeus caderno de pedidos",p:"Cada encomenda com cliente, data, hora e se o sinal já foi pago. Você vê o dia de cada entrega.",l:["Agenda por dia","Sinal pago ou pendente","Quem retira e quem recebe em casa"]},
+ {k:"cardapio",i:"wa",n:"Cardápio",h:"Cardápio bonito para o WhatsApp",p:"Escolha as tortas da semana e o app monta o cardápio com foto e preço, pronto para o status e para os grupos.",l:["Pronto em 1 toque","Com os seus preços","Direto para o WhatsApp"]},
+ {k:"cozinha",i:"chef",n:"Modo cozinha",h:"Um passo de cada vez, com timer",p:"Letra grande, um passo por tela e o timer do forno. Sem rolar receita com a mão suja de massa.",l:["Letra grande","Timer de cada etapa","Ingredientes com check"]}
+];
+var tabs=document.getElementById("tabs"),tinfo=document.getElementById("tinfo"),prog=document.getElementById("prog"),ti=0,tTimer,auto=true;
+T.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.innerHTML=ICON[t.i]+t.n;b.onclick=function(){auto=false;setTab(i);if(typeof clarity==="function")clarity("event","tour_"+t.k)};tabs.appendChild(b)});
+function setTab(i){ti=i;var t=T[i];show(tp,t.k);tabs.querySelectorAll(".tab").forEach(function(b,j){b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)});tinfo.innerHTML='<h3>'+t.h+'</h3><p>'+t.p+'</p><ul>'+t.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+ var b=tabs.children[i];if(b&&tabs.scrollWidth>tabs.clientWidth){tabs.scrollTo({left:b.offsetLeft-20,behavior:"smooth"})}
+ prog.style.transition="none";prog.style.width="0";if(auto&&!reduce){requestAnimationFrame(function(){requestAnimationFrame(function(){prog.style.transition="width 5s linear";prog.style.width="100%"})})}
+ clearTimeout(tTimer);if(auto&&!reduce)tTimer=setTimeout(function(){if(tourVisible)setTab((ti+1)%T.length);else tTimer=setTimeout(arguments.callee,1000)},5000)}
+var tourVisible=false;
+setTab(0);
+// calculadora
+var cv=document.getElementById("cv"),cr=document.getElementById("cr");
+function brl(n){return "R$ "+Math.round(n).toLocaleString("pt-BR")}
+function calc(){var c=parseFloat(String(cv.value).replace(",","."));if(!(c>0))c=0;var emb=3.5,inteira=Math.ceil((c+emb)*2.6/5)*5;var fatia=Math.ceil(inteira/10*1.3);var ind=Math.floor(inteira/6);document.getElementById("rI").textContent=brl(inteira);document.getElementById("rF").textContent=brl(fatia);document.getElementById("rM").textContent=brl(ind);document.getElementById("rL").textContent=brl(Math.max(0,inteira-c-emb-inteira*.08))}
+cv.addEventListener("input",function(){cr.value=Math.min(80,Math.max(10,cv.value||10));calc()});
+cr.addEventListener("input",function(){cv.value=cr.value;calc()});
+document.querySelectorAll("#csel button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#csel button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var v=Math.round(parseInt(b.dataset.c,10)*0.65);cv.value=v;cr.value=v;calc();if(typeof clarity==="function")clarity("event","calc_uso")}});
+var calcUsed=false;cv.addEventListener("change",function(){if(!calcUsed){calcUsed=true;if(typeof clarity==="function")clarity("event","calc_uso")}});
+calc();
+// receitas
+document.querySelectorAll(".rtabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".rtabs button").forEach(function(x){x.classList.toggle("on",x===b)});document.getElementById("rl-d").hidden=b.dataset.r!=="d";document.getElementById("rl-s").hidden=b.dataset.r!=="s"}});
+// aparecer ao rolar
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+new IntersectionObserver(function(es){tourVisible=es[0].isIntersecting},{threshold:.3}).observe(document.getElementById("app"));
+// barra fixa
+var stick=document.getElementById("stick"),planos=document.getElementById("planos"),pv=false;
+new IntersectionObserver(function(es){pv=es[0].isIntersecting;upd()},{threshold:.05}).observe(planos);
+function upd(){stick.classList.toggle("show",scrollY>650&&!pv)}
+addEventListener("scroll",upd,{passive:true});
+// origem dos botões que levam aos planos
+document.querySelectorAll("a[data-go]").forEach(function(a,i){a.addEventListener("click",function(){var o=a.closest(".hero")?"topo":a.closest(".calc")?"calculadora":a.closest(".final")?"final":a.closest(".stick")?"barra":"outro";if(typeof clarity==="function")clarity("event","ir_planos_"+o)})});
+// pop-up do mensal: mostra o anual antes de seguir
+var mo=document.getElementById("mo");
+document.querySelectorAll('a[data-origem="plano-mensal"]').forEach(function(a){a.addEventListener("click",function(e){if(mo.dataset.seen)return;e.preventDefault();e.stopImmediatePropagation();mo.dataset.seen="1";mo.classList.add("show");if(typeof clarity==="function")clarity("event","popup_mensal")},true)});
+function moClose(){mo.classList.remove("show")}
+document.getElementById("moX").onclick=moClose;mo.addEventListener("click",function(e){if(e.target===mo)moClose()});
+// checkout: UTM + src de origem em cada botão, evento no pixel
+var qs=location.search.replace(/^\?/,"");
+document.querySelectorAll("a[data-plan]").forEach(function(a){
+ var h=a.getAttribute("href");if(h.charAt(0)==="#")return;
+ var u=h+(h.indexOf("?")>-1?"&":"?")+(qs?qs+"&":"")+"src="+encodeURIComponent(a.dataset.origem);a.setAttribute("href",u)});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-plan]");if(!a)return;
+ try{fbq("trackCustom","CheckoutButtonClick",{value:parseFloat(a.dataset.v),currency:"BRL",plan:a.dataset.plan,page_variant:"tortas-app"})}catch(x){}
+ if(typeof clarity==="function")clarity("event","checkout_"+a.dataset.plan)});
+})();
+</script>
+</body>
+</html>
