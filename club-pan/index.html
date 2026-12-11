@@ -53,7 +53,7 @@ p{color:var(--mut);line-height:1.5}
 @keyframes sbar{from{transform:scaleX(0)}}
 /* login */
 .login{min-height:100vh;position:relative;overflow:hidden;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 24px}
-.login:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,7,.55),rgba(18,12,7,.75) 40%,var(--dark) 80%),url(img/hero.jpg) center top/cover;animation:kb 16s ease-in-out infinite alternate}
+.login:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,7,.55),rgba(18,12,7,.75) 40%,var(--dark) 80%),url(img/bollitos.jpg) center top/cover;animation:kb 16s ease-in-out infinite alternate}
 .login>*{position:relative;max-width:380px;width:100%}.login .tag{align-self:center;width:auto}
 .login h1{font-size:38px;line-height:1.05}.login h1 em{font-style:normal;color:var(--gold)}
 .login p{color:#e9dccd;margin:10px 0 18px}
@@ -275,8 +275,8 @@ const UPGRADE='https://pay.hotmart.com/X108904826R?off=62m30hsn';
 const PDF='p-418d8958/';
 // videos paso a paso (Premium)
 const VIDEOS={b0:'media/pan-tierno.mp4',b2:'media/lino-relleno.mp4',b6:'media/molde-almendra.mp4',b12:'media/bollitos.mp4',b14:'media/muffins-chia.mp4',b18:'media/cinco-semillas.mp4',b24:'media/pan-expres.mp4'};
-const TOP=['b0','b18','b12','b6','b14','b2','b24'];
-const POOL={sarten:['sarten','sarten2','sarten3','sarten4','sarten5'],molde:['molde','molde2','molde3','molde4'],bollitos:['bollitos','bollitos2','bollitos3','bollitos4'],semillas:['semillas','semillas2','semillas3','semillas4'],micro:['micro','micro2','micro3'],bowl:['bowl','bowl2'],mesa:['mesa','mesa2','mesa3'],plato:['plato','plato2','plato3']};
+const TOP=['b12','b18','b6','b14','b24','b2','b0'];
+const POOL={sarten:['sarten','sarten2','sarten3','sarten4','sarten5'],molde:['molde','molde2','molde3','molde4'],bollitos:['bollitos','bollitos2','bollitos3','bollitos4'],semillas:['semillas','semillas2','semillas3','semillas4'],micro:['micro','micro2','micro3'],bowl:['bowl2','plato2'],mesa:['mesa','mesa2','mesa3'],plato:['plato','plato2','plato3']};
 function foto(g,id){g=g||'';const k=/sart/i.test(g)?'sarten':/molde/i.test(g)?'molde':/panecillo|bollito/i.test(g)?'bollitos':/semilla|r[uú]stic/i.test(g)?'semillas':/microond|minuto/i.test(g)?'micro':/bowl|ensalad/i.test(g)?'bowl':/sopa|crema/i.test(g)?'mesa':'plato';const p=POOL[k],n=+String(id||'0').slice(1)||0;return 'img/'+p[n%p.length]+'.jpg'}
 const img=r=>VIDEOS[r.id]?'img/v-'+r.id+'.jpg':foto(r.g,r.id);
 history.scrollRestoration='manual';
@@ -288,7 +288,7 @@ function diaN(){if(!st.getItem('inicio')) st.setItem('inicio',hoy0());return Mat
 function racha(){const h=hoy0(),u=+st.getItem('ultimo')||0;let r=+st.getItem('racha')||0;if(u!==h){r=(h-u===DAY)?r+1:1;st.setItem('racha',r);st.setItem('ultimo',h)}return r}
 // Premium: 2 recetas nuevas por día · Básico: 1 por semana
 function nLib(d){return MAX?(d+1)*2:Math.floor(d/7)+1}
-function liberadas(){const n=Math.min(FILA.length,nLib(diaN()));return BASE.map((r,i)=>({...r,id:'b'+i,nueva:false})).concat(FILA.slice(0,n).map((r,i)=>({...r,id:'f'+i,nueva:true})))}
+function liberadas(){const n=Math.min(FILA.length,nLib(diaN()));const B=BASE.map((r,i)=>({...r,id:'b'+i,nueva:false})),S=r=>/sart/i.test(r.g);return B.filter(r=>!S(r)).concat(B.filter(S)).concat(FILA.slice(0,n).map((r,i)=>({...r,id:'f'+i,nueva:true})))}
 function deHoy(){const d=diaN(),b=nLib(d),a=d===0?0:nLib(d-1);return FILA.slice(a,b).map((r,i)=>({...r,id:'f'+(a+i)}))}
 function ultima(){const n=Math.min(FILA.length,nLib(diaN()))-1;return FILA[n]?{...FILA[n],id:'f'+n}:null}
 const byId=id=>liberadas().find(x=>x.id===id);
