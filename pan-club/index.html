@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Club Pan a Tu Ritmo · Una receta nueva en tu celular todos los días</title><meta name="description" content="App con 30 panes sin gluten y sin azúcar añadida y una receta nueva cada día. Pago único."><meta name="theme-color" content="#120c07">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap"></noscript>
-<link rel="preload" as="image" href="img/receta-app-poster.jpg">
+<link rel="preload" as="image" href="img/receta-horno-poster.jpg">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1784268616003580');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');if(a)fbq('track','InitiateCheckout',{content_name:a.getAttribute('data-cn')||'panclub',currency:'USD',value:+(a.getAttribute('data-v')||14.9)})});</script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zn5377g66u");</script><!--clarity-utm--><script>(function(){try{var p=new URLSearchParams(location.search);["utm_source","utm_campaign","utm_medium","utm_content","utm_term"].forEach(function(k){var v=p.get(k);if(v)clarity("set",k,v)})}catch(e){}})();</script><!--/clarity-utm-->
 <style>
@@ -207,14 +207,14 @@ footer{padding:28px 20px calc(96px + env(safe-area-inset-bottom));text-align:cen
 <h1 class="shine">Una receta nueva en tu celular <em>todos los días.</em></h1>
 <div class="phone float"><div class="scr"><div class="notch"></div>
 <div class="abar"><span class="lg">🍞</span><b>Club Pan</b><span class="dy">🔥 Día 3</span></div>
-<div class="vw"><video id="hv" poster="img/receta-app-poster.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="Video de la receta de hoy dentro de la app"></video>
+<div class="vw"><video id="hv" poster="img/receta-horno-poster.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="Video de la receta de hoy dentro de la app"></video>
 <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 <span class="play"><i class="dot"></i> VIDEO PASO A PASO</span></div>
-<div class="in"><small>Receta de hoy · 15 min · sin horno</small><b>Pan tierno de almendra</b>
+<div class="in"><small>Receta de hoy · 15 min + horno</small><b>Bollitos suaves de almendra</b>
 <div class="stp" id="stp">
-<div class="sp on"><em>PASO 1 DE 3</em><span>Mezcla la harina, el polvo de hornear y la sal. Suma el huevo.</span></div>
-<div class="sp"><em>PASO 2 DE 3</em><span>Vierte en la sartén, tapa y cocina 4 a 5 min.</span></div>
-<div class="sp"><em>PASO 3 DE 3</em><span>Gira y cocina 2 a 3 min más. ¡Listo!</span></div>
+<div class="sp on"><em>PASO 1 DE 3</em><span>Mezcla los secos y añade el huevo, el agua y el aceite.</span></div>
+<div class="sp"><em>PASO 2 DE 3</em><span>Forma 6 bollitos y hornea 22 a 28 min.</span></div>
+<div class="sp"><em>PASO 3 DE 3</em><span>Enfría y ábrelo: suave por dentro. ¡Listo!</span></div>
 </div></div>
 <div class="tb" aria-hidden="true"><span class="on"><i>🏠</i>Hoy</span><span><i>📖</i>Recetas</span><span><i>✅</i>Hechas</span><span><i>❤️</i>Favoritas</span><span><i>⭐</i>Premium</span></div>
 </div>
@@ -363,12 +363,12 @@ var c=document.getElementById("cdn"),ti=null;function tk(){var d=new Date(),m=ne
 if(IO)new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!ti)ti=setInterval(tk,1000)}else{clearInterval(ti);ti=null}}).observe(c)})();</script>
 <script>(function(){var v=document.getElementById("hv"),sp=document.querySelectorAll("#stp .sp"),pg=document.querySelectorAll(".prog i"),k=0,vis=true,tm=null,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function set(n){if(n===k)return;k=n;sp.forEach(function(e,i){e.classList.toggle("on",i===n)});pg.forEach(function(e,i){e.classList.toggle("on",i<=n)})}
-v.addEventListener("timeupdate",function(){var t=v.currentTime;set(t<2?0:t<3.9?1:2)});
+v.addEventListener("timeupdate",function(){var t=v.currentTime;set(t<2.5?0:t<5?1:2)});
 function playing(){return v.src&&!v.paused&&v.readyState>2}
 function loop(){clearInterval(tm);tm=setInterval(function(){if(vis&&!playing())set((k+1)%3)},2200)}
 if(rm)return;loop();
 var sd=navigator.connection&&navigator.connection.saveData;
-function start(){if(sd)return;if(!v.src)v.src="img/receta-app.mp4";if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+function start(){if(sd)return;if(!v.src)v.src="img/receta-horno.mp4";if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 if(document.readyState==="complete")setTimeout(start,300);else window.addEventListener("load",function(){setTimeout(start,300)});
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){if(v.src){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else v.pause()}).observe(v)})();</script>
 <script>(function(){var m=document.getElementById("upsell"),bx=m.querySelector(".mo-box"),op=document.getElementById("elegirBasico"),st=document.querySelector(".stick"),y=0,h=document.documentElement;
