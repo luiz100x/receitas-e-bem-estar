@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6efe4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Club Pan">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Club Pan a Tu Ritmo</title>
+<style>
+:root{--bg:#f6efe4;--card:#fffaf2;--ink:#2b1d12;--mut:#7a6552;--acc:#c8743a;--acc2:#7d9a5b;--line:#eadcc8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+main{overflow-x:hidden;max-width:460px;margin:0 auto;padding:18px 16px 96px}
+h1{font-size:24px;margin:6px 0 2px}h2{font-size:18px;margin:22px 0 10px}
+p{color:var(--mut);line-height:1.5;margin:6px 0}
+.hidden{display:none!important}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:16px;margin:8px 0}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;text-align:center;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hoy{background:linear-gradient(135deg,#c8743a,#a85a28);color:#fff;border:0}
+.hoy p,.hoy small{color:#ffe9d6}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fff3;margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--acc)}
+.list .it{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.it span{font-size:15px;min-width:0;padding-right:10px}.it small{white-space:nowrap}.it small{color:var(--mut)}
+.lock{opacity:.55}
+.chips{max-width:100%;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{white-space:nowrap;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf2f2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:115px;background:none;border:0;font-size:12px;color:var(--mut);padding:4px}
+nav button.on{color:var(--acc);font-weight:700}
+nav i{display:block;font-style:normal;font-size:20px}
+.rec ul,.rec ol{padding-left:20px;line-height:1.6}.rec li{margin:4px 0}
+.fav{background:none;border:0;font-size:24px}
+.max{background:#2b1d12;color:#fff;border:0}.max p{color:#e8d6c2}
+</style>
+</head>
+<body>
+<main>
+  <!-- LOGIN -->
+  <section id="vLogin">
+    <div style="text-align:center;font-size:54px;margin-top:30px">🍞</div>
+    <h1 style="text-align:center">Club Pan a Tu Ritmo</h1>
+    <p style="text-align:center">Pan casero sin gluten y sin azúcar. 30 recetas para empezar y una receta nueva cada día.</p>
+    <input id="email" type="email" placeholder="El correo que usaste al comprar" autocomplete="email">
+    <button class="btn" id="entrar">Entrar al Club</button>
+    <p style="font-size:13px;text-align:center">¿Primera vez? Después de entrar, agrega el Club a tu pantalla de inicio para abrirlo como app.</p>
+  </section>
+
+  <!-- INICIO -->
+  <section id="vInicio" class="hidden">
+    <p id="saludo">Hola 👋</p>
+    <h1>Tu receta</h1>
+    <div class="card hoy" id="cardHoy"></div>
+    <div class="row">
+      <div class="stat"><b id="sRacha">1</b><small>días seguidos</small></div>
+      <div class="stat"><b id="sDesbloq">31</b><small>recetas tuyas</small></div>
+      <div class="stat"><b id="sFav">0</b><small>favoritas</small></div>
+    </div>
+    <h2>Lo próximo</h2>
+    <div class="card lock" id="cardManana"></div>
+    <div class="card max hidden" id="cardMaxPromo"></div>
+    <div class="card" id="cardInstalar">
+      <b>📲 Tenlo como app</b>
+      <p><b>iPhone:</b> abre en Safari → botón compartir → "Agregar a inicio".<br><b>Android:</b> abre en Chrome → menú ⋮ → "Agregar a pantalla principal".</p>
+    </div>
+  </section>
+
+  <!-- RECETARIO -->
+  <section id="vRecetas" class="hidden">
+    <h1>Recetario</h1>
+    <input id="buscar" placeholder="Buscar: almendra, molde, sin horno…">
+    <div class="chips" id="chips"></div>
+    <div class="list" id="lista"></div>
+  </section>
+
+  <!-- RECETA -->
+  <section id="vReceta" class="hidden rec"></section>
+
+  <!-- MAX -->
+  <section id="vMax" class="hidden">
+    <h1>Plan Premium</h1>
+    <div id="maxBody"></div>
+  </section>
+</main>
+
+<nav id="nav" class="hidden">
+  <button data-v="vInicio" class="on"><i>🏠</i>Hoy</button>
+  <button data-v="vRecetas"><i>📖</i>Recetario</button>
+  <button data-v="fav"><i>❤️</i>Favoritas</button>
+  <button data-v="vMax"><i>⭐</i>Premium</button>
+</nav>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), st=localStorage;
+const clean=s=>s.replace(/\*\*/g,'');
+const DAY=864e5, hoy0=()=>new Date(new Date().toDateString()).getTime();
+// plano: o link de acesso do plano Max leva ?plan=max (vai no PDF de entrega do Max)
+const q=new URLSearchParams(location.search);
+if(['max','premium'].includes(q.get('plan'))) st.setItem('plan','max');
+const VIDEOS={b0:'media/pan-tierno.mp4'};
+const MAX=st.getItem('plan')==='max';
+let favs=JSON.parse(st.getItem('favs')||'[]'), filtro='Todas', soloFav=false;
+
+function diaN(){ // dias desde o primeiro acesso (0 = hoje)
+  if(!st.getItem('inicio')) st.setItem('inicio',hoy0());
+  return Math.round((hoy0()-+st.getItem('inicio'))/DAY);
+}
+function racha(){
+  const h=hoy0(), u=+st.getItem('ultimo')||0; let r=+st.getItem('racha')||0;
+  if(u!==h){ r=(h-u===DAY)?r+1:1; st.setItem('racha',r); st.setItem('ultimo',h); }
+  return r;
+}
+// receitas liberadas: 30 base + 1 por dia (Max: 2 por dia)
+// Premium: 2 por dia · Básico: 1 por semana
+function nLib(d){return MAX?(d+1)*2:Math.floor(d/7)+1}
+function liberadas(){
+  const n=Math.min(FILA.length,nLib(diaN()));
+  return BASE.map((r,i)=>({...r,id:'b'+i,nueva:false})).concat(FILA.slice(0,n).map((r,i)=>({...r,id:'f'+i,nueva:true})));
+}
+function deHoy(){const a=nLib(diaN()-1<0?-1:diaN()-1),b=nLib(diaN());const ini=diaN()===0?0:a;return FILA.slice(ini,b).map((r,i)=>({...r,id:'f'+(ini+i)}))}
+function ultima(){const n=nLib(diaN())-1;return FILA[n]?{...FILA[n],id:'f'+n}:null}
+
+function ver(v){
+  ['vInicio','vRecetas','vReceta','vMax'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='fav'&&v==='vRecetas'&&soloFav)));
+  scrollTo(0,0);
+}
+function inicio(){
+  const email=st.getItem('email')||'';
+  $('#saludo').textContent='Hola, '+(email.split('@')[0]||'')+' 👋';
+  let h=deHoy(); const semana=!h.length; if(semana&&ultima()) h=[ultima()];
+  $('#cardHoy').innerHTML=h.length?h.map(r=>`<span class="tag">${semana?'RECETA DE LA SEMANA':'NUEVA HOY'}</span><h2 style="margin:4px 0;color:#fff">${r.t}</h2><p>${r.tiempo} · ${r.g}</p><button class="btn" style="background:#fff;color:#a85a28;margin-top:10px" onclick="abrir('${r.id}')">Ver receta</button>`).join('<hr style="border-color:#fff3">')
+    :`<h2 style="color:#fff">¡Completaste todo el Club!</h2><p>Pronto llegan recetas nuevas.</p>`;
+  const lib=liberadas();
+  $('#sRacha').textContent=racha();$('#sDesbloq').textContent=lib.length;$('#sFav').textContent=favs.length;
+  const k=MAX?nLib(diaN()):nLib(diaN()+7-diaN()%7)-1, m=FILA[k], falta=MAX?1:7-diaN()%7;
+  $('#cardManana').innerHTML=m?`<b>🔒 ${m.t}</b><p>${falta===1?'Se abre mañana.':'Se abre en '+falta+' días.'} ${MAX?'Vuelve para no romper tu racha.':'En Premium recibes 2 recetas nuevas cada día.'}</p>`:'<b>Más recetas en camino</b>';
+  $('#cardMaxPromo').classList.toggle('hidden',MAX);
+  $('#cardMaxPromo').innerHTML='<b>⭐ Plan Premium</b><p>2 recetas nuevas por día, videos paso a paso, menú 21 días, sopas y cremas, y almuerzos ligeros.</p>';
+}
+function chips(){
+  const gs=['Todas',...new Set(liberadas().map(r=>r.g))];
+  $('#chips').innerHTML=gs.map(g=>`<button class="chip ${g===filtro?'on':''}" onclick="filtro='${g}';lista()">${g}</button>`).join('');
+}
+function lista(){
+  chips();
+  const txt=$('#buscar').value.toLowerCase();
+  const rs=liberadas().filter(r=>(filtro==='Todas'||r.g===filtro)&&(!soloFav||favs.includes(r.id))&&(r.t+r.ing.join()).toLowerCase().includes(txt));
+  $('#lista').innerHTML=rs.map(r=>`<div class="it" onclick="abrir('${r.id}')"><span>${favs.includes(r.id)?'❤️ ':''}${r.t}${r.nueva?' <small>· nueva</small>':''}</span><small>${((r.tiempo||'').match(/\d+ minutos/)||[''])[0].replace('minutos','min')}</small></div>`).join('')||'<p>Nada por aquí todavía.</p>';
+}
+function abrir(id){
+  const r=liberadas().find(x=>x.id===id); if(!r) return;
+  const f=favs.includes(id);
+  $('#vReceta').innerHTML=`<button class="chip" onclick="ver('vRecetas');lista()">← Volver</button>
+  <div class="row" style="justify-content:space-between"><h1>${r.t}</h1><button class="fav" onclick="fav('${id}')">${f?'❤️':'🤍'}</button></div>
+  <p>${r.g} · ${r.tiempo} · ${r.rinde}${r.kcal?' · ~'+r.kcal+' kcal':''}</p>
+  ${VIDEOS[id]?(MAX?`<video src="${VIDEOS[id]}" controls playsinline loop style="width:100%;border-radius:16px;margin-top:10px;max-height:420px;object-fit:cover;background:#000"></video>`:`<div class="card max" onclick="maxView()"><b>🎥 Esta receta tiene video paso a paso</b><p>Disponible en el Plan Premium.</p></div>`):''}
+  <div class="card"><h2 style="margin-top:0">Ingredientes</h2><ul>${r.ing.map(i=>'<li>'+clean(i)+'</li>').join('')}</ul></div>
+  <div class="card"><h2 style="margin-top:0">Preparación</h2><ol>${r.pasos.map(i=>'<li>'+clean(i)+'</li>').join('')}</ol></div>
+  ${r.tip?`<div class="card"><b>💡 Consejo</b><p>${clean(r.tip)}</p></div>`:''}
+  <p style="font-size:12px">Valores nutricionales aproximados. Si eres celíaca, revisa que cada ingrediente diga "sin gluten".</p>`;
+  ver('vReceta');
+}
+function fav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];st.setItem('favs',JSON.stringify(favs));abrir(id)}
+function maxView(){
+  $('#maxBody').innerHTML=MAX?`<div class="card max"><b>✅ Tienes el Plan Premium</b><p>Recibes 2 recetas nuevas por día y los videos paso a paso.</p></div>
+    <div class="card"><b>📅 Guía Ligera 40+ (menú 21 días)</b><p><a href="p-418d8958/Guia-Ligera-40.pdf">Abrir PDF</a></p></div>
+    <div class="card"><b>🥣 Sopas y Cremas a Tu Ritmo</b><p><a href="p-418d8958/Sopas-y-Cremas-a-Tu-Ritmo.pdf">Abrir PDF</a></p></div>
+    <div class="card"><b>🥗 Cocina Ligera: 30 almuerzos y cenas</b><p><a href="p-418d8958/Cocina-Ligera-a-Tu-Ritmo.pdf">Abrir PDF</a></p></div>`
+   :`<div class="card max"><b>⭐ Pásate al Plan Premium</b><p>• 2 recetas nuevas cada día (en vez de 1 por semana)<br>• Videos paso a paso<br>• Menú de 21 días para mujeres 40+<br>• Sopas y cremas de plato único<br>• 30 almuerzos y cenas ligeras</p><a class="btn" id="upMax" href="#">Quiero el Plan Premium</a></div>`;
+  ver('vMax');
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;
+  if(v==='vRecetas'){soloFav=false;lista();ver(v)} else if(v==='fav'){soloFav=true;lista();ver('vRecetas')}
+  else if(v==='vMax') maxView(); else {inicio();ver(v)}
+});
+$('#buscar').oninput=lista;
+$('#entrar').onclick=()=>{
+  const e=$('#email').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(e)){alert('Escribe un correo válido');return}
+  st.setItem('email',e);entrar();
+};
+function entrar(){$('#vLogin').classList.add('hidden');$('#nav').classList.remove('hidden');inicio();ver('vInicio')}
+if(q.get('demo')) st.setItem('email','ana@club.app');
+if(st.getItem('email')) entrar();
+const h=location.hash;
+if(h.startsWith('#r=')) abrir(h.slice(3)); else if(h==='#recetas'){lista();ver('vRecetas')} else if(h==='#max') maxView();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
