@@ -23,9 +23,8 @@ h1 em{font-style:normal;color:var(--gold)}
 .ph .bar{position:absolute;left:0;right:0;top:0;background:rgba(18,12,7,.85);font-size:10px;font-weight:800;padding:5px 8px;display:flex;justify-content:space-between}
 .ph .bar span:last-child{color:var(--gold)}
 .ls{list-style:none;flex:1}
-.ls li{font-size:14.5px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:8px;opacity:0;transform:translateX(10px);animation:in .5s ease forwards}
-.ls li:nth-child(2){animation-delay:.15s}.ls li:nth-child(3){animation-delay:.3s}.ls li:nth-child(4){animation-delay:.45s}
-@keyframes in{to{opacity:1;transform:none}}
+.ls li{font-size:14.5px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:8px;animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateX(10px)}}
 .ls li:before{content:"✓";color:var(--gold);font-weight:900}
 .ls b{color:#fff}
 .pr{margin:10px 0 2px;display:flex;align-items:baseline;justify-content:center;gap:10px}
@@ -43,9 +42,6 @@ h1 em{font-style:normal;color:var(--gold)}
 <span class="tag">¡Espera! Oferta especial</span>
 <h1>Tu Club <em>Premium</em> hoy por solo US$ 16,90</h1>
 <p class="sub">La app con tus panes sin gluten y recetas nuevas cada día.</p>
-<div class="pr"><s>US$ 26,90</s><b>US$ 16,90</b></div>
-<p class="pu">pago único · acceso inmediato</p>
-<a class="btn" data-origem="voltar-premium" id="si" href="https://pay.hotmart.com/X108904826R?off=qffh1wwm">SÍ, QUIERO MI CLUB PREMIUM</a>
 <div class="row">
 <div class="ph"><div class="bar"><span>Club Pan</span><span>🔥 Día 3</span></div><video id="v" muted playsinline loop preload="none" poster="../img/receta-app-poster.jpg" data-src="../img/receta-app.mp4" aria-label="La app mostrando una receta paso a paso"></video></div>
 <ul class="ls">
@@ -55,6 +51,9 @@ h1 em{font-style:normal;color:var(--gold)}
 <li><span><b>3 guías extra</b></span></li>
 </ul>
 </div>
+<div class="pr"><s>US$ 26,90</s><b>US$ 16,90</b></div>
+<p class="pu">pago único · acceso inmediato</p>
+<a class="btn" data-origem="voltar-premium" id="si" href="https://pay.hotmart.com/X108904826R?off=qffh1wwm">SÍ, QUIERO MI CLUB PREMIUM</a>
 <p class="g">🛡️ Garantía de 30 días: si no es para ti, te devuelven tu dinero.</p>
 <a class="no" data-origem="voltar-basico" id="bas" href="https://pay.hotmart.com/D108904807C?off=kel9y9hx">Prefiero el Básico · US$ 9,90</a>
 </main>
