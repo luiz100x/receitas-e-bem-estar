@@ -33,7 +33,8 @@ p{color:var(--mut);line-height:1.5}
 #splash b{font-family:Fraunces,serif;font-size:26px;margin-top:10px;color:var(--gold)}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
 /* login */
-.login{min-height:100vh;background:linear-gradient(180deg,rgba(18,12,7,.15),var(--dark) 62%),url(img/hero.jpg) center top/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 22px 40px}
+.login{min-height:100vh;background:linear-gradient(180deg,rgba(18,12,7,.55),rgba(18,12,7,.75) 40%,var(--dark) 80%),url(img/hero.jpg) center top/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 24px}
+.login>*{max-width:380px;width:100%}.login .tag{align-self:center;width:auto}.login .lk{font-size:44px;margin-bottom:6px}
 .login h1{font-size:38px;line-height:1.05}.login h1 em{font-style:normal;color:var(--gold)}
 .login p{color:#e9dccd;margin:10px 0 18px}
 .login input{width:100%;padding:16px;border-radius:16px;border:1px solid #4a3524;background:rgba(255,255,255,.08);color:#fff;font-size:16px;margin-bottom:12px}
@@ -163,9 +164,11 @@ nav button.on{background:#2f2216;color:var(--gold)}nav button.on i{transform:tra
     <div class="login">
       <span class="tag" style="margin-bottom:14px"><i></i> TU APP DE PAN</span>
       <h1>Pan casero sin gluten, <em>todos los días.</em></h1>
-      <p>Entra con el correo que usaste al comprar.</p>
+      <div id="conAcceso"><p>Escribe tu correo para entrar al Club.</p>
       <input id="email" type="email" placeholder="tu@correo.com" autocomplete="email">
-      <button class="btn" id="entrar">Entrar al Club</button>
+      <button class="btn" id="entrar">Entrar al Club</button></div>
+      <div id="sinAcceso" class="hidden"><p>🔒 Para entrar, abre el enlace <b>ABRIR MI APP</b> del PDF que recibiste en tu correo después de la compra.</p>
+      <a class="btn" href="https://luiz100x.github.io/receitas-e-bem-estar/pan-club/">Todavía no soy del Club</a></div>
     </div>
   </section>
   <section id="vInicio" class="hidden"></section>
@@ -192,7 +195,11 @@ const $=s=>document.querySelector(s), st=localStorage;
 const clean=s=>String(s||'').replace(/\*\*/g,'');
 const DAY=864e5, hoy0=()=>new Date(new Date().toDateString()).getTime();
 const q=new URLSearchParams(location.search);
-if(['max','premium'].includes(q.get('plan'))) st.setItem('plan','max');
+// acceso: solo con la llave del enlace del PDF de compra (Básico o Premium)
+function hk(s){let x=2166136261;for(const c of s){x=Math.imul(x^c.charCodeAt(0),16777619)>>>0}return x.toString(16)}
+const KEY=q.get('k')||'';
+if(KEY){const v=hk(KEY);if(v==='55a011a7'){st.setItem('acceso','1')}else if(v==='247845d5'){st.setItem('acceso','1');st.setItem('plan','max')}}
+const ACC=st.getItem('acceso')==='1';
 const MAX=st.getItem('plan')==='max';
 const UPGRADE='https://pay.hotmart.com/X108904826R?off=62m30hsn';
 const PDF='p-418d8958/';
@@ -307,10 +314,10 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const v=b.data
 $('#buscar').oninput=lista;
 $('#entrar').onclick=()=>{const e=$('#email').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){toast('Escribe un correo válido');return}st.setItem('email',e);entrar();toast('¡Bienvenida al Club! 🍞')};
 function entrar(){$('#vLogin').classList.add('hidden');$('#nav').classList.remove('hidden');inicio();ver('vInicio')}
-if(q.get('demo')) st.setItem('email','ana@club.app');
+if(q.get('demo')&&ACC) st.setItem('email','ana@club.app');
 setTimeout(()=>{const s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},900);
-if(st.getItem('email')){entrar();const h=location.hash;if(h.startsWith('#r='))abrir(h.slice(3));else if(h==='#recetas')irRecetas('todas');else if(h==='#max')maxView()}
-else $('#vLogin').classList.remove('hidden');
+if(ACC&&st.getItem('email')){entrar();const h=location.hash;if(h.startsWith('#r='))abrir(h.slice(3));else if(h==='#recetas')irRecetas('todas');else if(h==='#max')maxView()}
+else{$('#vLogin').classList.remove('hidden');$('#conAcceso').classList.toggle('hidden',!ACC);$('#sinAcceso').classList.toggle('hidden',ACC)}
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
