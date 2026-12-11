@@ -1,123 +1,168 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Club Pan a Tu Ritmo · Una receta nueva en tu celular todos los días</title><meta name="description" content="App con 30 panes sin gluten y sin azúcar añadida y una receta nueva cada día. Pago único.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Club Pan a Tu Ritmo · Una receta nueva en tu celular todos los días</title><meta name="description" content="App con 30 panes sin gluten y sin azúcar añadida y una receta nueva cada día. Pago único."><meta name="theme-color" content="#120c07">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/receta-poster.jpg">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1784268616003580');fbq('init','2612963329207531');fbq('track','PageView');document.addEventListener('click',function(e){if(e.target.closest('.btn'))fbq('track','InitiateCheckout',{content_name:'panclub',currency:'USD',value:14.9})});</script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zn5377g66u");</script><!--clarity-utm--><script>(function(){try{var p=new URLSearchParams(location.search);["utm_source","utm_campaign","utm_medium","utm_content","utm_term"].forEach(function(k){var v=p.get(k);if(v)clarity("set",k,v)})}catch(e){}})();</script><!--/clarity-utm-->
 <style>
+:root{--ink:#2e1f14;--brown:#7a3e12;--rust:#c4672a;--gold:#e0a44f;--gold2:#ffe1a6;--night:#120c07;--night2:#1c120a;--cream:#fbf5ec;--sand:#f3e6d2;--line:#e8d6bb;--green:#5d7a3e;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Helvetica,Arial,sans-serif;background:#fbf5ec;color:#2e1f14;line-height:1.55;font-size:16px}
-h1,h2,h3,.pr b{font-family:Fraunces,Georgia,serif}
-.w{max-width:720px;margin:0 auto;padding:0 18px}
-section{padding:44px 0}
-.btn{display:block;max-width:440px;margin:18px auto 6px;padding:17px 18px;border-radius:14px;background:#e0a44f;color:#1c120a;font-weight:800;text-align:center;text-decoration:none;font-size:17px;box-shadow:0 8px 22px rgba(224,164,79,.45);animation:pulse 2.2s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.under{text-align:center;font-size:13px;opacity:.85}
-h2{color:#7a3e12;font-size:clamp(24px,6.4vw,32px);line-height:1.15;text-align:center;margin-bottom:18px}
-.kick{display:block;text-align:center;font-size:12px;letter-spacing:2.5px;font-weight:800;color:#c4672a;text-transform:uppercase;margin-bottom:8px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.pr b,.num{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+img,video{max-width:100%}
+.w{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.kick{display:block;text-align:center;font-size:12px;letter-spacing:2.4px;font-weight:800;color:var(--rust);text-transform:uppercase;margin-bottom:10px}
+h2{color:var(--brown);font-size:clamp(26px,7vw,36px);line-height:1.12;text-align:center;margin-bottom:12px}
+.lead{text-align:center;color:#6b5240;font-size:16px;max-width:520px;margin:0 auto 26px}
+.btn{display:block;max-width:440px;margin:26px auto 8px;padding:18px 20px;border-radius:16px;background:linear-gradient(180deg,#f0bb68,var(--gold));color:#1c120a;font-weight:800;text-align:center;text-decoration:none;font-size:17px;letter-spacing:.3px;box-shadow:0 10px 26px rgba(224,164,79,.42),inset 0 1px 0 rgba(255,255,255,.45);animation:pulse 2.4s ease-in-out infinite;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.go:focus-visible,summary:focus-visible{outline:3px solid #2e6bd6;outline-offset:3px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.under{text-align:center;font-size:13px;color:#7a6552}
+
 /* hero */
-.hero{background:#120c07;color:#fff;padding:0 0 30px}
-.hero .photo{height:150px;background:linear-gradient(180deg,rgba(18,12,7,0) 40%,#120c07),url(../pan2/img/r19.jpg) center/cover}
-.hero .brand{font-family:Fraunces,Georgia,serif;font-size:15px;letter-spacing:2px;color:#e0a44f;text-transform:uppercase;font-weight:700;margin-top:-10px}
-.hero h1{font-size:clamp(30px,8.6vw,46px);line-height:1.08;margin:8px 0 10px}
-.hero h1 em{font-style:normal;color:#e0a44f}
-.hero p{color:#e9dccd;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}
-.stats div{border:1px solid #3a2a1c;border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:#cdb9a3}
-.stats b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;color:#fff}
+.hero{background:radial-gradient(120% 70% at 50% 30%,#3d2613 0%,var(--night) 62%);color:#fff;padding:22px 0 40px;position:relative;overflow:hidden;text-align:center}
+.glow{position:absolute;inset:0;background:url(../pan2/img/r19.jpg) center/cover;opacity:.14;filter:blur(3px)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg,rgba(18,12,7,0),var(--night));pointer-events:none}
+.hero .w{position:relative;z-index:1}
+.pill{display:inline-block;border:1px solid #5a4028;background:rgba(224,164,79,.12);color:#f0c98d;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;animation:up .7s both}
+.hero h1{font-size:clamp(32px,9.4vw,50px);line-height:1.04;margin:14px auto 0;max-width:560px;animation:up .7s .1s both}
+.shine em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3.2s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .sub{color:#e9dccd;font-size:16px;margin:22px auto 0;max-width:440px}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:4px;font-size:12.5px;color:#cdb9a3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px auto 4px;max-width:460px}
+.stats div{border:1px solid #3a2a1c;background:rgba(255,255,255,.03);border-radius:14px;padding:12px 4px;text-align:center;font-size:12px;color:#cdb9a3;line-height:1.3}
+.stats b{display:block;font-family:Fraunces,Georgia,serif;font-size:26px;color:#fff;margin-bottom:2px}
+.foot{color:#8f7b66;font-size:11px;margin-top:8px;text-align:center}
+
 /* phone */
-.phone>.scr{display:block}.phone{background:#000;border-radius:34px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 2px #3a2a1c}
-.scr{background:#f6efe4;border-radius:27px;overflow:hidden;color:#2b1d12;position:relative}
+.phone{position:relative;width:204px;margin:24px auto 0;background:#000;border-radius:36px;padding:8px;box-shadow:0 28px 60px rgba(0,0,0,.6),0 0 0 2px #3a2a1c,0 0 80px rgba(224,164,79,.18)}
+.scr{display:block;background:#f6efe4;border-radius:28px;overflow:hidden;color:#2b1d12;position:relative;text-align:left}
 .notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:70px;height:18px;background:#000;border-radius:12px;z-index:2}
-.scr video{display:block;width:100%;height:205px;object-fit:cover}
-.play{position:absolute;top:168px;left:10px;background:#c8743a;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px}
+.scr video{display:block;width:100%;height:210px;object-fit:cover;background:#3a2412}
+.play{position:absolute;top:172px;left:10px;background:#c8743a;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px}
 .scr .in{padding:10px 12px 14px;font-size:11px;line-height:1.4}
 .scr .in b{font-size:14px;display:block;font-family:Fraunces,Georgia,serif}
 .scr .in small{color:#7a6552}
 .scr .step{display:flex;gap:6px;margin-top:6px}.scr .step i{flex:none;width:16px;height:16px;border-radius:50%;background:#c8743a;color:#fff;font-style:normal;font-size:9px;display:flex;align-items:center;justify-content:center}
-/* app */
-.alt{background:#f2e4cf}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.feat div{background:#fff;border-radius:14px;padding:14px;border:1px solid #e8d6bb;font-size:14px}
-.feat b{display:block;font-size:22px}
-.shots{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}
-.shots img{flex:none;width:46%;max-width:200px;border-radius:18px;border:5px solid #1c120a;scroll-snap-align:start}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.grid figure{border-radius:12px;overflow:hidden;background:#fff}
-.grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.grid figcaption{font-size:11px;font-weight:600;padding:5px 7px;color:#7a3e12;line-height:1.25}
-ul.ck{list-style:none}ul.ck li{padding:7px 0 7px 30px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:0;top:7px;width:21px;height:21px;border-radius:50%;background:#5d7a3e;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-/* planes lado a lado */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-.pl{background:#fff;border:1.5px solid #e2cfb2;border-radius:16px;padding:16px 10px 12px;display:flex;flex-direction:column;position:relative}
-.pl h3{text-align:center;font-size:19px;color:#7a3e12}
-.pl ul{list-style:none;margin:10px 0;font-size:12.5px;line-height:1.3;flex:1}
-.pl li{padding:5px 0 5px 18px;position:relative}
-.pl li:before{content:"✓";position:absolute;left:0;color:#5d7a3e;font-weight:800}
-.pl li.no{color:#b3a493;text-decoration:line-through}.pl li.no:before{content:"✕";color:#c9a9a0}
-.pr{text-align:center}.pr s{font-size:13px;opacity:.6}.pr b{display:block;font-size:25px;white-space:nowrap;line-height:1.1;color:#7a3e12}.pr span{font-size:11px;opacity:.75}
-.pl .go{display:block;margin-top:10px;padding:13px 6px;border-radius:12px;text-align:center;font-weight:800;font-size:14px;text-decoration:none;background:#efe2cf;color:#7a3e12}
-.pl.top{background:#1c120a;border:2px solid #e0a44f;color:#fff;box-shadow:0 14px 34px rgba(74,35,11,.35);transform:translateY(-6px)}
-.pl.top h3,.pl.top .pr b{color:#e0a44f}.pl.top li:before{color:#e0a44f}
-.pl.top .go{background:#e0a44f;color:#1c120a;animation:pulse 2.2s infinite}
-.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#e0a44f;color:#1c120a;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
-.guar{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:16px;border:1px solid #e8d6bb;margin-top:20px;font-size:14px}
-.seal{flex:none;width:70px;height:70px;border-radius:50%;background:#5d7a3e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}.seal b{font-size:24px}.seal small{font-size:10px}
-details{background:#fff;border:1px solid #e8d6bb;border-radius:12px;padding:14px 16px;margin-bottom:9px}summary{cursor:pointer;font-weight:700}
-.warn{font-size:13px;text-align:center;margin-top:18px;opacity:.8}
-footer{padding:26px 18px 90px;text-align:center;font-size:12px;opacity:.7}
-.stick{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px;background:rgba(18,12,7,.96);transform:translateY(110%);transition:transform .3s}.stick.show{transform:none}.stick .btn{margin:0 auto;padding:14px;font-size:16px;animation:none}
-
-.hero{background:radial-gradient(120% 70% at 50% 35%,#3a2412 0%,#120c07 60%);color:#fff;padding:18px 0 30px;position:relative;overflow:hidden;text-align:center}
-.glow{position:absolute;inset:0;background:url(../pan2/img/r19.jpg) center/cover;opacity:.16;filter:blur(2px)}
-.hero .w{position:relative}
-.pill{display:inline-block;border:1px solid #5a4028;background:rgba(224,164,79,.12);color:#f0c98d;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;animation:up .7s both}
-.hero h1{font-size:clamp(31px,9vw,48px);line-height:1.05;margin:10px 0 0;animation:up .7s .1s both}
-.shine em{background:linear-gradient(90deg,#e0a44f,#ffe1a6,#e0a44f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3s linear infinite}
-@keyframes sh{to{background-position:200% center}}
-@keyframes up{from{transform:translateY(14px)}to{transform:none}}
-.phone{position:relative;width:196px;margin:16px auto 0}
-.float{animation:fl 4s ease-in-out infinite}
+.float{animation:fl 4.5s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-8px)}}
-.toast{position:absolute;background:#fff;color:#2b1d12;font-size:11px;font-weight:700;padding:7px 10px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);white-space:nowrap;opacity:0;animation:pop 6s infinite}
-.t1{top:58px;left:-62px}.t2{top:250px;right:-58px;animation-delay:3s}
+.toast{position:absolute;background:#fff;color:#2b1d12;font-size:11px;font-weight:700;padding:7px 10px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);white-space:nowrap;opacity:0;animation:pop 6s infinite;z-index:3}
+.t1{top:58px;left:-56px}.t2{top:252px;right:-52px;animation-delay:3s}
 @keyframes pop{0%,8%{opacity:0;transform:scale(.8)}14%,44%{opacity:1;transform:scale(1)}52%,100%{opacity:0;transform:scale(.9)}}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:3px;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
-.hero .sub{color:#e9dccd;font-size:15.5px;margin-top:18px}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
-.feat div{transition:transform .25s}.feat div:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* problema */
+.pains{display:grid;gap:10px}
+.pains li{list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 48px;position:relative;font-size:15px;box-shadow:0 2px 0 rgba(122,62,18,.04)}
+.pains li:before{content:"✕";position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:#f6e1d3;color:#b04a1d;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.turn{margin-top:22px;background:var(--night2);color:#f3e6d2;border-radius:var(--r);padding:20px;font-size:15.5px;text-align:center}
+.turn b{color:var(--gold)}
+
+/* cómo funciona */
+.steps{display:grid;gap:12px;counter-reset:s}
+.st{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.st .num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--night2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.st h3{font-size:18px;color:var(--brown);line-height:1.2;margin-bottom:4px}
+.st p{font-size:14.5px;color:#5c4634}
+
+/* app */
+.alt{background:var(--sand)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat div{background:#fff;border-radius:16px;padding:16px 14px;border:1px solid var(--line);font-size:14px;font-weight:600;line-height:1.35;transition:transform .25s}
+.feat div:active{transform:scale(.97)}
+.feat b{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--sand);font-size:20px;margin-bottom:10px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 14px;margin:0 -20px;padding-left:20px;padding-right:20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:none;width:44%;max-width:210px;height:auto;border-radius:22px;border:6px solid var(--night2);scroll-snap-align:center;box-shadow:0 14px 30px rgba(74,35,11,.22)}
+.hint{margin:22px 0 4px}
+
+/* panes */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid figure{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.grid figcaption{font-size:11.5px;font-weight:700;padding:7px 8px;color:var(--brown);line-height:1.25}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
+.cats span{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--brown);padding:5px 10px;border-radius:99px}
+
+/* planes */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin-top:26px}
+.pl{background:#fff;border:1.5px solid #e2cfb2;border-radius:var(--r);padding:20px 12px 14px;display:flex;flex-direction:column;position:relative}
+.pl h3{text-align:center;font-size:21px;color:var(--brown)}
+.pl ul{list-style:none;margin:12px 0;font-size:13px;line-height:1.3;flex:1}
+.pl li{padding:5px 0 5px 19px;position:relative}
+.pl li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.pl li.no{color:#b3a493;text-decoration:line-through}.pl li.no:before{content:"✕";color:#c9a9a0}
+.pr{text-align:center;padding-top:10px;border-top:1px dashed #e2cfb2}.pr s{font-size:13px;opacity:.6}.pr b{display:block;font-size:27px;white-space:nowrap;line-height:1.1;color:var(--brown)}.pr span{font-size:11px;opacity:.75}
+.pl .go{display:block;margin-top:12px;padding:14px 6px;border-radius:12px;text-align:center;font-weight:800;font-size:14.5px;text-decoration:none;background:#efe2cf;color:var(--brown)}
+.pl.top{background:var(--night2);border:2px solid var(--gold);color:#fff;box-shadow:0 18px 40px rgba(74,35,11,.38);transform:translateY(-6px)}
+.pl.top h3,.pl.top .pr b{color:var(--gold)}.pl.top li:before{color:var(--gold)}.pl.top .pr{border-color:#4a3320}
+.pl.top .go{background:linear-gradient(180deg,#f0bb68,var(--gold));color:#1c120a;animation:pulse 2.4s ease-in-out infinite}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1c120a;font-size:10.5px;font-weight:800;padding:5px 11px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.guar{display:flex;gap:16px;align-items:center;background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--line);margin-top:22px;font-size:14.5px}
+.seal{flex:none;width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;box-shadow:0 0 0 4px #e4ecd9}.seal b{font-size:25px}.seal small{font-size:10px}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;font-weight:700;padding:16px 44px 16px 18px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--sand);color:var(--brown);display:flex;align-items:center;justify-content:center;font-weight:800;transition:transform .2s}
+details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 18px 16px;color:#5c4634}
+.warn{font-size:13px;text-align:center;margin-top:20px;color:#7a6552}
+footer{padding:28px 20px calc(96px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#8a735f}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,12,7,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s}.stick.show{transform:none}.stick .btn{margin:0 auto;padding:15px;font-size:16px;animation:none}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
+@media(max-width:379px){.plans{grid-template-columns:1fr;gap:20px}.pl.top{order:-1;transform:none}.t1{left:-40px}.t2{right:-36px}}
+@media(min-width:620px){.steps{grid-template-columns:repeat(3,1fr)}.st{flex-direction:column}.feat{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.toast{opacity:1}}
 </style></head><body>
 
 <header class="hero"><div class="glow"></div><div class="w">
 <span class="pill">🍞 App de pan sin gluten · sin azúcar</span>
 <h1 class="shine">Una receta nueva en tu celular <em>todos los días.</em></h1>
 <div class="phone float"><div class="scr"><div class="notch"></div>
-<video src="img/receta.mp4" poster="img/receta-poster.jpg" autoplay muted loop playsinline></video>
+<video src="img/receta.mp4" poster="img/receta-poster.jpg" width="360" height="640" autoplay muted loop playsinline aria-label="Video de la receta de hoy"></video>
 <span class="play"><i class="dot"></i> VIDEO PASO A PASO</span>
 <div class="in"><small>Receta de hoy · 15 min · sin horno</small><b>Pan tierno de almendra</b>
 <div class="step"><i>1</i><span>Mezcla la harina, el polvo de hornear y la sal.</span></div>
 <div class="step"><i>2</i><span>Vierte en la sartén, tapa y cocina 4 a 5 min.</span></div>
 </div></div>
-<div class="toast t1">🔔 Nueva receta desbloqueada</div><div class="toast t2">🔥 7 días seguidos</div></div>
+<div class="toast t1" aria-hidden="true">🔔 Nueva receta desbloqueada</div><div class="toast t2" aria-hidden="true">🔥 7 días seguidos</div></div>
 <p class="sub">Pan casero sin gluten, con video y paso a paso dentro de la app. Abres, cocinas, y mañana te espera otra.</p>
 <a class="btn" href="#oferta">QUIERO ENTRAR AL CLUB</a>
-<p class="under" style="color:#cdb9a3">⚡ Acceso inmediato · 🛡️ Garantía de 30 días · Pago único</p>
-<div class="stats"><div><b data-n="30">0</b>panes para empezar</div><div><b data-n="2" data-p="+">0</b>recetas nuevas al día*</div><div><b data-n="30">0</b>días de garantía</div></div>
-<p class="under" style="color:#8f7b66;font-size:11px;margin-top:6px">*en el plan Premium</p>
+<p class="trust"><span>⚡ Acceso inmediato</span><span>🛡️ Garantía de 30 días</span><span>Pago único</span></p>
+<div class="stats"><div><b data-n="30">30</b>panes para empezar</div><div><b data-n="2" data-p="+">+2</b>recetas nuevas al día*</div><div><b data-n="30">30</b>días de garantía</div></div>
+<p class="foot">*en el plan Premium</p>
 </div></header>
 
 <section><div class="w">
 <span class="kick">Basta de pan de cartón</span>
 <h2 class="rv">¿Te pasa esto?</h2>
-<ul class="ck rv">
+<ul class="pains rv">
 <li>El pan "sin gluten" del súper es caro, seco y casi todo almidón.</li>
 <li>La receta de internet queda gomosa o se desmorona.</li>
 <li>Guardas recetas en capturas y nunca las vuelves a encontrar.</li>
 <li>Compraste un recetario en PDF y quedó olvidado en el celular.</li>
 </ul>
-<p style="margin-top:14px">El problema no es la receta. Es que nadie te guía ni te recuerda hacerla. Por eso el Club es una app: <b>cada día te espera algo nuevo.</b></p>
+<p class="turn rv">El problema no es la receta. Es que nadie te guía ni te recuerda hacerla. Por eso el Club es una app: <b>cada día te espera algo nuevo.</b></p>
 </div></section>
 
 <section class="alt"><div class="w">
+<span class="kick">Cómo funciona</span>
+<h2 class="rv">Tres pasos, sin complicarte</h2>
+<div class="steps rv">
+<div class="st"><span class="num">1</span><div><h3>Abre la app</h3><p>Recibes un enlace por correo, lo abres en el celular y lo agregas a tu pantalla de inicio.</p></div></div>
+<div class="st"><span class="num">2</span><div><h3>Mira la receta del día</h3><p>Se abre sola dentro de la app cada mañana.</p></div></div>
+<div class="st"><span class="num">3</span><div><h3>Cocina paso a paso</h3><p>Gramos, medidas caseras y pasos cortos. En el Premium también tienes el video.</p></div></div>
+</div>
+</div></section>
+
+<section><div class="w">
 <span class="kick">La app por dentro</span>
 <h2 class="rv">Todo en tu celular, con las manos en la masa</h2>
 <div class="feat rv">
@@ -126,26 +171,27 @@ footer{padding:26px 18px 90px;text-align:center;font-size:12px;opacity:.7}
 <div><b>🔎</b>Busca por ingrediente</div>
 <div><b>❤️</b>Guarda tus favoritas</div>
 </div>
-<p class="under" style="margin:14px 0 6px">Desliza para ver las pantallas →</p>
-<div class="shots"><img src="img/app-hoy.jpg" alt="Receta de hoy" loading="lazy"><img src="img/app-recetario.jpg" alt="Recetario" loading="lazy"><img src="img/app-receta.jpg" alt="Receta paso a paso" loading="lazy"></div>
+<p class="under hint">Desliza para ver las pantallas →</p>
+<div class="shots"><img src="img/app-hoy.jpg" alt="Receta de hoy" width="500" height="1000" loading="lazy" decoding="async"><img src="img/app-recetario.jpg" alt="Recetario" width="500" height="1000" loading="lazy" decoding="async"><img src="img/app-receta.jpg" alt="Receta paso a paso" width="500" height="1000" loading="lazy" decoding="async"></div>
 <a class="btn" href="#oferta">QUIERO MI APP</a>
 </div></section>
 
-<section><div class="w">
+<section class="alt"><div class="w">
 <span class="kick">Lo que vas a cocinar</span>
 <h2 class="rv">30 panes para empezar hoy</h2>
 <div class="grid rv">
-<figure><img src="../pan2/img/r01.jpg" alt="" loading="lazy"><figcaption>Pan tierno de almendra</figcaption></figure>
-<figure><img src="../pan2/img/r03.jpg" alt="" loading="lazy"><figcaption>Pan de lino para rellenar</figcaption></figure>
-<figure><img src="../pan2/img/r07.jpg" alt="" loading="lazy"><figcaption>Molde de almendra y coco</figcaption></figure>
-<figure><img src="../pan2/img/r13.jpg" alt="" loading="lazy"><figcaption>Bollitos de almendra</figcaption></figure>
-<figure><img src="../pan2/img/r19.jpg" alt="" loading="lazy"><figcaption>Rústico de 5 semillas</figcaption></figure>
-<figure><img src="../pan2/img/r25.jpg" alt="" loading="lazy"><figcaption>Pan exprés en minutos</figcaption></figure>
+<figure><img src="../pan2/img/r01.jpg" alt="" width="700" height="390" loading="lazy" decoding="async"><figcaption>Pan tierno de almendra</figcaption></figure>
+<figure><img src="../pan2/img/r03.jpg" alt="" width="700" height="390" loading="lazy" decoding="async"><figcaption>Pan de lino para rellenar</figcaption></figure>
+<figure><img src="../pan2/img/r07.jpg" alt="" width="700" height="390" loading="lazy" decoding="async"><figcaption>Molde de almendra y coco</figcaption></figure>
+<figure><img src="../pan2/img/r13.jpg" alt="" width="700" height="390" loading="lazy" decoding="async"><figcaption>Bollitos de almendra</figcaption></figure>
+<figure><img src="../pan2/img/r19.jpg" alt="" width="700" height="390" loading="lazy" decoding="async"><figcaption>Rústico de 5 semillas</figcaption></figure>
+<figure><img src="../pan2/img/r25.jpg" alt="" width="700" height="390" loading="lazy" decoding="async"><figcaption>Pan exprés en minutos</figcaption></figure>
 </div>
-<p class="under" style="margin-top:8px">6 de sartén · 6 de molde · 6 bollitos · 6 con semillas · 6 de microondas. Fotos ilustrativas.</p>
+<div class="cats"><span>6 de sartén</span><span>6 de molde</span><span>6 bollitos</span><span>6 con semillas</span><span>6 de microondas</span></div>
+<p class="under" style="margin-top:10px">Fotos ilustrativas.</p>
 </div></section>
 
-<section id="oferta" class="alt"><div class="w">
+<section id="oferta"><div class="w">
 <span class="kick">Elige tu plan</span>
 <h2 class="rv">Empieza hoy</h2>
 <div class="plans rv">
@@ -167,27 +213,30 @@ footer{padding:26px 18px 90px;text-align:center;font-size:12px;opacity:.7}
 <a class="go" href="https://pay.hotmart.com/X108904826R?off=62m30hsn">Quiero Premium</a>
 </div>
 </div>
-<p class="under" style="margin-top:12px">El importe final, los impuestos y la conversión de moneda se muestran antes de pagar.</p>
+<p class="under" style="margin-top:14px">El importe final, los impuestos y la conversión de moneda se muestran antes de pagar.</p>
 <div class="guar"><div class="seal"><b>30</b><small>DÍAS</small></div><p>Cocina durante 30 días. Si no es para ti, pides el reembolso por el procedimiento de Hotmart.</p></div>
 </div></section>
 
-<section><div class="w">
+<section class="alt"><div class="w">
+<span class="kick">Dudas</span>
 <h2 class="rv">Preguntas frecuentes</h2>
-<details><summary>¿Tengo que descargar algo de la tienda?</summary><p style="margin-top:8px">No. Recibes un enlace por correo, lo abres en el celular y lo agregas a tu pantalla de inicio. Funciona en iPhone y Android.</p></details>
-<details><summary>¿Cómo llega la receta nueva de cada día?</summary><p style="margin-top:8px">Se abre sola dentro de la app cada mañana. En el Básico llega una por semana; en el Premium, dos por día.</p></details>
-<details><summary>¿Nunca hice pan. Puedo?</summary><p style="margin-top:8px">Sí. Cada receta trae gramos, medidas caseras y pasos cortos. En el Premium también tienes el video.</p></details>
-<details><summary>¿Necesito horno?</summary><p style="margin-top:8px">No para todo. Hay 6 panes de sartén y 6 de microondas.</p></details>
-<details><summary>¿Sirve si soy celíaca?</summary><p style="margin-top:8px">Las recetas no usan ingredientes con gluten. Elige productos etiquetados sin gluten y evita la contaminación cruzada. La app no sustituye la orientación médica.</p></details>
-<details><summary>¿Es una suscripción?</summary><p style="margin-top:8px">No. Pagas una sola vez.</p></details>
+<div style="margin-top:22px">
+<details><summary>¿Tengo que descargar algo de la tienda?</summary><p>No. Recibes un enlace por correo, lo abres en el celular y lo agregas a tu pantalla de inicio. Funciona en iPhone y Android.</p></details>
+<details><summary>¿Cómo llega la receta nueva de cada día?</summary><p>Se abre sola dentro de la app cada mañana. En el Básico llega una por semana; en el Premium, dos por día.</p></details>
+<details><summary>¿Nunca hice pan. Puedo?</summary><p>Sí. Cada receta trae gramos, medidas caseras y pasos cortos. En el Premium también tienes el video.</p></details>
+<details><summary>¿Necesito horno?</summary><p>No para todo. Hay 6 panes de sartén y 6 de microondas.</p></details>
+<details><summary>¿Sirve si soy celíaca?</summary><p>Las recetas no usan ingredientes con gluten. Elige productos etiquetados sin gluten y evita la contaminación cruzada. La app no sustituye la orientación médica.</p></details>
+<details><summary>¿Es una suscripción?</summary><p>No. Pagas una sola vez.</p></details>
+</div>
 <a class="btn" href="#oferta">ELEGIR MI PLAN</a>
 <p class="warn">Material informativo. No sustituye la orientación de tu médico o nutricionista.</p>
 </div></section>
 
 <footer>Club Pan a Tu Ritmo · Los pagos se procesan por Hotmart. Este sitio no forma parte de Facebook ni de Meta.</footer>
 <div class="stick"><a class="btn" href="#oferta">ELEGIR MI PLAN · DESDE US$ 14,90</a></div>
-<script>(function(){var s=document.querySelector(".stick"),h=document.querySelector(".hero"),o=document.getElementById("oferta");window.addEventListener("scroll",function(){var r=h.getBoundingClientRect(),q=o.getBoundingClientRect();s.classList.toggle("show",scrollY>80&&!(q.top<innerHeight&&q.bottom>0))},{passive:true})})();</script>
+<script>(function(){var s=document.querySelector(".stick"),o=document.getElementById("oferta");window.addEventListener("scroll",function(){var q=o.getBoundingClientRect();s.classList.toggle("show",scrollY>80&&!(q.top<innerHeight&&q.bottom>0))},{passive:true})})();</script>
 <script>(function(){var q=location.search.replace(/^\?/,'');if(!q)return;var p=new URLSearchParams(q);var sck=[p.get('utm_source'),p.get('utm_campaign'),p.get('utm_content')].filter(Boolean).join('|');document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+q+(sck?'&sck='+encodeURIComponent(sck):'')})})();</script>
 <script>(function(){try{clarity("set","pagina","panclub")}catch(e){}var o=document.getElementById("oferta"),d=0;if("IntersectionObserver"in window)new IntersectionObserver(function(e){if(!d&&e[0].isIntersecting){d=1;try{fbq("track","ViewContent",{content_name:"panclub",currency:"USD",value:14.9})}catch(x){}}}).observe(o)})();</script>
-<script>(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
-document.querySelectorAll("[data-n]").forEach(function(b){var n=+b.dataset.n,p=b.dataset.p||"",t0=null;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);b.textContent=p+Math.round(n*k);if(k<1)requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},500)})})();</script>
+<script>(function(){var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(!("IntersectionObserver"in window)||rm){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("on")})}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}
+if(!rm)document.querySelectorAll("[data-n]").forEach(function(b){var n=+b.dataset.n,p=b.dataset.p||"",t0=null;b.textContent=p+"0";function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);b.textContent=p+Math.round(n*k);if(k<1)requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},500)})})();</script>
 </body></html>
