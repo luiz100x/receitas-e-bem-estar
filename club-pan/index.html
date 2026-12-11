@@ -3,197 +3,314 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6efe4">
+<meta name="theme-color" content="#120c07">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Club Pan">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Club Pan a Tu Ritmo</title>
 <style>
-:root{--bg:#f6efe4;--card:#fffaf2;--ink:#2b1d12;--mut:#7a6552;--acc:#c8743a;--acc2:#7d9a5b;--line:#eadcc8}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-main{overflow-x:hidden;max-width:460px;margin:0 auto;padding:18px 16px 96px}
-h1{font-size:24px;margin:6px 0 2px}h2{font-size:18px;margin:22px 0 10px}
-p{color:var(--mut);line-height:1.5;margin:6px 0}
+:root{--bg:#f7f1e8;--card:#fff;--ink:#22160d;--mut:#7a6552;--acc:#c8743a;--gold:#e0a44f;--dark:#120c07;--line:#eee2d0;--ok:#5d7a3e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.3px}
+main{max-width:480px;margin:0 auto;padding:0 0 110px;overflow-x:hidden}
 .hidden{display:none!important}
-input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:16px;margin:8px 0}
-.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;text-align:center;text-decoration:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-.hoy{background:linear-gradient(135deg,#c8743a,#a85a28);color:#fff;border:0}
-.hoy p,.hoy small{color:#ffe9d6}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fff3;margin-bottom:8px}
-.row{display:flex;gap:10px;align-items:center}
-.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--acc)}
-.list .it{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-.it span{font-size:15px;min-width:0;padding-right:10px}.it small{white-space:nowrap}.it small{color:var(--mut)}
-.lock{opacity:.55}
-.chips{max-width:100%;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.chip{white-space:nowrap;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf2f2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:115px;background:none;border:0;font-size:12px;color:var(--mut);padding:4px}
-nav button.on{color:var(--acc);font-weight:700}
-nav i{display:block;font-style:normal;font-size:20px}
-.rec ul,.rec ol{padding-left:20px;line-height:1.6}.rec li{margin:4px 0}
-.fav{background:none;border:0;font-size:24px}
-.max{background:#2b1d12;color:#fff;border:0}.max p{color:#e8d6c2}
+button{font:inherit;cursor:pointer}
+p{color:var(--mut);line-height:1.5}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--gold);color:#1c120a;font-weight:800;font-size:16px;text-align:center;text-decoration:none;box-shadow:0 10px 24px rgba(224,164,79,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.dk{background:var(--dark);color:#fff;box-shadow:none}
+.view{animation:vin .35s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.st{animation:vin .5s ease both}
+/* splash */
+#splash{position:fixed;inset:0;z-index:99;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
+#splash .lg{font-size:64px;animation:bob 1s ease-in-out infinite}
+#splash b{font-family:Fraunces,serif;font-size:26px;margin-top:10px;color:var(--gold)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+/* login */
+.login{min-height:100vh;background:linear-gradient(180deg,rgba(18,12,7,.15),var(--dark) 62%),url(img/hero.jpg) center top/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 22px 40px}
+.login h1{font-size:38px;line-height:1.05}.login h1 em{font-style:normal;color:var(--gold)}
+.login p{color:#e9dccd;margin:10px 0 18px}
+.login input{width:100%;padding:16px;border-radius:16px;border:1px solid #4a3524;background:rgba(255,255,255,.08);color:#fff;font-size:16px;margin-bottom:12px}
+.login input::placeholder{color:#bfa98f}
+/* header */
+.top{background:var(--dark);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 70px;border-radius:0 0 28px 28px;position:relative}
+.top small{color:#cdb9a3;font-size:14px}
+.top h1{font-size:28px;margin-top:2px}
+.badgep{position:absolute;right:18px;top:calc(20px + env(safe-area-inset-top));background:linear-gradient(90deg,#e0a44f,#ffe1a6);color:#1c120a;font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px}
+.badgep.b{background:#2f2216;color:#e9dccd}
+/* hoy */
+.hoy{margin:-52px 18px 0;border-radius:24px;overflow:hidden;position:relative;background:#000;box-shadow:0 18px 40px rgba(34,22,13,.25);cursor:pointer;height:240px}
+.hoy .ph{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.15)}}
+.hoy .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.85));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
+.hoy h2{font-size:24px;line-height:1.1;margin:8px 0 4px}
+.hoy small{color:#f1e3d1}
+.tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 10px;border-radius:99px;background:var(--gold);color:#1c120a}
+.tag i{width:7px;height:7px;border-radius:50%;background:#1c120a;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
+.more{display:flex;gap:10px;margin:10px 18px 0}
+.hoy2{flex:1;border-radius:18px;overflow:hidden;position:relative;height:110px;background-size:cover;background-position:center;cursor:pointer}
+.hoy2 div{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.82));color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:700;line-height:1.2}
+/* stats */
+.stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;margin:16px 18px 0}
+.sc{background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--line)}
+.sc b{display:block;font-family:Fraunces,serif;font-size:23px}
+.sc small{font-size:11.5px;color:var(--mut)}
+.ring{display:flex;align-items:center;gap:8px}.ring svg{flex:none}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 18px 12px}
+.sec h3{font-size:20px}.sec a{font-size:13px;color:var(--acc);font-weight:700;text-decoration:none}
+/* carrusel */
+.car{display:flex;gap:12px;overflow-x:auto;padding:0 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.tc{flex:none;width:148px;scroll-snap-align:start;cursor:pointer}
+.tc .im{height:196px;border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(34,22,13,.15)}
+.tc .im span{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:99px;z-index:1}
+.tc .im.lk:after{content:"🔒 Premium";position:absolute;inset:0;background:rgba(18,12,7,.5);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.tc b{display:block;font-size:13.5px;margin-top:8px;line-height:1.25}
+.tc small{color:var(--mut);font-size:12px}
+/* proximo */
+.next{margin:0 18px;background:var(--card);border:1px dashed #d9c3a5;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.next .ic{flex:none;width:48px;height:48px;border-radius:14px;background:#f2e4cf;display:flex;align-items:center;justify-content:center;font-size:22px}
+.next b{display:block;font-size:14.5px}.next small{color:var(--mut);font-size:12.5px}
+.cd{font-family:Fraunces,serif;color:var(--acc);font-weight:800}
+.up{margin:16px 18px 0;border-radius:22px;padding:18px;background:radial-gradient(120% 120% at 0 0,#3a2412,#120c07);color:#fff;position:relative;overflow:hidden;cursor:pointer}
+.up:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,225,166,.22),transparent);transform:skewX(-20deg);animation:sweep 3.5s infinite;pointer-events:none}
+@keyframes sweep{to{left:130%}}
+.up b{font-family:Fraunces,serif;font-size:20px;color:var(--gold)}
+.up p{color:#e9dccd;font-size:14px;margin-top:4px}
+.inst{margin:16px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;font-size:13.5px}
+.inst p{font-size:13px;margin-top:4px}
+/* recetario */
+.rh{padding:calc(20px + env(safe-area-inset-top)) 18px 6px}
+.rh h1{font-size:30px}
+.search{margin:12px 18px 10px;position:relative}
+.search input{width:100%;padding:14px 14px 14px 42px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:16px}
+.search:before{content:"🔎";position:absolute;left:14px;top:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink);transition:all .2s}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px}
+.gc{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:transform .15s}
+.gc:active{transform:scale(.97)}
+.gc .im{height:112px;background-size:cover;background-position:center;position:relative}
+.gc .im i{position:absolute;right:8px;top:8px;font-style:normal;font-size:11px;font-weight:800;background:rgba(255,255,255,.92);padding:3px 7px;border-radius:99px}
+.gc .im em{position:absolute;left:8px;top:8px;font-style:normal;font-size:10.5px;font-weight:800;background:var(--gold);color:#1c120a;padding:3px 7px;border-radius:99px}
+.gc .im em.ok{background:var(--ok);color:#fff;top:auto;bottom:8px}
+.gc .tx{padding:9px 10px 11px}.gc b{font-size:13.5px;line-height:1.25;display:block}.gc small{color:var(--mut);font-size:12px}
+.empty{padding:30px 18px;text-align:center}
+/* receta */
+.rhero{position:relative;height:340px;background:#000;overflow:hidden}
+.rhero .ph,.rhero video{width:100%;height:100%;object-fit:cover;display:block;background-size:cover;background-position:center}
+.rhero .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 60%,rgba(0,0,0,.55));pointer-events:none}
+.rtop{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between}
+.cir{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#22160d;font-size:18px;display:flex;align-items:center;justify-content:center}
+.cir.pop{animation:popf .4s}@keyframes popf{50%{transform:scale(1.35)}}
+.vlock{position:absolute;left:14px;bottom:40px;background:rgba(18,12,7,.88);color:#fff;font-size:12.5px;font-weight:700;padding:9px 13px;border-radius:99px;cursor:pointer}
+.rbody{background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;position:relative;padding:22px 18px 0}
+.rbody h1{font-size:27px;line-height:1.1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.box h3{font-size:18px;margin-bottom:8px}
+.ing label{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f3eadc;font-size:14.5px;line-height:1.4;cursor:pointer}
+.ing label:last-child{border:0}
+.ing input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #d9c3a5;margin-top:1px;transition:all .2s;display:grid;place-content:center}
+.ing input:checked{background:var(--ok);border-color:var(--ok)}
+.ing input:checked:after{content:"✓";color:#fff;font-size:13px;font-weight:800}
+.ing input:checked+span{text-decoration:line-through;color:#b3a493}
+.step{display:flex;gap:12px;padding:10px 0;font-size:14.5px;line-height:1.5}
+.step b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tip{background:#fff6e6;border-color:#f0d9b0}
+.made{margin-top:18px}
+.made.ok{background:var(--ok);color:#fff;box-shadow:0 10px 24px rgba(93,122,62,.35)}
+/* modo cocina */
+#cook{position:fixed;inset:0;z-index:80;background:var(--dark);color:#fff;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
+#cook .bar{height:5px;background:#3a2a1c;border-radius:9px;overflow:hidden;margin:14px 0 0}#cook .bar i{display:block;height:100%;background:var(--gold);transition:width .35s}
+#cook .n{font-size:13px;color:var(--gold);font-weight:800;letter-spacing:1px;margin-top:30px}
+#cook .t{font-family:Fraunces,serif;font-size:26px;line-height:1.3;margin-top:12px;flex:1;animation:vin .35s both}
+#cook .nav2{display:flex;gap:10px}#cook .nav2 button{flex:1}
+/* premium */
+.ph1{padding:calc(20px + env(safe-area-inset-top)) 18px 0}
+.ph1 h1{font-size:30px}
+.pc{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 18px 0;text-decoration:none;color:inherit}
+.pc .ic{flex:none;width:52px;height:52px;border-radius:14px;background-size:cover;background-position:center}
+.pc b{display:block;font-size:15px}.pc small{color:var(--mut);font-size:12.5px}
+.pc .ar{margin-left:auto;color:var(--acc);font-weight:800;white-space:nowrap}
+.perk{padding:7px 0;color:#f1e3d1;font-size:14.5px}
+/* nav */
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;background:rgba(18,12,7,.95);border-radius:24px;display:flex;padding:7px;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:50}
+nav button{flex:1;background:none;border:0;color:#a8927b;font-size:10.5px;font-weight:600;padding:8px 2px;border-radius:18px;transition:all .25s}
+nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:2px;transition:transform .25s}
+nav button.on{background:#2f2216;color:var(--gold)}nav button.on i{transform:translateY(-2px) scale(1.12)}
+/* toast + confeti */
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-160%);background:#fff;color:var(--ink);padding:12px 16px;border-radius:16px;font-size:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.2);z-index:90;transition:transform .4s cubic-bezier(.2,1.4,.4,1);white-space:nowrap}
+#toast.on{transform:translate(-50%,0)}
+.cf{position:fixed;top:-14px;width:9px;height:14px;z-index:95;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="lg">🍞</div><b>Club Pan</b></div>
+<div id="toast"></div>
 <main>
-  <!-- LOGIN -->
-  <section id="vLogin">
-    <div style="text-align:center;font-size:54px;margin-top:30px">🍞</div>
-    <h1 style="text-align:center">Club Pan a Tu Ritmo</h1>
-    <p style="text-align:center">Pan casero sin gluten y sin azúcar. 30 recetas para empezar y una receta nueva cada día.</p>
-    <input id="email" type="email" placeholder="El correo que usaste al comprar" autocomplete="email">
-    <button class="btn" id="entrar">Entrar al Club</button>
-    <p style="font-size:13px;text-align:center">¿Primera vez? Después de entrar, agrega el Club a tu pantalla de inicio para abrirlo como app.</p>
-  </section>
-
-  <!-- INICIO -->
-  <section id="vInicio" class="hidden">
-    <p id="saludo">Hola 👋</p>
-    <h1>Tu receta</h1>
-    <div class="card hoy" id="cardHoy"></div>
-    <div class="row">
-      <div class="stat"><b id="sRacha">1</b><small>días seguidos</small></div>
-      <div class="stat"><b id="sDesbloq">31</b><small>recetas tuyas</small></div>
-      <div class="stat"><b id="sFav">0</b><small>favoritas</small></div>
-    </div>
-    <h2>Lo próximo</h2>
-    <div class="card lock" id="cardManana"></div>
-    <div class="card max hidden" id="cardMaxPromo"></div>
-    <div class="card" id="cardInstalar">
-      <b>📲 Tenlo como app</b>
-      <p><b>iPhone:</b> abre en Safari → botón compartir → "Agregar a inicio".<br><b>Android:</b> abre en Chrome → menú ⋮ → "Agregar a pantalla principal".</p>
+  <section id="vLogin" class="hidden">
+    <div class="login">
+      <span class="tag" style="margin-bottom:14px"><i></i> TU APP DE PAN</span>
+      <h1>Pan casero sin gluten, <em>todos los días.</em></h1>
+      <p>Entra con el correo que usaste al comprar.</p>
+      <input id="email" type="email" placeholder="tu@correo.com" autocomplete="email">
+      <button class="btn" id="entrar">Entrar al Club</button>
     </div>
   </section>
-
-  <!-- RECETARIO -->
+  <section id="vInicio" class="hidden"></section>
   <section id="vRecetas" class="hidden">
-    <h1>Recetario</h1>
-    <input id="buscar" placeholder="Buscar: almendra, molde, sin horno…">
+    <div class="rh"><h1 id="rTit">Recetario</h1><p id="rSub"></p></div>
+    <div class="search"><input id="buscar" placeholder="Almendra, molde, sin horno…"></div>
     <div class="chips" id="chips"></div>
-    <div class="list" id="lista"></div>
+    <div class="grid" id="lista"></div>
   </section>
-
-  <!-- RECETA -->
-  <section id="vReceta" class="hidden rec"></section>
-
-  <!-- MAX -->
-  <section id="vMax" class="hidden">
-    <h1>Plan Premium</h1>
-    <div id="maxBody"></div>
-  </section>
+  <section id="vReceta" class="hidden"></section>
+  <section id="vMax" class="hidden"></section>
 </main>
-
+<div id="cook" class="hidden"></div>
 <nav id="nav" class="hidden">
   <button data-v="vInicio" class="on"><i>🏠</i>Hoy</button>
-  <button data-v="vRecetas"><i>📖</i>Recetario</button>
+  <button data-v="vRecetas"><i>📖</i>Recetas</button>
+  <button data-v="hechas"><i>✅</i>Hechas</button>
   <button data-v="fav"><i>❤️</i>Favoritas</button>
   <button data-v="vMax"><i>⭐</i>Premium</button>
 </nav>
-
 <script src="data.js"></script>
 <script>
 const $=s=>document.querySelector(s), st=localStorage;
-const clean=s=>s.replace(/\*\*/g,'');
+const clean=s=>String(s||'').replace(/\*\*/g,'');
 const DAY=864e5, hoy0=()=>new Date(new Date().toDateString()).getTime();
-// plano: o link de acesso do plano Max leva ?plan=max (vai no PDF de entrega do Max)
 const q=new URLSearchParams(location.search);
 if(['max','premium'].includes(q.get('plan'))) st.setItem('plan','max');
-const VIDEOS={b0:'media/pan-tierno.mp4'};
 const MAX=st.getItem('plan')==='max';
-let favs=JSON.parse(st.getItem('favs')||'[]'), filtro='Todas', soloFav=false;
+const UPGRADE='https://luiz100x.github.io/receitas-e-bem-estar/pan-club/#oferta';
+const PDF='p-418d8958/';
+// videos paso a paso (Premium)
+const VIDEOS={b0:'media/pan-tierno.mp4',b2:'media/lino-relleno.mp4',b6:'media/molde-almendra.mp4',b12:'media/bollitos.mp4',b14:'media/muffins-chia.mp4',b18:'media/cinco-semillas.mp4',b24:'media/pan-expres.mp4'};
+const TOP=['b0','b18','b12','b6','b14','b2','b24'];
+const POOL={sarten:['sarten','sarten2','sarten3','sarten4','sarten5'],molde:['molde','molde2','molde3','molde4'],bollitos:['bollitos','bollitos2','bollitos3','bollitos4'],semillas:['semillas','semillas2','semillas3','semillas4'],micro:['micro','micro2','micro3'],bowl:['bowl','bowl2'],mesa:['mesa','mesa2','mesa3'],plato:['plato','plato2','plato3']};
+function foto(g,id){g=g||'';const k=/sart/i.test(g)?'sarten':/molde/i.test(g)?'molde':/panecillo|bollito/i.test(g)?'bollitos':/semilla|r[uú]stic/i.test(g)?'semillas':/microond|minuto/i.test(g)?'micro':/bowl|ensalad/i.test(g)?'bowl':/sopa|crema/i.test(g)?'mesa':'plato';const p=POOL[k],n=+String(id||'0').slice(1)||0;return 'img/'+p[n%p.length]+'.jpg'}
+const img=r=>VIDEOS[r.id]?'img/v-'+r.id+'.jpg':foto(r.g,r.id);
+history.scrollRestoration='manual';
+const min=r=>((r.tiempo||'').match(/\d+/)||['?'])[0]+' min';
+const grp=g=>String(g||'').replace(/^Parte \d\. /,'');
+let favs=JSON.parse(st.getItem('favs')||'[]'), hechas=JSON.parse(st.getItem('hechas')||'[]'), filtro='Todas', modo='todas', desde='vInicio';
 
-function diaN(){ // dias desde o primeiro acesso (0 = hoje)
-  if(!st.getItem('inicio')) st.setItem('inicio',hoy0());
-  return Math.round((hoy0()-+st.getItem('inicio'))/DAY);
-}
-function racha(){
-  const h=hoy0(), u=+st.getItem('ultimo')||0; let r=+st.getItem('racha')||0;
-  if(u!==h){ r=(h-u===DAY)?r+1:1; st.setItem('racha',r); st.setItem('ultimo',h); }
-  return r;
-}
-// receitas liberadas: 30 base + 1 por dia (Max: 2 por dia)
-// Premium: 2 por dia · Básico: 1 por semana
+function diaN(){if(!st.getItem('inicio')) st.setItem('inicio',hoy0());return Math.round((hoy0()-+st.getItem('inicio'))/DAY)}
+function racha(){const h=hoy0(),u=+st.getItem('ultimo')||0;let r=+st.getItem('racha')||0;if(u!==h){r=(h-u===DAY)?r+1:1;st.setItem('racha',r);st.setItem('ultimo',h)}return r}
+// Premium: 2 recetas nuevas por día · Básico: 1 por semana
 function nLib(d){return MAX?(d+1)*2:Math.floor(d/7)+1}
-function liberadas(){
-  const n=Math.min(FILA.length,nLib(diaN()));
-  return BASE.map((r,i)=>({...r,id:'b'+i,nueva:false})).concat(FILA.slice(0,n).map((r,i)=>({...r,id:'f'+i,nueva:true})));
-}
-function deHoy(){const a=nLib(diaN()-1<0?-1:diaN()-1),b=nLib(diaN());const ini=diaN()===0?0:a;return FILA.slice(ini,b).map((r,i)=>({...r,id:'f'+(ini+i)}))}
-function ultima(){const n=nLib(diaN())-1;return FILA[n]?{...FILA[n],id:'f'+n}:null}
+function liberadas(){const n=Math.min(FILA.length,nLib(diaN()));return BASE.map((r,i)=>({...r,id:'b'+i,nueva:false})).concat(FILA.slice(0,n).map((r,i)=>({...r,id:'f'+i,nueva:true})))}
+function deHoy(){const d=diaN(),b=nLib(d),a=d===0?0:nLib(d-1);return FILA.slice(a,b).map((r,i)=>({...r,id:'f'+(a+i)}))}
+function ultima(){const n=Math.min(FILA.length,nLib(diaN()))-1;return FILA[n]?{...FILA[n],id:'f'+n}:null}
+const byId=id=>liberadas().find(x=>x.id===id);
 
-function ver(v){
-  ['vInicio','vRecetas','vReceta','vMax'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==v));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='fav'&&v==='vRecetas'&&soloFav)));
-  scrollTo(0,0);
-}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function confeti(){const c=['#e0a44f','#c8743a','#5d7a3e','#ffe1a6','#7a3e12'];for(let i=0;i<60;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+function ver(v){['vInicio','vRecetas','vReceta','vMax'].forEach(id=>{const e=$('#'+id),on=id===v;e.classList.toggle('hidden',!on);if(on){e.classList.remove('view');void e.offsetWidth;e.classList.add('view')}});
+  if(v!=='vReceta') desde=v;
+  const k=v==='vRecetas'?(modo==='todas'?'vRecetas':modo):v;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));scrollTo(0,0)}
+
+function cardTop(id){const r=byId(id);if(!r)return'';const lk=!MAX;return `<div class="tc" onclick="${lk?'maxView()':`abrir('${id}')`}"><div class="im ${lk?'lk':''}" style="background-image:url(${img(r)})"><span>🎥 ${min(r)}</span></div><b>${r.t}</b><small>${grp(r.g)}</small></div>`}
 function inicio(){
-  const email=st.getItem('email')||'';
-  $('#saludo').textContent='Hola, '+(email.split('@')[0]||'')+' 👋';
+  const name=(st.getItem('email')||'').split('@')[0]; const hr=new Date().getHours();
+  const sal=hr<12?'Buenos días':hr<19?'Buenas tardes':'Buenas noches';
   let h=deHoy(); const semana=!h.length; if(semana&&ultima()) h=[ultima()];
-  $('#cardHoy').innerHTML=h.length?h.map(r=>`<span class="tag">${semana?'RECETA DE LA SEMANA':'NUEVA HOY'}</span><h2 style="margin:4px 0;color:#fff">${r.t}</h2><p>${r.tiempo} · ${r.g}</p><button class="btn" style="background:#fff;color:#a85a28;margin-top:10px" onclick="abrir('${r.id}')">Ver receta</button>`).join('<hr style="border-color:#fff3">')
-    :`<h2 style="color:#fff">¡Completaste todo el Club!</h2><p>Pronto llegan recetas nuevas.</p>`;
-  const lib=liberadas();
-  $('#sRacha').textContent=racha();$('#sDesbloq').textContent=lib.length;$('#sFav').textContent=favs.length;
-  const k=MAX?nLib(diaN()):nLib(diaN()+7-diaN()%7)-1, m=FILA[k], falta=MAX?1:7-diaN()%7;
-  $('#cardManana').innerHTML=m?`<b>🔒 ${m.t}</b><p>${falta===1?'Se abre mañana.':'Se abre en '+falta+' días.'} ${MAX?'Vuelve para no romper tu racha.':'En Premium recibes 2 recetas nuevas cada día.'}</p>`:'<b>Más recetas en camino</b>';
-  $('#cardMaxPromo').classList.toggle('hidden',MAX);
-  $('#cardMaxPromo').innerHTML='<b>⭐ Plan Premium</b><p>2 recetas nuevas por día, videos paso a paso, menú 21 días, sopas y cremas, y almuerzos ligeros.</p>';
+  const lib=liberadas(), pct=Math.min(100,Math.round(hechas.length/lib.length*100)), C=2*Math.PI*18;
+  const main=h[0], rest=h.slice(1), d=diaN();
+  const k=MAX?nLib(d):nLib(d+7-d%7)-1, m=FILA[k];
+  const ms=hoy0()+DAY*(MAX?1:7-d%7)-Date.now();
+  $('#vInicio').innerHTML=`
+  <div class="top"><small>${sal}${name?', '+name:''} 👋</small><h1>${semana?'Tu receta de la semana':'Tu receta de hoy'}</h1><span class="badgep ${MAX?'':'b'}">${MAX?'⭐ PREMIUM':'BÁSICO'}</span></div>
+  ${main?`<div class="hoy st" onclick="abrir('${main.id}')"><div class="ph" style="background-image:url(${img(main)})"></div><div class="ov"><span class="tag"><i></i>${semana?'DE LA SEMANA':'NUEVA HOY'}</span><h2>${main.t}</h2><small>⏱ ${min(main)} · ${grp(main.g)}</small></div></div>`:'<div class="hoy"><div class="ov"><h2>¡Completaste todo el Club!</h2></div></div>'}
+  ${rest.length?`<div class="more st">${rest.map(r=>`<div class="hoy2" style="background-image:url(${img(r)})" onclick="abrir('${r.id}')"><div><span style="font-size:10px;color:#ffe1a6;letter-spacing:.5px">+1 NUEVA HOY</span>${r.t}</div></div>`).join('')}</div>`:''}
+  <div class="stats st">
+    <div class="sc ring"><svg width="42" height="42" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#f0e4d2" stroke-width="5"/><circle id="rg" cx="22" cy="22" r="18" fill="none" stroke="#5d7a3e" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset 1.2s"/></svg><div><b>${hechas.length}</b><small>hechas</small></div></div>
+    <div class="sc"><b>🔥${racha()}</b><small>días seguidos</small></div>
+    <div class="sc"><b>${lib.length}</b><small>recetas tuyas</small></div>
+  </div>
+  <div class="sec"><h3>🎥 Top del Club</h3><a href="#" onclick="irRecetas('todas');return false">Ver todas</a></div>
+  <div class="car">${TOP.map(cardTop).join('')}</div>
+  ${m?`<div class="sec"><h3>Lo próximo</h3></div><div class="next"><div class="ic">🔒</div><div><b>${m.t}</b><small>Se abre en <span class="cd" data-end="${Date.now()+ms}">…</span>${MAX?'':'<br>En Premium llegan 2 nuevas por día'}</small></div></div>`:''}
+  ${MAX?'':`<div class="up" onclick="maxView()"><b>⭐ Desbloquea Premium</b><p>2 recetas nuevas cada día, videos paso a paso, menú de 21 días, sopas y almuerzos ligeros.</p></div>`}
+  ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':`<div class="inst"><b>📲 Tenlo como app</b><p><b>iPhone:</b> Safari → compartir → "Agregar a inicio". <b>Android:</b> Chrome → ⋮ → "Agregar a pantalla principal".</p></div>`}`;
+  setTimeout(()=>{const g=$('#rg');if(g)g.style.strokeDashoffset=C*(1-pct/100)},150);
+  tick();
 }
-function chips(){
-  const gs=['Todas',...new Set(liberadas().map(r=>r.g))];
-  $('#chips').innerHTML=gs.map(g=>`<button class="chip ${g===filtro?'on':''}" onclick="filtro='${g}';lista()">${g}</button>`).join('');
-}
+function tick(){clearInterval(window._cd);const f=()=>{const e=document.querySelector('.cd');if(!e)return clearInterval(window._cd);const s=Math.max(0,(+e.dataset.end-Date.now())/1000|0),d=s/86400|0,h=(s%86400)/3600|0,mi=(s%3600)/60|0,se=s%60;e.textContent=(d?d+'d ':'')+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':'+String(se).padStart(2,'0')};f();window._cd=setInterval(f,1000)}
+
+function irRecetas(m){modo=m;filtro='Todas';$('#buscar').value='';lista();ver('vRecetas')}
 function lista(){
-  chips();
+  const gs=['Todas',...new Set(liberadas().map(r=>r.g))];
+  $('#chips').innerHTML=gs.map((g,i)=>`<button class="chip ${g===filtro?'on':''}" data-i="${i}">${grp(g)}</button>`).join('');
+  document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{filtro=gs[+b.dataset.i];lista()});
   const txt=$('#buscar').value.toLowerCase();
-  const rs=liberadas().filter(r=>(filtro==='Todas'||r.g===filtro)&&(!soloFav||favs.includes(r.id))&&(r.t+r.ing.join()).toLowerCase().includes(txt));
-  $('#lista').innerHTML=rs.map(r=>`<div class="it" onclick="abrir('${r.id}')"><span>${favs.includes(r.id)?'❤️ ':''}${r.t}${r.nueva?' <small>· nueva</small>':''}</span><small>${((r.tiempo||'').match(/\d+ minutos/)||[''])[0].replace('minutos','min')}</small></div>`).join('')||'<p>Nada por aquí todavía.</p>';
+  const rs=liberadas().filter(r=>(filtro==='Todas'||r.g===filtro)&&(modo!=='fav'||favs.includes(r.id))&&(modo!=='hechas'||hechas.includes(r.id))&&(r.t+r.ing.join()).toLowerCase().includes(txt));
+  $('#rTit').textContent=modo==='fav'?'Favoritas':modo==='hechas'?'Hechas por ti':'Recetario';
+  $('#rSub').textContent=modo==='hechas'?hechas.length+' recetas que ya cocinaste':modo==='fav'?'Las que guardaste con ❤️':liberadas().length+' recetas desbloqueadas';
+  $('#lista').innerHTML=rs.map((r,i)=>`<div class="gc st" style="animation-delay:${Math.min(i,8)*.04}s" onclick="abrir('${r.id}')"><div class="im" style="background-image:url(${img(r)})">${VIDEOS[r.id]?'<i>🎥 video</i>':''}${r.nueva?'<em>NUEVA</em>':''}${hechas.includes(r.id)?'<em class="ok">✓ HECHA</em>':''}</div><div class="tx"><b>${favs.includes(r.id)?'❤️ ':''}${r.t}</b><small>⏱ ${min(r)}</small></div></div>`).join('')
+   ||`<div class="empty" style="grid-column:1/-1"><div style="font-size:42px">${modo==='hechas'?'👩‍🍳':modo==='fav'?'🤍':'🔎'}</div><p>${modo==='hechas'?'Cuando cocines una receta, toca "¡La hice!" y aparecerá aquí.':modo==='fav'?'Toca el 🤍 en una receta para guardarla aquí.':'No encontramos nada con esa búsqueda.'}</p></div>`;
 }
+let RC=null;
 function abrir(id){
-  const r=liberadas().find(x=>x.id===id); if(!r) return;
-  const f=favs.includes(id);
-  $('#vReceta').innerHTML=`<button class="chip" onclick="ver('vRecetas');lista()">← Volver</button>
-  <div class="row" style="justify-content:space-between"><h1>${r.t}</h1><button class="fav" onclick="fav('${id}')">${f?'❤️':'🤍'}</button></div>
-  <p>${r.g} · ${r.tiempo} · ${r.rinde}${r.kcal?' · ~'+r.kcal+' kcal':''}</p>
-  ${VIDEOS[id]?(MAX?`<video src="${VIDEOS[id]}" controls playsinline loop style="width:100%;border-radius:16px;margin-top:10px;max-height:420px;object-fit:cover;background:#000"></video>`:`<div class="card max" onclick="maxView()"><b>🎥 Esta receta tiene video paso a paso</b><p>Disponible en el Plan Premium.</p></div>`):''}
-  <div class="card"><h2 style="margin-top:0">Ingredientes</h2><ul>${r.ing.map(i=>'<li>'+clean(i)+'</li>').join('')}</ul></div>
-  <div class="card"><h2 style="margin-top:0">Preparación</h2><ol>${r.pasos.map(i=>'<li>'+clean(i)+'</li>').join('')}</ol></div>
-  ${r.tip?`<div class="card"><b>💡 Consejo</b><p>${clean(r.tip)}</p></div>`:''}
-  <p style="font-size:12px">Valores nutricionales aproximados. Si eres celíaca, revisa que cada ingrediente diga "sin gluten".</p>`;
-  ver('vReceta');
+  const r=byId(id); if(!r) return; RC=r; const f=favs.includes(id), h=hechas.includes(id), v=VIDEOS[id];
+  const ck=JSON.parse(st.getItem('ck-'+id)||'[]');
+  $('#vReceta').innerHTML=`
+  <div class="rhero">${v&&MAX?`<video src="${v}" poster="img/v-${id}.jpg" autoplay muted loop playsinline></video>`:`<div class="ph" style="background-image:url(${img(r)})"></div>`}<div class="gr"></div>
+   <div class="rtop"><button class="cir" onclick="atras()">←</button><button class="cir" id="fv" onclick="fav('${id}')">${f?'❤️':'🤍'}</button></div>
+   ${v&&!MAX?`<div class="vlock" onclick="maxView()">🎥 Ver el video paso a paso · Premium</div>`:''}</div>
+  <div class="rbody">
+   <h1>${r.t}</h1>
+   <div class="meta"><span>⏱ ${min(r)}</span><span>🍽 ${clean(r.rinde).replace(/\.$/,'')}</span>${r.kcal?`<span>~${r.kcal} kcal</span>`:''}${v?'<span>🎥 con video</span>':''}</div>
+   <button class="btn dk" style="margin-top:14px" onclick="cocinar(0)">👩‍🍳 Modo cocina, paso a paso</button>
+   <div class="box ing"><h3>Ingredientes</h3>${r.ing.map((x,i)=>`<label><input type="checkbox" ${ck.includes(i)?'checked':''} onchange="tk('${id}',${i},this.checked)"><span>${clean(x)}</span></label>`).join('')}</div>
+   <div class="box"><h3>Preparación</h3>${r.pasos.map((x,i)=>`<div class="step"><b>${i+1}</b><span>${clean(x)}</span></div>`).join('')}</div>
+   ${r.tip?`<div class="box tip"><b>💡 Consejo</b><p style="margin-top:4px">${clean(r.tip)}</p></div>`:''}
+   <button class="btn made ${h?'ok':''}" onclick="hecha('${id}')">${h?'✓ ¡Ya la hiciste!':'🎉 ¡La hice!'}</button>
+   <p style="font-size:12px;margin:14px 0 0">Valores aproximados. Si eres celíaca, revisa que cada ingrediente diga "sin gluten".</p>
+  </div>`;
+  ver('vReceta'); history.replaceState(null,'','#r='+id);
 }
-function fav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];st.setItem('favs',JSON.stringify(favs));abrir(id)}
+function atras(){history.replaceState(null,'',location.pathname+location.search);if(desde==='vRecetas'){lista();ver('vRecetas')}else if(desde==='vMax')maxView();else{inicio();ver('vInicio')}}
+function tk(id,i,on){let a=JSON.parse(st.getItem('ck-'+id)||'[]');a=on?[...a,i]:a.filter(x=>x!==i);st.setItem('ck-'+id,JSON.stringify(a))}
+function fav(id){const on=!favs.includes(id);favs=on?[...favs,id]:favs.filter(x=>x!==id);st.setItem('favs',JSON.stringify(favs));const b=$('#fv');b.textContent=on?'❤️':'🤍';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast(on?'❤️ Guardada en favoritas':'Quitada de favoritas')}
+function hecha(id){if(hechas.includes(id)){toast('Ya está en tus hechas ✓');return}hechas.push(id);st.setItem('hechas',JSON.stringify(hechas));confeti();toast('🎉 ¡Bien hecho! Ya llevas '+hechas.length);const b=document.querySelector('.made');if(b){b.classList.add('ok');b.textContent='✓ ¡Ya la hiciste!'}}
+function cocinar(i){const r=RC,n=r.pasos.length,c=$('#cook');if(i<0){c.classList.add('hidden');return}if(i>=n){c.classList.add('hidden');hecha(r.id);return}
+  c.classList.remove('hidden');c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b class="serif" style="font-size:17px">${r.t}</b><button class="cir" onclick="cocinar(-1)">✕</button></div><div class="bar"><i style="width:${(i+1)/n*100}%"></i></div><div class="n">PASO ${i+1} DE ${n}</div><div class="t">${clean(r.pasos[i])}</div><div class="nav2">${i?`<button class="btn dk" style="background:#2f2216" onclick="cocinar(${i-1})">← Atrás</button>`:''}<button class="btn" onclick="cocinar(${i+1})">${i===n-1?'🎉 ¡Terminé!':'Siguiente →'}</button></div>`}
 function maxView(){
-  $('#maxBody').innerHTML=MAX?`<div class="card max"><b>✅ Tienes el Plan Premium</b><p>Recibes 2 recetas nuevas por día y los videos paso a paso.</p></div>
-    <div class="card"><b>📅 Guía Ligera 40+ (menú 21 días)</b><p><a href="p-418d8958/Guia-Ligera-40.pdf">Abrir PDF</a></p></div>
-    <div class="card"><b>🥣 Sopas y Cremas a Tu Ritmo</b><p><a href="p-418d8958/Sopas-y-Cremas-a-Tu-Ritmo.pdf">Abrir PDF</a></p></div>
-    <div class="card"><b>🥗 Cocina Ligera: 30 almuerzos y cenas</b><p><a href="p-418d8958/Cocina-Ligera-a-Tu-Ritmo.pdf">Abrir PDF</a></p></div>`
-   :`<div class="card max"><b>⭐ Pásate al Plan Premium</b><p>• 2 recetas nuevas cada día (en vez de 1 por semana)<br>• Videos paso a paso<br>• Menú de 21 días para mujeres 40+<br>• Sopas y cremas de plato único<br>• 30 almuerzos y cenas ligeras</p><a class="btn" id="upMax" href="#">Quiero el Plan Premium</a></div>`;
+  const docs=[['📅','Guía Ligera 40+','Menú de 21 días',PDF+'Guia-Ligera-40.pdf','plato'],['🥣','Sopas y Cremas','Platos únicos y reconfortantes',PDF+'Sopas-y-Cremas-a-Tu-Ritmo.pdf','mesa'],['🥗','Cocina Ligera','30 almuerzos y cenas',PDF+'Cocina-Ligera-a-Tu-Ritmo.pdf','bowl']];
+  $('#vMax').innerHTML=MAX?`<div class="ph1"><h1>⭐ Tu Premium</h1><p>2 recetas nuevas cada día y videos paso a paso.</p></div>
+    <div class="sec"><h3>🎥 Recetas con video</h3></div><div class="car">${TOP.map(cardTop).join('')}</div>
+    <div class="sec"><h3>📚 Tus guías</h3></div>${docs.map(d=>`<a class="pc" href="${d[3]}" target="_blank"><div class="ic" style="background-image:url(img/${d[4]}.jpg)"></div><div><b>${d[0]} ${d[1]}</b><small>${d[2]}</small></div><span class="ar">Abrir →</span></a>`).join('')}`
+   :`<div class="ph1"><h1>Plan Premium</h1><p>Todo lo que se abre al pasarte:</p></div>
+    <div class="up" style="cursor:default"><b>⭐ Todo el Club, sin esperar</b>
+     <div style="margin-top:10px">${['📅 2 recetas nuevas cada día (no 1 por semana)','🎥 Videos paso a paso','🗓 Menú de 21 días para mujeres 40+','🥣 Sopas y cremas de plato único','🥗 30 almuerzos y cenas ligeras'].map(x=>`<div class="perk">${x}</div>`).join('')}</div>
+     <a class="btn" style="margin-top:14px" href="${UPGRADE}">Quiero Premium</a></div>
+    <div class="sec"><h3>🔒 Videos que se abren en Premium</h3></div><div class="car">${TOP.map(cardTop).join('')}</div>`;
   ver('vMax');
 }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  const v=b.dataset.v;
-  if(v==='vRecetas'){soloFav=false;lista();ver(v)} else if(v==='fav'){soloFav=true;lista();ver('vRecetas')}
-  else if(v==='vMax') maxView(); else {inicio();ver(v)}
-});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+  if(v==='vRecetas')irRecetas('todas');else if(v==='fav'||v==='hechas')irRecetas(v);
+  else if(v==='vMax')maxView();else{inicio();ver('vInicio')}});
 $('#buscar').oninput=lista;
-$('#entrar').onclick=()=>{
-  const e=$('#email').value.trim();
-  if(!/^\S+@\S+\.\S+$/.test(e)){alert('Escribe un correo válido');return}
-  st.setItem('email',e);entrar();
-};
+$('#entrar').onclick=()=>{const e=$('#email').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){toast('Escribe un correo válido');return}st.setItem('email',e);entrar();toast('¡Bienvenida al Club! 🍞')};
 function entrar(){$('#vLogin').classList.add('hidden');$('#nav').classList.remove('hidden');inicio();ver('vInicio')}
 if(q.get('demo')) st.setItem('email','ana@club.app');
-if(st.getItem('email')) entrar();
-const h=location.hash;
-if(h.startsWith('#r=')) abrir(h.slice(3)); else if(h==='#recetas'){lista();ver('vRecetas')} else if(h==='#max') maxView();
+setTimeout(()=>{const s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},900);
+if(st.getItem('email')){entrar();const h=location.hash;if(h.startsWith('#r='))abrir(h.slice(3));else if(h==='#recetas')irRecetas('todas');else if(h==='#max')maxView()}
+else $('#vLogin').classList.remove('hidden');
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
