@@ -77,6 +77,7 @@ h2{color:var(--brown);font-size:clamp(26px,7vw,36px);line-height:1.12;text-align
 .feat b{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--sand);font-size:20px;margin-bottom:10px}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 14px;margin:0 -20px;padding-left:20px;padding-right:20px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
+.shots .shot{flex:none;width:44%;max-width:210px;margin:0;scroll-snap-align:center;text-align:center}.shots video{display:block;width:100%;height:auto;aspect-ratio:360/780;object-fit:cover;border-radius:22px;border:6px solid var(--night2);background:var(--night2);box-shadow:0 14px 30px rgba(74,35,11,.22)}.shots figcaption{font-size:13px;margin-top:8px;opacity:.75}
 .shots img{flex:none;width:44%;max-width:210px;height:auto;border-radius:22px;border:6px solid var(--night2);scroll-snap-align:center;box-shadow:0 14px 30px rgba(74,35,11,.22)}
 .hint{margin:22px 0 4px}
 
@@ -172,7 +173,7 @@ footer{padding:28px 20px calc(96px + env(safe-area-inset-bottom));text-align:cen
 <div><b>❤️</b>Guarda tus favoritas</div>
 </div>
 <p class="under hint">Desliza para ver las pantallas →</p>
-<div class="shots"><img src="img/app-hoy.jpg" alt="Receta de hoy" width="500" height="1000" loading="lazy" decoding="async"><img src="img/app-recetario.jpg" alt="Recetario" width="500" height="1000" loading="lazy" decoding="async"><img src="img/app-receta.jpg" alt="Receta paso a paso" width="500" height="1000" loading="lazy" decoding="async"></div>
+<div class="shots"><figure class="shot"><video class="appv" data-src="img/app-hoy.mp4" poster="img/app-hoy-poster.jpg" width="360" height="780" muted loop playsinline preload="none" aria-label="La app abriendo la receta de hoy"></video><figcaption>Tu receta de hoy</figcaption></figure><figure class="shot"><video class="appv" data-src="img/app-cocina.mp4" poster="img/app-cocina-poster.jpg" width="360" height="780" muted loop playsinline preload="none" aria-label="Modo cocina paso a paso"></video><figcaption>Modo cocina</figcaption></figure><figure class="shot"><video class="appv" data-src="img/app-recetario.mp4" poster="img/app-recetario-poster.jpg" width="360" height="780" muted loop playsinline preload="none" aria-label="Buscando en el recetario"></video><figcaption>Busca por ingrediente</figcaption></figure></div>
 <a class="btn" href="#oferta">QUIERO MI APP</a>
 </div></section>
 
@@ -239,5 +240,6 @@ footer{padding:28px 20px calc(96px + env(safe-area-inset-bottom));text-align:cen
 <script>(function(){try{clarity("set","pagina","panclub")}catch(e){}var o=document.getElementById("oferta"),d=0;if("IntersectionObserver"in window)new IntersectionObserver(function(e){if(!d&&e[0].isIntersecting){d=1;try{fbq("track","ViewContent",{content_name:"panclub",currency:"USD",value:14.9})}catch(x){}}}).observe(o)})();</script>
 <script>(function(){var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(!("IntersectionObserver"in window)||rm){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("on")})}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}
 if(!rm)document.querySelectorAll("[data-n]").forEach(function(b){var n=+b.dataset.n,p=b.dataset.p||"",t0=null;b.textContent=p+"0";function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);b.textContent=p+Math.round(n*k);if(k<1)requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},500)})})();</script>
+<script>(function(){var vs=document.querySelectorAll("video.appv");function on(v){if(!v.src){v.src=v.dataset.src}var p=v.play();if(p&&p.catch)p.catch(function(){})}if(!("IntersectionObserver" in window)){vs.forEach(on);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target);else e.target.pause()})},{rootMargin:"200px 0px",threshold:.25});vs.forEach(function(v){io.observe(v)})})();</script>
 <!--funil-back-redirect--><script>(function(){try{var ss=sessionStorage;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');if(a)ss.setItem("cko","1")},true);function go(){if(ss.getItem("br_ok"))return;ss.setItem("br_ok","1");location.replace("../pan2/espere/"+location.search)}if(ss.getItem("cko")&&!ss.getItem("br_ok")){go();return}window.addEventListener("pageshow",function(e){if(e.persisted&&ss.getItem("cko"))go()});history.pushState({br:1},"",location.href);window.addEventListener("popstate",go)}catch(e){}})();</script><!--/funil-back-redirect-->
 </body></html>
