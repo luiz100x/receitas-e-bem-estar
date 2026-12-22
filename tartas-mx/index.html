@@ -161,7 +161,7 @@ footer{background:var(--olive);color:#dfe3cf;text-align:center;font-size:12.5px;
 <div class="hb-buy">
 <ul class="hb-l"><li>15 tartas dulces + 15 saladas</li><li>Costo, precio y congelación en cada receta</li><li>4 bonos: precio, escala, primeras clientas y clienta que vuelve</li></ul>
 <p class="under anchor"><span data-promo>Precio normal <s>US$ 14.90</s> · hoy </span><b>US$ <span data-p>9.90</span></b></p>
-<a class="btn hb-btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10">Quiero mis 30 recetas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn hb-btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10" data-lugar="principal">Quiero mis 30 recetas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <div class="trust"><span>⚡ Acceso inmediato</span><span>🛡️ 7 días de garantía</span><span>💳 Tarjeta o PayPal</span></div>
 </div></div>
 </div></section>
@@ -280,7 +280,7 @@ footer{background:var(--olive);color:#dfe3cf;text-align:center;font-size:12.5px;
 <div class="big"><sup>US$</sup><span data-pi>9</span><sup data-pd>.90</sup></div>
 <div class="under" style="margin-top:8px">pago único • tarjeta o PayPal</div>
 </div>
-<a class="btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10">Asegurar mi acceso por US$ <span data-p>9.90</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10" data-lugar="principal">Asegurar mi acceso por US$ <span data-p>9.90</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <div class="guar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8823a" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Riesgo cero:</b> 7 días de garantía. Si no te gusta, te devolvemos el 100% de tu dinero.</span></div>
 </div></div></section>
 
@@ -317,12 +317,12 @@ footer{background:var(--olive);color:#dfe3cf;text-align:center;font-size:12.5px;
 <details><summary>¿Las recetas sirven para vender?</summary><p>Sí. Cada receta trae el costo aproximado de los ingredientes y el precio de venta sugerido, para que lo recalcules en tu región.</p></details>
 <details><summary>¿Qué formas de pago hay?</summary><p>Tarjeta de crédito, débito o PayPal. El checkout convierte el precio a tu moneda local.</p></details>
 <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía con devolución del 100% del valor.</p></details>
-<a class="btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10">Quiero empezar a vender tartas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10" data-lugar="principal">Quiero empezar a vender tartas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <p class="under">Acceso inmediato • Compra 100% segura</p>
 </div></section>
 
 <footer>Tartas que Venden © 2026 • Todos los derechos reservados.<br>Los valores de venta son estimaciones y pueden variar en tu región. Este sitio no forma parte de Facebook ni de Meta.</footer>
-<div class="stick"><a class="btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10">Quiero mis 30 recetas • US$ <span data-p>9.90</span></a></div>
+<div class="stick"><a class="btn" href="https://pay.hotmart.com/W108817141W?off=gydodebo&checkoutMode=10" data-lugar="principal">Quiero mis 30 recetas • US$ <span data-p>9.90</span></a></div>
 <script>
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});}else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)});}
 var s=document.querySelector('.stick'),o=document.getElementById('oferta');window.addEventListener('scroll',function(){var r=o.getBoundingClientRect();s.classList.toggle('show',window.scrollY>420&&!(r.top<window.innerHeight&&r.bottom>0))},{passive:true});})();
@@ -346,5 +346,6 @@ function tick(){var d=t0+DUR-Date.now();if(d<=0){expire();return}
  document.querySelectorAll('[data-cd="m"]').forEach(function(e){e.textContent=mm});
  document.querySelectorAll('[data-cd="s"]').forEach(function(e){e.textContent=ss});setTimeout(tick,500)}
 setLinks('promo');tick()})();</script><!--/funil-oferta-20min-->
+<script>window.R100X_LUGAR="principal"</script><script src="https://luiz100x.github.io/rastreador/r.js" data-medir="https://ijgiuailawfjhundgosr.supabase.co/functions/v1/medir" data-proprios="luiz100x.github.io" defer></script>
 </body>
 </html>

@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif}
+.c{position:relative;width:1080px;height:1350px;overflow:hidden;display:none}
+body.E #E,body.F #F,body.G #G{display:block}
+h1,.big{font-family:Fraunces,serif}
+.k{font-size:30px;letter-spacing:5px;font-weight:800;color:#c4672a}
+.cta{position:absolute;left:60px;right:60px;bottom:56px;border-radius:26px;padding:26px;text-align:center;font-weight:800;font-size:40px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.nota{position:absolute;left:60px;right:60px;bottom:168px;text-align:center;font-size:22px;color:#5a3a20}
+
+/* E: capa com checklist (padrao da escalada) */
+#E{background:linear-gradient(170deg,#fbf1df 0%,#f0d9b5 100%)}
+#E .top{padding:56px 60px 0;text-align:center}
+#E h1{font-size:104px;line-height:.98;color:#7a3e12;margin-top:12px;font-weight:900}
+#E .band{display:inline-block;margin-top:18px;background:#5d7a3e;color:#fff;font-weight:900;font-size:42px;padding:12px 34px;border-radius:14px;transform:rotate(-1.5deg)}
+#E ul{list-style:none;position:absolute;left:60px;top:500px;width:470px}
+#E li{font-size:37px;font-weight:700;color:#2e1f14;padding:13px 0 13px 66px;position:relative;line-height:1.15}
+#E li i{position:absolute;left:0;top:12px;width:48px;height:48px;border-radius:50%;background:#5d7a3e;color:#fff;font-style:normal;font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center}
+#E .tab{position:absolute;right:46px;top:470px;width:470px;padding:22px;background:#1d1d1f;border-radius:44px;box-shadow:0 30px 70px rgba(74,35,11,.45);transform:rotate(3deg)}
+#E .tab img{width:100%;display:block;border-radius:24px}
+#E .seal{position:absolute;right:24px;top:950px;background:#c4672a;color:#fff;border-radius:50%;width:200px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:rotate(-8deg)}
+#E .seal b{font-family:Fraunces,serif;font-size:58px;line-height:1}#E .seal small{font-size:24px}
+#E .cta{background:#7a3e12;color:#fff}
+
+/* F: do desayuno ao sandwich, grade com carbs */
+#F{background:#fbf5ec}
+#F .top{padding:50px 60px 26px;text-align:center}
+#F h1{font-size:84px;line-height:1.02;color:#7a3e12;margin-top:10px}
+#F .sub{font-size:33px;font-weight:700;color:#2e1f14;margin-top:14px}
+#F .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 50px}
+#F .it{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1.32;background-size:cover;background-position:center;box-shadow:0 8px 20px rgba(74,35,11,.18)}
+#F .it span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(30,18,10,0),rgba(30,18,10,.85));color:#fff;font-weight:700;font-size:23px;padding:40px 14px 12px;line-height:1.15}
+#F .it b{position:absolute;right:10px;top:10px;background:#5d7a3e;color:#fff;border-radius:16px;padding:8px 14px;font-size:27px;font-weight:900}
+#F .cta{background:#c4672a;color:#fff}
+
+/* G: pao de frigideira, receita no anuncio */
+#G{background:#2e1f14;color:#fff}
+#G .ph{height:620px;background:url(../img/r01.jpg) center/cover;position:relative}
+#G .ph .k{position:absolute;left:60px;top:50px;background:#fff;border-radius:40px;padding:12px 26px;font-size:26px}
+#G .cb{position:absolute;right:56px;bottom:-80px;background:#5d7a3e;border-radius:28px;padding:22px 30px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.45);transform:rotate(3deg)}
+#G .cb big{display:block;font-family:Fraunces,serif;font-size:84px;line-height:1;font-weight:900}#G .cb small{font-size:25px;font-weight:700}
+#G .t{padding:44px 60px 0}
+#G h1{font-size:72px;line-height:1.04;max-width:640px}
+#G ol{list-style:none;margin-top:28px}
+#G li{font-size:31px;padding:10px 0 10px 66px;position:relative;font-weight:500;line-height:1.25}
+#G li i{position:absolute;left:0;top:9px;width:48px;height:48px;border-radius:50%;background:#c4672a;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+#G .nota{color:#e8d7c3}
+#G .cta{background:#fff;color:#7a3e12}
+</style></head><body class="E">
+
+<div class="c" id="E">
+<div class="top"><div class="k">RECETA INCLUIDA</div><h1>Panes caseros sin gluten</h1><div class="band">con menos carbohidratos</div></div>
+<ul><li><i>✓</i>Sin gluten</li><li><i>✓</i>Sin harina de trigo</li><li><i>✓</i>Sin azúcar añadida</li><li><i>✓</i>Información nutricional por porción</li><li><i>✓</i>Paso a paso fácil</li></ul>
+<div class="tab"><img src="../img/pagina-receta.jpg"></div>
+<div class="seal"><b>30</b><small>recetas<br>en PDF</small></div>
+<div class="cta">Recetario digital · US$ 6,90</div></div>
+
+<div class="c" id="F">
+<div class="top"><div class="k">RECETA INCLUIDA</div><h1>Del desayuno al sándwich</h1><div class="sub">Cada pan con sus carbohidratos netos por porción*</div></div>
+<div class="grid">
+<div class="it" style="background-image:url(../img/r01.jpg)"><b>2,9 g</b><span>Pan tierno de almendra</span></div>
+<div class="it" style="background-image:url(../img/r03.jpg)"><b>2,2 g</b><span>Pan de lino para rellenar</span></div>
+<div class="it" style="background-image:url(../img/r07.jpg)"><b>2,1 g</b><span>Pan de molde de almendra y coco</span></div>
+<div class="it" style="background-image:url(../img/r13.jpg)"><b>2,0 g</b><span>Bollitos suaves de almendra</span></div>
+<div class="it" style="background-image:url(../img/r19.jpg)"><b>2,0 g</b><span>Pan rústico de cinco semillas</span></div>
+<div class="it" style="background-image:url(../img/r27.jpg)"><b>1,4 g</b><span>Pan de lino en taza</span></div>
+</div>
+<p class="nota">*Valores aproximados por porción, calculados por ingrediente.</p>
+<div class="cta">30 recetas como estas · US$ 6,90</div></div>
+
+<div class="c" id="G">
+<div class="ph"><span class="k">RECETA INCLUIDA</span><div class="cb"><big>2,9 g</big><small>carbs netos por pan*</small></div></div>
+<div class="t"><h1>Pan de sartén en 15 minutos, sin harina de trigo</h1>
+<ol><li><i>1</i>Mezcla harina de almendra, huevo, agua, aceite y polvo de hornear</li><li><i>2</i>Cocina tapado a fuego bajo de 4 a 5 minutos</li><li><i>3</i>Da la vuelta, de 2 a 3 minutos más y listo</li></ol></div>
+<p class="nota">*Pan tierno de almendra: valor aproximado por porción, calculado por ingrediente.</p>
+<div class="cta">Esta y 29 recetas más · US$ 6,90</div></div>
+
+<script>document.body.className=(location.hash.slice(1)||"E")</script></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fig;src:url('/Users/luizgabriel/Documents/Agency-Machine-Midia/Bancos/Banco-Estudio/fontes/figtree/Figtree-Variable.ttf');font-weight:300 900}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Fig,sans-serif}
+.s{display:none;position:absolute;inset:0}
+.box{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:22px;padding:18px 34px;font-weight:800;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.35);white-space:nowrap}
+.title{top:150px;font-size:52px;line-height:1.15;white-space:normal;width:860px;padding:24px 30px}
+.title b{background:#ffd84d;padding:0 8px;border-radius:8px}
+.tag{top:1180px;font-size:58px;background:#e8463a;color:#fff}
+.l1{top:1310px;font-size:56px}
+.l2{top:1420px;font-size:56px}
+.l2 em{font-style:normal;color:#0a8f3c}
+.nota{position:absolute;bottom:250px;left:0;right:0;text-align:center;color:#fff;font-size:28px;font-weight:600;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.f1{top:1150px;font-size:58px}.f2{top:1265px;font-size:58px}.f3{top:1380px;font-size:58px;background:#ffd84d}
+.end{background:rgba(20,12,6,.55)}
+.kit{position:absolute;top:430px;left:50%;transform:translateX(-50%);width:960px;border-radius:28px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.e1{top:920px;font-size:60px;white-space:normal;width:860px}
+.e2{top:1130px;font-size:52px;background:#ffd84d}
+.cta{top:1290px;font-size:64px;background:#0a8f3c;color:#fff;padding:24px 50px}
+</style></head><body>
+<!-- título fixo -->
+<div class="s" id="tit"><div class="box title">As <b>3 tortas</b> que mais saem pra vender em casa</div></div>
+<!-- #3 morango -->
+<div class="s" id="m1"><div class="box tag">#3 Morango com Chantilly</div></div>
+<div class="s" id="m2"><div class="box l1">Custo: R$ 47</div></div>
+<div class="s" id="m3"><div class="box l2">Vende: <em>R$ 120 a R$ 140</em></div></div>
+<!-- #2 limão -->
+<div class="s" id="li1"><div class="box tag">#2 Torta de Limão</div></div>
+<div class="s" id="li2"><div class="box l1">Custo: R$ 34</div></div>
+<div class="s" id="li3"><div class="box l2">Vende: <em>R$ 90 a R$ 110</em></div></div>
+<!-- #1 holandesa -->
+<div class="s" id="h1"><div class="box tag">#1 Torta Holandesa</div></div>
+<div class="s" id="h2"><div class="box l1">Custo: R$ 72</div></div>
+<div class="s" id="h3"><div class="box l2">Vende: <em>R$ 170 a R$ 200</em></div></div>
+<!-- nota de valores -->
+<div class="s" id="nota"><div class="nota">Valores estimados do e-book (2026). Variam por região.</div></div>
+<!-- freezer -->
+<div class="s" id="f1"><div class="box f1">Produz no fim de semana</div></div>
+<div class="s" id="f2"><div class="box f2">Congela</div></div>
+<div class="s" id="f3"><div class="box f3">Vende a semana toda</div></div>
+<!-- final -->
+<div class="s end" id="fim">
+  <img class="kit" src="/Users/luizgabriel/Documents/Agency-Machine-Midia/_Sistema/codigo/ofertas-teste/criativos/v2/tortas-kit.jpg">
+  <div class="box e1">+27 receitas com custo e preço de venda</div>
+  <div class="box e2">Produza, congele e venda</div>
+</div>
+<div class="s" id="cta"><div class="box cta">Toque em Saiba mais</div></div>
+<script>
+const id=location.hash.slice(1);const el=document.getElementById(id);if(el)el.style.display='block';
+</script>
+</body></html>

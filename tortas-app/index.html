@@ -516,7 +516,7 @@ footer{background:var(--olive-d);color:#c9cfb6;text-align:center;font-size:12.5p
      <li class="no">eBook em PDF</li>
      <li class="no">4 guias de bônus</li>
     </ul>
-    <a class="btn ol" href="#CHECKOUT-MENSAL" data-plan="mensal" data-v="27.9" data-origem="plano-mensal">Quero o mensal</a>
+    <a class="btn ol" href="#CHECKOUT-MENSAL" data-plan="mensal" data-v="27.9" data-origem="plano-mensal" data-lugar="principal">Quero o mensal</a>
     <p class="ft">Cancela quando quiser</p>
    </div>
    <div class="plan best rv">
@@ -532,12 +532,12 @@ footer{background:var(--olive-d);color:#c9cfb6;text-align:center;font-size:12.5p
      <li class="h"><b>eBook em PDF</b></li>
      <li class="h"><b>4 guias de bônus</b></li>
     </ul>
-    <a class="btn" href="#CHECKOUT-ANUAL" data-plan="anual" data-v="97" data-origem="plano-anual">Quero o anual</a>
+    <a class="btn" href="#CHECKOUT-ANUAL" data-plan="anual" data-v="97" data-origem="plano-anual" data-lugar="principal">Quero o anual</a>
     <p class="ft">Economize 71% · pagamento único por ano</p>
    </div>
   </div>
   <p class="cmpn">R$ 334,80 = 12 meses do mensal (12 x R$ 27,90). 7 dias de garantia nos dois planos.</p>
-  <p class="solo">Prefere só as receitas em PDF, sem o app? <a href="https://pay.cakto.com.br/ihnixer_1419024" data-plan="ebook" data-v="27.9" data-origem="so-ebook">Levar só o eBook por R$ 27,90</a></p>
+  <p class="solo">Prefere só as receitas em PDF, sem o app? <a href="https://pay.cakto.com.br/ihnixer_1419024" data-plan="ebook" data-v="27.9" data-origem="so-ebook" data-lugar="principal">Levar só o eBook por R$ 27,90</a></p>
  </div>
 </section>
 
@@ -590,8 +590,8 @@ footer{background:var(--olive-d);color:#c9cfb6;text-align:center;font-size:12.5p
  <h3 id="moT">No anual você <em>economiza 71%</em></h3>
  <p>O mesmo app completo, com 52 receitas novas no ano, o eBook em PDF e os 4 guias de bônus.</p>
  <div class="mp">R$ 8,08<small> por mês no anual</small></div>
- <a class="btn" href="#CHECKOUT-ANUAL" data-plan="anual" data-v="97" data-origem="popup-anual">Quero o anual por R$ 97</a>
- <a class="no" href="#CHECKOUT-MENSAL" data-plan="mensal" data-v="27.9" data-origem="popup-mensal" id="moNo">Seguir com o mensal · R$ 27,90/mês</a>
+ <a class="btn" href="#CHECKOUT-ANUAL" data-plan="anual" data-v="97" data-origem="popup-anual" data-lugar="principal">Quero o anual por R$ 97</a>
+ <a class="no" href="#CHECKOUT-MENSAL" data-plan="mensal" data-v="27.9" data-origem="popup-mensal" id="moNo" data-lugar="principal">Seguir com o mensal · R$ 27,90/mês</a>
 </div></div>
 <div class="stick" id="stick"><div class="in"><span class="tx">Plano anual<b>R$ 97/ano</b></span><a class="btn" href="#planos" data-go="planos">Ver os planos</a></div></div>
 
@@ -681,5 +681,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  if(typeof clarity==="function")clarity("event","checkout_"+a.dataset.plan)});
 })();
 </script>
+<script>window.R100X_LUGAR="principal"</script><script src="https://luiz100x.github.io/rastreador/r.js" data-medir="https://ijgiuailawfjhundgosr.supabase.co/functions/v1/medir" data-proprios="luiz100x.github.io" defer></script>
 </body>
 </html>

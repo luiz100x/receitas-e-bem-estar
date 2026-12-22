@@ -2,7 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){var a=arguments;if((a[0]==='init'&&a[1]!=='2612963329207531')||a[0]==='track'||a[0]==='trackCustom')return;n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq.disablePushState=true;fbq('init','2612963329207531');fbq('trackSingle','2612963329207531','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2612963329207531&ev=PageView&noscript=1"/></noscript>
-<!--metrito: rastreamento (container MTC-N7AKTKW). Preenche xcod/mlid nos links da Hotmart para a Metrito saber a origem da venda--><script>!(function(t,r,a,c,k,i,n,g){a="mtrt";c="script";k=window;i=document;n=new URL(location);g=n.searchParams;if(k[a])return;t="/"+a+"tag.js?id="+(g.get(a+"id")||t);n.host="sst."+n.host.replace(/^w{3}\./i,"");[g.get(a+"url")||n.origin].concat(r).reduce(function(w,x){return w.catch(x?new Promise(function(y,z){n=i.createElement(c);n.src=x+t;n.async=!0;n.onload=y;n.onerror=z;g=i.getElementsByTagName(c)[0];g.parentNode.insertBefore(n,g)}):Promise.reject())},Promise.reject());a=k[a]=function(){a.track?a.track.apply(a,arguments):a.queue.push(arguments)};a.ver=1;a.queue=[];k.metrito||(k.metrito=a)})("MTC-N7AKTKW",["https://api.metrito.com/v2"]);</script><!--/metrito-->
+
 <style>
 :root{--rose:#d63a7a;--rose2:#e86aa0;--soft:#fde8f1;--cream:#fffaf3;--brown:#6b3f2e;--text:#5a4038;--line:#f0d5e1}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Montserrat,system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -29,7 +29,7 @@ ul.ben{list-style:none;margin:0 0 14px}ul.ben li{position:relative;padding:5px 0
 <ul class="ben"><li>15 tartas dulces y 15 saladas, paso a paso</li><li>Coste, precio sugerido y congelación en cada receta</li><li>Lo lees en el móvil, en el ordenador o lo imprimes</li></ul>
 <div class="note"><b>Qué cambia en esta oferta:</b> recibes solo el eBook principal, con las mismas 30 recetas. Los 4 bonos no están incluidos.</div>
 <div class="price"><b>7,28 €</b><span>pago único</span></div>
-<a id="buy" class="btn" data-origem="es-espere" href="https://pay.hotmart.com/W108817141W?off=h8owqs8c&checkoutMode=10">Quiero el eBook por 7,28 €</a>
+<a id="buy" class="btn" data-origem="es-espere" href="https://pay.hotmart.com/W108817141W?off=h8owqs8c&checkoutMode=10" data-lugar="voltar">Quiero el eBook por 7,28 €</a>
 <button id="sair" class="skip" type="button">Salir sin comprar</button>
 <p class="fine">Tienes 7 días desde la compra para pedir el reembolso con el soporte de Hotmart, usando el correo de la compra.</p>
 </main>
@@ -37,4 +37,5 @@ ul.ben{list-style:none;margin:0 0 14px}ul.ben li{position:relative;padding:5px 0
 window.addEventListener("popstate",function(){if(out)return;if(!shown){shown=true;var bn=document.getElementById("bn");if(bn)bn.style.display="block";try{history.pushState({e:2},"",location.href)}catch(e){};window.scrollTo(0,0)}});
 document.getElementById("sair").addEventListener("click",function(){out=true;history.go(-2)})})();</script>
 <!--checkout: UTM + sck + src por botao (Hotmart mostra o src em cada venda)--><script>(function(){var q=location.search.replace(/^\?/,"");var p=new URLSearchParams(q);var sck=[p.get("utm_source"),p.get("utm_campaign"),p.get("utm_content")].filter(Boolean).join("|");document.querySelectorAll("a[href*=\"pay.hotmart.com\"]").forEach(function(a){var h=a.href;if(q)h+="&"+q;if(sck&&!p.get("sck"))h+="&sck="+encodeURIComponent(sck);var o=a.getAttribute("data-origem");if(o)h+="&src="+o;a.href=h});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*=\"pay.hotmart.com\"]");if(!a)return;try{fbq("trackSingleCustom","2612963329207531","CheckoutButtonClick",{value:5.90,currency:"USD",content_name:a.getAttribute("data-origem")||"tartas"})}catch(x){}try{clarity("event","checkout_click")}catch(x){}},true)})();</script>
+<script>window.R100X_LUGAR="voltar"</script><script src="https://luiz100x.github.io/rastreador/r.js" data-medir="https://ijgiuailawfjhundgosr.supabase.co/functions/v1/medir" data-proprios="luiz100x.github.io" defer></script>
 </body></html>

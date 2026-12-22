@@ -2,8 +2,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap"></noscript>
 <link rel="preload" as="image" href="../img/receta-horno-poster.jpg">
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq.disablePushState=true;fbq('init','1784268616003580');setTimeout(function(){var m=window.mtrt;if(!(m&&m.instance))fbq('trackSingle','1784268616003580','PageView')},4000);</script>
-<!--metrito: rastreamento (container MTC-N7AKTKW). Preenche xcod/mlid nos links da Hotmart para a Metrito saber a origem da venda--><script>!(function(t,r,a,c,k,i,n,g){a="mtrt";c="script";k=window;i=document;n=new URL(location);g=n.searchParams;if(k[a])return;t="/"+a+"tag.js?id="+(g.get(a+"id")||t);n.host="sst."+n.host.replace(/^w{3}\./i,"");[g.get(a+"url")||n.origin].concat(r).reduce(function(w,x){return w.catch(x?new Promise(function(y,z){n=i.createElement(c);n.src=x+t;n.async=!0;n.onload=y;n.onerror=z;g=i.getElementsByTagName(c)[0];g.parentNode.insertBefore(n,g)}):Promise.reject())},Promise.reject());a=k[a]=function(){a.track?a.track.apply(a,arguments):a.queue.push(arguments)};a.ver=1;a.queue=[];k.metrito||(k.metrito=a)})("MTC-N7AKTKW",["https://api.metrito.com/v2"]);</script><!--/metrito-->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq.disablePushState=true;fbq('init','1784268616003580');fbq('trackSingle','1784268616003580','PageView');</script>
+
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zn5377g66u");</script><script>(function(){try{var p=new URLSearchParams(location.search);["utm_source","utm_campaign","utm_medium","utm_content","utm_term"].forEach(function(k){var v=p.get(k);if(v)clarity("set",k,v)});clarity("set","pagina","panclub-espere")}catch(e){}})();</script>
 <style>
 @font-face{font-family:FrauncesFB;src:local("Georgia Bold"),local("Georgia");font-weight:700;size-adjust:94%}
@@ -54,9 +54,9 @@ h1 em{font-style:normal;color:var(--gold)}
 </div>
 <div class="pr"><s>US$ 26,90</s><b>US$ 16,90</b></div>
 <p class="pu">pago único · acceso inmediato</p>
-<a class="btn" data-origem="voltar-premium" id="si" href="https://pay.hotmart.com/X108904826R?off=qffh1wwm">SÍ, QUIERO MI CLUB PREMIUM</a>
+<a class="btn" data-origem="voltar-premium" id="si" href="https://pay.hotmart.com/X108904826R?off=qffh1wwm" data-lugar="voltar">SÍ, QUIERO MI CLUB PREMIUM</a>
 <p class="g">🛡️ Garantía de 30 días: si no es para ti, te devuelven tu dinero.</p>
-<a class="no" data-origem="voltar-basico" id="bas" href="https://pay.hotmart.com/D108904807C?off=kel9y9hx">Prefiero el Básico · US$ 9,90</a>
+<a class="no" data-origem="voltar-basico" id="bas" href="https://pay.hotmart.com/D108904807C?off=kel9y9hx" data-lugar="voltar">Prefiero el Básico · US$ 9,90</a>
 </main>
 <script>(function(){var q=location.search.replace(/^\?/,'');if(!q)return;var p=new URLSearchParams(q);var sck=[p.get('utm_source'),p.get('utm_campaign'),p.get('utm_content')].filter(Boolean).join('|');document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+q+(sck?'&sck='+encodeURIComponent(sck):'')})})();</script>
 <script>(function(){function ev(n,v,c){try{fbq('trackSingle','1784268616003580','InitiateCheckout',{content_name:c,currency:'USD',value:v})}catch(e){}try{clarity('event',n)}catch(e){}}
@@ -65,4 +65,5 @@ document.getElementById('bas').addEventListener('click',function(){ev('espere_ba
 var v=document.getElementById('v');function go(){if(navigator.connection&&navigator.connection.saveData)return;v.src=v.dataset.src;v.play().catch(function(){})}if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)});
 })();</script>
 <!--origem-venda: src em cada checkout (Hotmart mostra o src em cada venda)--><script>(function(){document.querySelectorAll("a[data-origem]").forEach(function(a){if(a.href.indexOf("pay.hotmart.com")<0)return;a.href+=(a.href.indexOf("?")>-1?"&":"?")+"src="+a.getAttribute("data-origem")})})();</script>
+<script>window.R100X_LUGAR="voltar"</script><script src="https://luiz100x.github.io/rastreador/r.js" data-medir="https://ijgiuailawfjhundgosr.supabase.co/functions/v1/medir" data-proprios="luiz100x.github.io" defer></script>
 </body></html>

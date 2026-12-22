@@ -29,4 +29,5 @@ var q=location.search.replace(/^\?/,""),p=new URLSearchParams(q),sck=[p.get("utm
 if(u){u+=(u.indexOf("?")>-1?"&":"?")+"checkoutMode=10"+(q?"&"+q:"")+(sck?"&sck="+encodeURIComponent(sck):"");document.querySelectorAll(".ckb").forEach(function(a){a.href=u})}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.ckb");if(a&&a.href.indexOf("pay.hotmart.com")>-1){if(window.fbq)fbq("track","InitiateCheckout",{currency:cur.toUpperCase(),value:9.9});if(window.clarity)clarity("event","clique_checkout_espera")}},true);
 document.querySelector(".skip").href="../"+location.search;})();</script>
+<script>window.R100X_LUGAR="voltar"</script><script src="https://luiz100x.github.io/rastreador/r.js" data-medir="https://ijgiuailawfjhundgosr.supabase.co/functions/v1/medir" data-proprios="luiz100x.github.io" defer></script>
 </body></html>

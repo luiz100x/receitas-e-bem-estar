@@ -28,7 +28,7 @@ h1{font-size:clamp(24px,6vw,32px);line-height:1.18;text-align:center;color:#7a3e
 <p class="sub">Cocina Ligera a Tu Ritmo: 30 almuerzos y cenas sin gluten y sin azúcar añadida, pensados para acompañar tus panes.</p>
 <div class="one"><img src="img/cocina.jpg" alt="Portada de Cocina Ligera a Tu Ritmo"></div>
 <div class="price"><b>US$ 17</b><span>pago único · PDF · acceso inmediato</span></div>
-<a id="buy" class="btn go" href="https://pay.hotmart.com/G108897909O?off=37y39gy8&checkoutMode=10">SÍ, QUIERO COCINA LIGERA</a>
+<a id="buy" class="btn go" href="https://pay.hotmart.com/G108897909O?off=37y39gy8&checkoutMode=10" data-lugar="upsell">SÍ, QUIERO COCINA LIGERA</a>
 <ul class="list">
 <li>🥗 <b>6 bowls y ensaladas completas</b> · pollo, quinoa y aguacate; atún, garbanzo y huevo</li>
 <li>🍲 <b>6 sopas de plato único</b> · pozole verde de pollo, crema de calabaza, caldo de albóndigas</li>
@@ -37,7 +37,7 @@ h1{font-size:clamp(24px,6vw,32px);line-height:1.18;text-align:center;color:#7a3e
 <li>🥕 <b>6 de verduras y legumbres</b> · calabacitas rellenas, tortitas de lentejas</li>
 </ul>
 <p class="sub" style="margin-top:10px">Cada receta con tiempo, porciones, despensa básica y una estimación por porción. Ingredientes del súper.</p>
-<a class="btn go" id="buyb" href="https://pay.hotmart.com/G108897909O?off=37y39gy8&checkoutMode=10">SÍ, QUIERO COCINA LIGERA</a>
+<a class="btn go" id="buyb" href="https://pay.hotmart.com/G108897909O?off=37y39gy8&checkoutMode=10" data-lugar="upsell">SÍ, QUIERO COCINA LIGERA</a>
 <button class="no" id="no" type="button">No, gracias</button>
 <p class="fine">Recetas sin gluten en sus ingredientes; revisa las etiquetas si tienes celiaquía. No sustituye la orientación de tu médico o nutricionista. Tienes 7 días para pedir el reembolso por el procedimiento de Hotmart.</p>
 </main>
@@ -47,10 +47,11 @@ h1{font-size:clamp(24px,6vw,32px);line-height:1.18;text-align:center;color:#7a3e
 <p class="sub">Las mismas 30 recetas de almuerzo y cena de Cocina Ligera a Tu Ritmo, con este precio solo aquí.</p>
 <div class="one"><img src="img/cocina.jpg" alt="Portada de Cocina Ligera a Tu Ritmo"></div>
 <div class="price"><s>US$ 17</s><b>US$ 9,90</b><span>pago único · PDF · acceso inmediato</span></div>
-<a id="buy2" class="btn go" href="https://pay.hotmart.com/G108897909O?off=0a4uy5lg&checkoutMode=10">SÍ, LO QUIERO POR US$ 9,90</a>
+<a id="buy2" class="btn go" href="https://pay.hotmart.com/G108897909O?off=0a4uy5lg&checkoutMode=10" data-lugar="upsell">SÍ, LO QUIERO POR US$ 9,90</a>
 <button class="no" id="no2" type="button">No, gracias. Solo quiero mi plan</button>
 <p class="fine">Tienes 7 días para pedir el reembolso por el procedimiento de Hotmart.</p>
 </main>
 <main class="card done" id="dn"><h2>¡Listo!</h2><p>Revisa tu correo: Hotmart te envió el acceso a <b>Pan a Tu Ritmo 2.0 · Plan Ligera 40+</b>. Si no lo ves, busca en Spam o Promociones.</p></main>
 <script>(function(){var q=location.search.replace(/^\?/,'');document.querySelectorAll('a.go').forEach(function(b){if(q)b.href+='&'+q;b.addEventListener('click',function(){fbq('track','InitiateCheckout',{content_name:b.id=='buy2'?'pan2-downsell':'pan2-upsell',currency:'USD',value:b.id=='buy2'?9.9:17})})});function show(id){['of','ds','dn'].forEach(function(x){document.getElementById(x).style.display=x==id?'block':'none'});window.scrollTo(0,0)}document.getElementById('no').addEventListener('click',function(){show('ds')});document.getElementById('no2').addEventListener('click',function(){show('dn')})})();</script>
+<script>window.R100X_LUGAR="upsell"</script><script src="https://luiz100x.github.io/rastreador/r.js" data-medir="https://ijgiuailawfjhundgosr.supabase.co/functions/v1/medir" data-proprios="luiz100x.github.io" defer></script>
 </body></html>
