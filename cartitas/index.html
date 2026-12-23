@@ -101,6 +101,7 @@ footer{font-family:Arial,sans-serif;font-size:13px;color:var(--mu);text-align:ce
 .pago p{margin-bottom:6px}.pago p:last-child{margin:0}
 @media (max-height:700px){.hero h1{font-size:25px}.hero p.sub{font-size:16px}.hero img{max-width:26vh}}
 </style></head><body>
+<p id="nb" hidden style="margin:0;padding:10px 14px;background:#46591f;color:#fff;text-align:center;font-size:17px;line-height:1.35"></p>
 
 <section class="hero"><div class="w">
 <h1>Regala la Palabra de Dios a cada persona de tu iglesia, con su nombre.</h1>
@@ -250,6 +251,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 var L=null;try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"",cc=(p.get("pais")||"").toUpperCase();
 if(!C.local[cc])cc=/Lima$/.test(z)?"PE":/(Santiago|Punta_Arenas|Coyhaique|Easter)$/.test(z)?"CL":/(Mexico_City|Tijuana|Ensenada|Monterrey|Merida|Cancun|Hermosillo|Chihuahua|Ciudad_Juarez|Mazatlan|Matamoros|Ojinaga|Bahia_Banderas)$/.test(z)?"MX":"";L=C.local[cc]||null}catch(e){}
 if(L){[["p","≈ "+L.p],["n",L.n],["u",L.u],["a",L.a],["m",L.m],["t",L.t]].forEach(function(x){document.querySelectorAll("[data-"+x[0]+"]").forEach(function(e){e.innerHTML=x[1]})})}
+/* aviso de Nochebuena: so aparece em 23 e 24/12 pela data do celular. ?dia=23|24|25 testa */
+(function(){var h=new Date(),d=h.getDate();if(p.get("teste")&&p.get("dia"))d=+p.get("dia");else if(h.getMonth()!==11)return;
+var t={23:"<b>Nochebuena es mañana.</b> Descarga, imprime y ten listo un detalle con el nombre de cada uno.",24:"<b>Hoy es Nochebuena.</b> Descarga e imprime hoy un detalle con el nombre de cada uno."}[d];
+if(t){var n=document.getElementById("nb");n.innerHTML=t;n.hidden=false}})();
 /* imagem grande ao tocar */
 var lb=document.getElementById("lb"),li=lb.querySelector("img"),de=null;
 function fz(){lb.classList.remove("on");if(de){de.focus({preventScroll:true});de=null}}
