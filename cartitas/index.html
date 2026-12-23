@@ -7,9 +7,9 @@ window.CF={
  valor:4.9, moeda:"USD",
  /* preço que o checkout mostra em cada país (conferido no checkout em 23/12/2026; o câmbio muda, conferir toda semana) */
  local:{
-  MX:{p:"$121 pesos",n:"mexicanos, IVA incluido",a:"En la página de pago verás unos $121: son <b>pesos mexicanos</b>, no dólares.",m:"OXXO, SPEI, Mercado Pago, tarjeta o PayPal",t:"<b>¿Sin tarjeta?</b> Baja un poco en la página de pago y elige <b>OXXO</b> o <b>SPEI</b>. El PDF llega cuando se confirma el pago."},
-  PE:{p:"S/ 19",n:"soles peruanos",a:"En la página de pago verás el precio en <b>soles</b>.",m:"Yape, PagoEfectivo, tarjeta o PayPal",t:"<b>¿Sin tarjeta?</b> Baja un poco en la página de pago y elige <b>Yape</b> o <b>PagoEfectivo</b>. El PDF llega cuando se confirma el pago."},
-  CL:{p:"$6.260 pesos",n:"chilenos, IVA incluido",a:"En la página de pago verás unos $6.260: son <b>pesos chilenos</b>.",m:"Sencillito, MACH, Servipag, tarjeta o PayPal",t:"<b>¿Sin tarjeta?</b> Baja un poco en la página de pago y elige <b>Sencillito</b>, <b>MACH</b> o <b>Servipag</b>. El PDF llega cuando se confirma el pago."}
+  MX:{p:"$121 pesos",u:"Menos de $2.50 pesos por cartita",n:"mexicanos, IVA incluido",a:"En la página de pago verás unos $121: son <b>pesos mexicanos</b>, no dólares.",m:"OXXO, SPEI, Mercado Pago, tarjeta o PayPal",t:"<b>¿Sin tarjeta?</b> Baja un poco en la página de pago y elige <b>OXXO</b> o <b>SPEI</b>. El PDF llega cuando se confirma el pago."},
+  PE:{p:"S/ 19",u:"Menos de 40 céntimos por cartita",n:"soles peruanos",a:"En la página de pago verás el precio en <b>soles</b>.",m:"Yape, PagoEfectivo, tarjeta o PayPal",t:"<b>¿Sin tarjeta?</b> Baja un poco en la página de pago y elige <b>Yape</b> o <b>PagoEfectivo</b>. El PDF llega cuando se confirma el pago."},
+  CL:{p:"$6.260 pesos",u:"Menos de $130 pesos por cartita",n:"chilenos, IVA incluido",a:"En la página de pago verás unos $6.260: son <b>pesos chilenos</b>.",m:"Sencillito, MACH, Servipag, tarjeta o PayPal",t:"<b>¿Sin tarjeta?</b> Baja un poco en la página de pago y elige <b>Sencillito</b>, <b>MACH</b> o <b>Servipag</b>. El PDF llega cuando se confirma el pago."}
  },
  pixel:"1784268616003580",
  clarity:"zwx1fn424z", /* projeto Clarity proprio: Cartitas de Fe */
@@ -170,6 +170,7 @@ footer{font-family:Arial,sans-serif;font-size:13px;color:var(--mu);text-align:ce
 <p>Todo esto por</p>
 <div class="pr" data-p>US$ 4,90</div>
 <p><span data-n></span></p>
+<p><b data-u>Menos de 10 centavos de dólar por cartita</b>, y las imprimes las veces que quieras.</p>
 <p>Pago único, sin mensualidades.</p>
 <div class="pago">
 <p data-a>En la página de pago verás el precio en la moneda de tu país.</p>
@@ -248,7 +249,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 /* preço na moeda do país: pelo fuso do celular, sem consultar nada fora. ?pais=MX|PE|CL força para testar */
 var L=null;try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"",cc=(p.get("pais")||"").toUpperCase();
 if(!C.local[cc])cc=/Lima$/.test(z)?"PE":/(Santiago|Punta_Arenas|Coyhaique|Easter)$/.test(z)?"CL":/(Mexico_City|Tijuana|Ensenada|Monterrey|Merida|Cancun|Hermosillo|Chihuahua|Ciudad_Juarez|Mazatlan|Matamoros|Ojinaga|Bahia_Banderas)$/.test(z)?"MX":"";L=C.local[cc]||null}catch(e){}
-if(L){[["p","≈ "+L.p],["n",L.n],["a",L.a],["m",L.m],["t",L.t]].forEach(function(x){document.querySelectorAll("[data-"+x[0]+"]").forEach(function(e){e.innerHTML=x[1]})})}
+if(L){[["p","≈ "+L.p],["n",L.n],["u",L.u],["a",L.a],["m",L.m],["t",L.t]].forEach(function(x){document.querySelectorAll("[data-"+x[0]+"]").forEach(function(e){e.innerHTML=x[1]})})}
 /* imagem grande ao tocar */
 var lb=document.getElementById("lb"),li=lb.querySelector("img"),de=null;
 function fz(){lb.classList.remove("on");if(de){de.focus({preventScroll:true});de=null}}
